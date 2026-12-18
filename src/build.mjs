@@ -1,4 +1,4 @@
-// Build del sitio Intellicore v3. Sin dependencias: `node src/build.mjs [--preview] [--hide-pending] [--out=dist]`
+// Build del sitio Intellicore v4. Sin dependencias: `node src/build.mjs [--preview] [--hide-pending] [--out=dist]`
 import { mkdirSync, rmSync, writeFileSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';

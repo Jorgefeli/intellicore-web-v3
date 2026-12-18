@@ -1,4 +1,6 @@
-# Intellicore · sitio web v3
+# Intellicore · sitio web v4
+
+> La v4 parte de una copia exacta de la v3 (18/12/2026). La v3 queda intacta en `intellicore-web-v3-prototipo/` y en el repositorio `intellicore-web-v3`.
 
 Sitio corporativo de Intellicore (intellicore.cl): **sitio estático multipágina** generado por un script Node sin
 dependencias, con un **endpoint PHP** para el formulario de contacto. Pensado para el hosting actual
