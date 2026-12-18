@@ -46,7 +46,7 @@ if (!index) fetch(root + 'assets/search-index.json').then(function (r) { return 
 });
 if (q) q.addEventListener('input', render);
 if (dlg) dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
-d.addEventListener('keydown', function (e) { if ((e.metaKey || e.ctrlKey) && e.key === 'k' && dlg) { e.preventDefault(); d.querySelector('[data-search-open]').click(); } });
+d.addEventListener('keydown', function (e) { var o = d.querySelector('[data-search-open]'); if ((e.metaKey || e.ctrlKey) && e.key === 'k' && dlg && o) { e.preventDefault(); o.click(); } });
 if ('IntersectionObserver' in window) {
 var navLinks = d.querySelectorAll('.subnav a, .toc a');
 if (navLinks.length) {

@@ -1,4 +1,4 @@
-// Intellicore v3 · JavaScript mínimo, sin dependencias. El sitio funciona sin JS (formulario incluido).
+// Intellicore v4 · JavaScript mínimo, sin dependencias. El sitio funciona sin JS (formulario incluido).
 (function () {
   'use strict';
   var d = document, root = d.body.getAttribute('data-root') || '/', preview = d.body.getAttribute('data-mode') === 'preview';
@@ -53,7 +53,7 @@
   });
   if (q) q.addEventListener('input', render);
   if (dlg) dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
-  d.addEventListener('keydown', function (e) { if ((e.metaKey || e.ctrlKey) && e.key === 'k' && dlg) { e.preventDefault(); d.querySelector('[data-search-open]').click(); } });
+  d.addEventListener('keydown', function (e) { var o = d.querySelector('[data-search-open]'); if ((e.metaKey || e.ctrlKey) && e.key === 'k' && dlg && o) { e.preventDefault(); o.click(); } });
 
   // Subnavegación e índice del artículo: resaltar la sección visible
   if ('IntersectionObserver' in window) {

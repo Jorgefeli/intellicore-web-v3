@@ -104,11 +104,10 @@ function header() {
 <header class="site-header"><div class="hdr">
 <a class="brand" href="${url('/')}" aria-label="Intellicore, ir al inicio"><img src="${asset('img/brand/logo.svg')}" alt="Intellicore" width="148" height="25"></a>
 <nav class="main-nav" id="main-nav" aria-label="Principal"><ul>${items}</ul>
-<div class="nav-mobile-cta">${btn('/contacto/', 'Solicitar una reunión')}</div></nav>
+<div class="nav-mobile-cta">${btn('/contacto/', 'Contáctenos')}</div></nav>
 <div class="hdr-actions">
-<button class="icon-btn" type="button" data-search-open aria-label="Buscar en el sitio">${icon('search')}</button>
-${btn('/contacto/', 'Solicitar una reunión', 'primary', ' data-hdr-cta')}
-<button class="icon-btn menu-btn" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Abrir menú">${icon('menu', 'ic i-open')}${icon('close', 'ic i-close')}</button>
+${btn('/contacto/', 'Contáctenos', 'primary', ' data-hdr-cta')}
+<button class="icon-btn sq menu-btn" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Abrir menú">${icon('menu', 'ic i-open')}${icon('close', 'ic i-close')}</button>
 </div></div></header>
 <dialog class="search" id="search" aria-label="Buscar en el sitio"><form method="dialog" class="search-box" role="search"><label for="q" class="sr-only">Buscar</label>${icon('search')}<input id="q" type="search" placeholder="Buscar soluciones, productos o artículos" autocomplete="off"><button class="icon-btn" value="close" aria-label="Cerrar búsqueda">${icon('close')}</button></form><ul class="search-results" id="search-results" aria-live="polite"></ul><p class="search-hint">Escriba al menos 2 letras. <kbd>Esc</kbd> para cerrar.</p></dialog>`;
 }

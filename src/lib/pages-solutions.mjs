@@ -32,7 +32,7 @@ function clientsBlock() {
 }
 
 export function bento() {
-  return `<div class="bento">${solutions.map((s, i) => `<a class="bento-card${i === 0 || i === 3 ? ' bento-wide' : ''}" href="${url(`/soluciones/${s.slug}/`)}"><div class="bento-txt"><p class="bento-n">${s.num}</p><h3>${esc(s.name)}</h3><p>${esc(s.short)}</p><span class="btn btn-link">Ver solución${icon('arrow')}</span></div>${miniVisual(s.slug)}</a>`).join('')}</div>`;
+  return `<div class="bento">${solutions.map((s, i) => `<a class="bento-card" href="${url(`/soluciones/${s.slug}/`)}"><div class="bento-txt"><p class="bento-n">${s.num}</p><h3>${esc(s.name)}</h3><p>${esc(s.short)}</p><span class="btn btn-link">Ver solución${icon('arrow')}</span></div>${miniVisual(s.slug)}</a>`).join('')}</div>`;
 }
 
 function trustStrip() {
@@ -40,18 +40,28 @@ function trustStrip() {
   return `<div class="trust"><p>Organizaciones que trabajan con Intellicore</p><ul>${pick.map(([k, n]) => `<li><img src="${url(`/assets/img/logos/clientes/${k}.webp`)}" alt="${attr(n)}" width="120" height="44" loading="lazy" decoding="async"></li>`).join('')}</ul></div>`;
 }
 
-export function productShowcase() {
+export function platformCards() {
   const d = products.devsense; const a = products['agents-platform'];
-  return `<div class="showcase">
-<div class="show-row"><div class="show-copy"><p class="prod-tag">${icon('spark')}${esc(d.tag)}</p><h3>${esc(d.name)}</h3><p class="prod-line">${esc(d.tagline)}</p><p>${esc(d.short)}</p>
-<ul class="prod-points"><li>${icon('check')}Sandbox privado y QA full stack con evidencia</li><li>${icon('check')}Entrega en PR/MR de GitHub o GitLab; la integración la decide su equipo</li><li>${icon('check')}Piloto con hasta diez requerimientos</li></ul>
-<div class="prod-actions">${btn('/soluciones/devsense/', 'Conocer DevSense', 'light')}<a class="btn btn-ghost-light" href="${d.external}" target="_blank" rel="noopener">devsense.ai${icon('external')}<span class="sr-only"> (abre en una pestaña nueva)</span></a></div></div>
-<div class="show-visual stack"><figure class="shot">${img('img/media/devsense-960.webp', 'Panel de uso de pipelines de DevSense', 960, 624)}</figure>${prCard()}</div></div>
-<div class="show-row rev"><div class="show-copy"><p class="prod-tag alt">${icon('agents')}${esc(a.tag)}</p><h3>${esc(a.name)}</h3><p class="prod-line">${esc(a.tagline)}</p><p>${esc(a.short)}</p>
-<ul class="prod-points"><li>${icon('check')}Modelos locales en CPU o GPU propia, o frontier por agente</li><li>${icon('check')}Aprobación humana de la llamada exacta</li><li>${icon('check')}Piloto de 6 a 8 semanas con 2 a 3 agentes</li></ul>
-<div class="prod-actions">${btn('/soluciones/agents-platform/', 'Conocer Agents Platform', 'light')}${btn('/contacto/?area=agents-platform', 'Agendar diagnóstico', 'ghost-light')}</div></div>
-<div class="show-visual stack"><figure class="shot">${img('img/media/agents-catalogo.webp', 'Catálogo de agentes de Intellicore Agents Platform', 800, 449)}</figure>${approvalCard()}</div></div>
+  const card = (cls, ic, p, line, text, shot, alt, w, h, models, href, cta) => `<article class="pcard ${cls}"><p class="pcard-tag">${icon(ic)}${esc(p.tag)}</p><h3>${esc(p.name)}</h3><p class="pcard-line">${esc(line)}</p>
+<figure class="pcard-shot">${img(shot, alt, w, h)}</figure><p class="pcard-text">${esc(text)}</p>
+<ul class="pcard-models" aria-label="Modelos integrados">${models.map((m) => `<li>${esc(m)}</li>`).join('')}</ul>
+${btn(href, cta, 'link')}</article>`;
+  return `<div class="pcards">
+${card('pcard-devsense', 'infinity', d, 'AI Software Factory. No Babysitting as a Service.', 'DevSense resuelve de principio a fin la preparación del entorno, el desarrollo, las correcciones y la validación, hasta cumplir el requerimiento aprobado. Su equipo define la intención y aprueba la entrega.', 'img/media/devsense-960.webp', 'Panel de uso de pipelines de DevSense', 960, 624, ['Anthropic', 'OpenAI', 'Gemini'], '/soluciones/devsense/', 'Conocer DevSense')}
+${card('pcard-agents', 'agents', a, a.tagline.replace(/^Agentes de IA dentro/, 'Agentes de IA que operan dentro'), 'Modelos locales en CPU o GPU propia, modelos frontier por agente y aprobación humana sobre cada acción sensible. Una plataforma de agentes basada en skills, independiente del modelo que los ejecuta.', 'img/media/agents-catalogo.webp', 'Catálogo de agentes de Intellicore Agents Platform', 800, 449, ['Qwen3', 'Mistral', 'Muse Glimmer', 'Claude', 'GPT', 'Gemini', 'Grok'], '/soluciones/agents-platform/', 'Conocer Agents Platform')}
 </div>`;
+}
+
+export function productShowcase(which) {
+  const d = products.devsense; const a = products['agents-platform'];
+  if (which === 'devsense') return `<div class="show-row"><div class="show-copy"><p class="prod-tag">${icon('spark')}${esc(d.tag)}</p><h2>${esc(d.name)}</h2><p class="prod-line">${esc(d.tagline)}</p><p>${esc(d.short)}</p>
+<ul class="prod-points"><li>${icon('check')}Sandbox privado y QA full stack con evidencia</li><li>${icon('check')}Entrega en PR/MR de GitHub o GitLab; la integración la decide su equipo</li><li>${icon('check')}Piloto con hasta diez requerimientos</li></ul>
+<div class="prod-actions">${btn('/soluciones/devsense/', 'Conocer DevSense', 'primary')}<a class="btn btn-ghost" href="${d.external}" target="_blank" rel="noopener">devsense.ai${icon('external')}<span class="sr-only"> (abre en una pestaña nueva)</span></a></div></div>
+<div class="show-visual stack"><figure class="shot">${img('img/media/devsense-960.webp', 'Panel de uso de pipelines de DevSense', 960, 624)}</figure>${prCard()}</div></div>`;
+  return `<div class="show-row rev"><div class="show-copy"><p class="prod-tag alt">${icon('agents')}${esc(a.tag)}</p><h2>${esc(a.name)}</h2><p class="prod-line">${esc(a.tagline)}</p><p>${esc(a.short)}</p>
+<ul class="prod-points"><li>${icon('check')}Modelos locales en CPU o GPU propia, o frontier por agente</li><li>${icon('check')}Aprobación humana de la llamada exacta</li><li>${icon('check')}Piloto de 6 a 8 semanas con 2 a 3 agentes</li></ul>
+<div class="prod-actions">${btn('/soluciones/agents-platform/', 'Conocer Agents Platform', 'primary')}${btn('/contacto/?area=agents-platform', 'Agendar diagnóstico', 'ghost')}</div></div>
+<div class="show-visual stack"><figure class="shot">${img('img/media/agents-catalogo.webp', 'Catálogo de agentes de Intellicore Agents Platform', 800, 449)}</figure>${approvalCard()}</div></div>`;
 }
 
 export function home() {
@@ -65,20 +75,15 @@ export function home() {
 <div class="hero-actions">${btn('/contacto/', 'Solicitar una reunión', 'light')}${btn('/soluciones/', 'Explorar soluciones', 'ghost-light')}</div></div>
 <div class="hero-visual">${homeConsole()}<p class="float-chip fc-1">${icon('shield')}<span><strong>Incidente contenido</strong>18 min de respuesta</span></p><p class="float-chip fc-2">${icon('automation')}<span><strong>+1.300 h liberadas</strong>con robots de software</span></p></div>
 </div><div class="wrap">${trustStrip()}</div></section>
-${statsStrip()}
 <section class="section"><div class="wrap">
 <div class="sh-row">${sectionHead({ eyebrow: 'Soluciones', title: 'Cuatro áreas, un solo responsable técnico.', text: 'Diseñamos, implementamos y operamos la tecnología de punta a punta, para que su equipo no tenga que coordinar a cinco proveedores.' })}${btn('/soluciones/', 'Ver todas las soluciones', 'link')}</div>
 ${bento()}
 </div></section>
-<section class="section section-dark section-glow"><div class="wrap">
+<section class="section section-soft section-platforms"><div class="wrap">
 ${sectionHead({ eyebrow: 'Plataformas propias', title: 'Tecnología desarrollada por Intellicore.', text: 'Dos plataformas para desarrollar software y operar agentes de IA con control humano sobre lo que importa.' })}
-${productShowcase()}
+${platformCards()}
 </div></section>
-<section class="section"><div class="wrap">
-${sectionHead({ eyebrow: 'Cómo trabajamos', title: 'Del diagnóstico a la operación continua.', align: 'center' })}
-<ol class="journey">${[['target', 'Diagnóstico', 'En 30 minutos entendemos el problema, los sistemas involucrados y el resultado esperado.'], ['layers', 'Diseño e implementación', 'Ciclo de vida formal en cinco etapas, con hitos, control y pruebas en cada entrega.'], ['clock', 'Operación 7x24x365', 'Monitorización full stack y mesa de ayuda permanente para que nada se detenga.']].map(([ic, t, d], i) => `<li><p class="j-n">0${i + 1}</p><h3>${t}</h3><p>${d}</p></li>`).join('')}</ol>
-</div></section>
-<section class="section section-soft"><div class="wrap why">
+<section class="section"><div class="wrap why">
 <div class="why-intro">${sectionHead({ eyebrow: 'Por qué Intellicore', title: 'Experiencia en operaciones que no admiten pausas.' })}
 <p>Desde ${site.founded} trabajamos para organizaciones de sectores regulados y de operación continua, con un método formal y especialistas por área.</p>${btn('/portafolio/', 'Ver casos y alianzas', 'link')}</div>
 <ol class="why-list">
@@ -87,15 +92,15 @@ ${sectionHead({ eyebrow: 'Cómo trabajamos', title: 'Del diagnóstico a la opera
 <li><strong>Tecnología propia</strong><span>DevSense e Intellicore Agents Platform, desarrolladas y soportadas en Chile, en español.</span></li>
 <li><strong>Presencia regional</strong><span>Oficinas en Santiago, Bogotá y Lima.</span></li>
 </ol></div></section>
-<section class="section"><div class="wrap">
+<section class="section section-soft"><div class="wrap">
 ${sectionHead({ eyebrow: 'Clientes', title: 'Organizaciones que exigen continuidad trabajan con nosotros.', text: 'Telecomunicaciones, banca, industria y minería, gobierno y defensa.' })}
 ${clientsBlock()}
 </div></section>
-<section class="section section-soft"><div class="wrap">
+<section class="section"><div class="wrap">
 <div class="sh-row">${sectionHead({ eyebrow: 'Alianzas', title: 'Trabajamos con los fabricantes líderes de cada área.' })}${btn('/portafolio/#alianzas', 'Ver matriz de alianzas', 'link')}</div>
 <ul class="logo-grid logo-grid-dense">${allianceLogos.map(([k, n]) => logo('alianzas', k, n)).join('')}</ul>
 </div></section>
-<section class="section"><div class="wrap">
+<section class="section section-soft"><div class="wrap">
 <div class="sh-row">${sectionHead({ eyebrow: 'Contenido', title: 'Conocimiento para decidir mejor sobre tecnología.' })}${btn('/contenido/', 'Ver todo el contenido', 'link')}</div>
 <div class="cards-3">${latest.map(articleCard).join('')}</div>
 </div></section>
@@ -124,10 +129,11 @@ export function solutionsIndex() {
 <p class="area-h">${esc(s.h1)}</p><p>${esc(s.short)}</p>${miniVisual(s.slug)}
 <ul class="tick">${s.services.slice(0, 4).map((x) => `<li>${icon('check')}${esc(x[0])}</li>`).join('')}</ul>
 ${btn(`/soluciones/${s.slug}/`, `Ver ${s.name.toLowerCase()}`, 'link')}</article>`).join('')}</div></div></section>
-<section class="section section-dark section-glow" id="plataformas"><div class="wrap">${sectionHead({ eyebrow: 'Plataformas propias', title: 'DevSense e Intellicore Agents Platform.', text: 'Productos desarrollados por Intellicore que complementan las cuatro áreas.' })}${productShowcase()}</div></section>
-<section class="section"><div class="wrap split">${sectionHead({ eyebrow: 'Cómo trabajamos', title: 'Un ciclo de vida formal en cada proyecto.' })}
+<section class="section section-soft show-light" id="plataformas"><div class="wrap">${productShowcase('devsense')}</div></section>
+<section class="section show-light" id="agents-platform"><div class="wrap">${productShowcase('agents')}</div></section>
+<section class="section section-soft"><div class="wrap split">${sectionHead({ eyebrow: 'Cómo trabajamos', title: 'Un ciclo de vida formal en cada proyecto.' })}
 <ol class="steps">${[['Iniciación', 'Conocimiento del cliente y sus necesidades.'], ['Planificación', 'Tiempos y recursos requeridos.'], ['Ejecución', 'En la forma y los tiempos establecidos.'], ['Control', 'Monitoreo y seguimiento de cada actividad.'], ['Cierre', 'Entrega y paso a mantención.']].map(([t, d], i) => `<li><span>${i + 1}</span><strong>${t}</strong><p>${d}</p></li>`).join('')}</ol></div></section>
-<section class="section section-soft"><div class="wrap narrow">${sectionHead({ eyebrow: 'Preguntas frecuentes', title: 'Lo que suelen preguntarnos.' })}${faq(generalFaq)}</div></section>
+<section class="section"><div class="wrap narrow">${sectionHead({ eyebrow: 'Preguntas frecuentes', title: 'Lo que suelen preguntarnos.' })}${faq(generalFaq)}</div></section>
 ${ctaBand({ title: '¿No sabe por qué área empezar?', text: 'Cuéntenos el problema. Nosotros armamos el equipo adecuado.' })}`;
   return layout({
     path: '/soluciones/', title: 'Soluciones de TI para empresas en Chile | Intellicore',
