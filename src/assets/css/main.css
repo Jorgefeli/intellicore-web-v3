@@ -867,8 +867,7 @@ kbd{font:500 .75rem var(--font);border:1px solid var(--line-strong);border-radiu
 .hero .case-facts dd{color:var(--navy-800)}
 .hero .trust{border-top-color:var(--line)}
 .hero .trust>p{color:var(--ink-500)}
-.hero .trust img{filter:brightness(0);opacity:.55}
-.hero .trust li:hover img{opacity:.85}
+.hero .trust img{filter:none;opacity:1}
 .hero .shot,.hero .hero-team img{box-shadow:0 30px 60px -34px rgba(16,33,58,.4)}
 .hero .float-chip{background:#fff;border:1px solid var(--line);box-shadow:0 18px 36px -20px rgba(16,33,58,.35)}
 /* v5 · Interfaces ilustrativas claras dentro del hero */
