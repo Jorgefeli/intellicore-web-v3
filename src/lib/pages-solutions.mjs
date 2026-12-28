@@ -72,7 +72,7 @@ export function home() {
 <section class="hero hero-home"><div class="wrap">
 <div class="hero-copy"><p class="eyebrow">Ingeniería tecnológica desde ${site.founded}</p>
 <h1>Operamos, protegemos y automatizamos la TI que su negocio no puede detener.</h1>
-<p class="lead">Automatización, ciberseguridad, infraestructura <br class="br-wide">e ingeniería de software para América Latina.</p>
+<p class="lead">Automatización, ciberseguridad, infraestructura e ingeniería de software para América Latina.</p>
 <div class="hero-actions">${btn('/contacto/', 'Solicitar una reunión', 'primary')}${btn('/soluciones/', 'Explorar soluciones', 'ghost')}</div></div>
 <div class="hero-visual">${heroStage()}</div>
 </div><div class="wrap">${trustStrip()}</div></section>
