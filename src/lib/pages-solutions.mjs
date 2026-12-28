@@ -69,13 +69,13 @@ export function home() {
   const latest = [...articles].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 3);
   const allianceLogos = alliances.flatMap((g) => g.items).slice(0, 12);
   const body = `
-<section class="hero hero-home"><div class="wrap">
+<section class="hero hero-home"><div class="hero-top"><div class="wrap">
 <div class="hero-copy"><p class="eyebrow">Ingeniería tecnológica desde ${site.founded}</p>
 <h1>Operamos, protegemos y automatizamos la TI que su negocio no puede detener.</h1>
 <p class="lead">Automatización, ciberseguridad, infraestructura e ingeniería de software para América Latina.</p>
-<div class="hero-actions">${btn('/contacto/', 'Solicitar una reunión', 'primary')}${btn('/soluciones/', 'Explorar soluciones', 'ghost')}</div></div>
+<div class="hero-actions">${btn('/contacto/', 'Solicitar una reunión', 'light')}${btn('/soluciones/', 'Explorar soluciones', 'ghost-light')}</div></div>
 <div class="hero-visual">${heroStage()}</div>
-</div><div class="wrap">${trustStrip()}</div></section>
+</div></div><div class="wrap">${trustStrip()}</div></section>
 <section class="section section-soft"><div class="wrap">
 <div class="sh-row">${sectionHead({ eyebrow: 'Soluciones', title: 'Cuatro áreas, un solo responsable técnico.', text: 'Diseñamos, implementamos y operamos la tecnología de punta a punta, para que su equipo no tenga que coordinar a cinco proveedores.' })}${btn('/soluciones/', 'Ver todas las soluciones', 'link')}</div>
 ${bento()}

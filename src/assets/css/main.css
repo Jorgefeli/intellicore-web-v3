@@ -1068,3 +1068,19 @@ kbd{font:500 .75rem var(--font);border:1px solid var(--line-strong);border-radiu
 .st-srv .st-boards li{padding:calc(var(--u)*.62) calc(var(--u)*.8)}
 .st-srv .st-edit .st-code{padding:calc(var(--u)*1.2) calc(var(--u)*1.4)}
 .st-thead{display:flex;align-items:center;gap:calc(var(--u)*1);padding:calc(var(--u)*.8) calc(var(--u)*1.4);border-bottom:1px solid var(--line);font-size:calc(var(--u)*1.05);color:var(--navy-800)}
+
+/* v5 · Portada: degradado azul, más oscuro detrás del título, con textura de código casi invisible */
+.hero-home{padding-top:0}
+.hero-top{--fin:45%;--luz:70%;--ancho:38%;position:relative;isolation:isolate;padding-top:calc(var(--hdr-space) + clamp(36px,4vw,80px));background:
+  linear-gradient(transparent 62%,#fff 97%),
+  radial-gradient(var(--ancho) 34% at 0 4%,rgba(143,195,234,.75),transparent),
+  radial-gradient(var(--ancho) 38% at 100% 0,rgba(90,174,222,.6),transparent),
+  radial-gradient(42% 30% at 0 var(--luz),rgba(124,186,232,.8),transparent),
+  radial-gradient(40% 32% at 100% var(--luz),rgba(90,174,222,.55),transparent),
+  linear-gradient(172deg,#24487C 0,#0F2145 16%,#0F2145 calc(var(--fin) - 9%),#1E3660 var(--fin),#4478B4 calc(var(--fin) + 17%),#A9CDEA calc(var(--fin) + 36%),#fff)}
+.hero-top::before{content:"";position:absolute;inset:0;z-index:-1;background:url(../img/media/hero-codigo.svg) 50% 0;opacity:.2;pointer-events:none;-webkit-mask-image:radial-gradient(60% 46% at 50% 30%,rgba(0,0,0,.3) 40%,#000);mask-image:radial-gradient(60% 46% at 50% 30%,rgba(0,0,0,.3) 40%,#000)}
+.hero-home h1{color:#fff}
+.hero-home .lead{color:#DCE7F5;text-wrap:balance}
+.hero-home .eyebrow{color:var(--sky-100)}
+@media (max-width:1080px){.hero-top{--fin:57%;--luz:82%;--ancho:24%}}
+@media (max-width:759px){.hero-top{--fin:69%;--luz:88%;--ancho:20%}}
