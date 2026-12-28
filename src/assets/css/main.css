@@ -1260,14 +1260,14 @@ kbd{font:500 .75rem var(--font);border:1px solid var(--line-strong);border-radiu
 .cp-ask dl{grid-template-columns:1fr 1fr}.cp-ask dl div:last-child{grid-column:1/-1}
 }
 
-/* v5 · Por qué Intellicore: fondo claro de Soluciones y cuatro cuadros que se abren al pasar el cursor */
+/* v5 · Por qué Intellicore: fondo claro de Soluciones y cuatro temas separados por una línea que se abren al pasar el cursor */
 .section-why h2 em{font-style:normal;font-weight:600}
 .why-intro .sh{margin-bottom:20px}
-.why-list{display:grid;gap:12px;margin:0;padding:0;list-style:none}
-.wy{border:1px solid var(--line-strong);border-radius:18px;transition:background-color .35s,border-color .35s}
-.wy.on{background:#fff}
+.why-list{display:grid;margin:0;padding:0;list-style:none}
+.wy{position:relative;border-radius:18px;transition:background-color .35s,box-shadow .35s}
+.wy:not(:last-child)::after{content:"";position:absolute;inset:auto 0 0;height:1px;background:var(--line-strong);transition:opacity .25s}
 .wy h3{margin:0;font-size:1rem;letter-spacing:0;line-height:1.35}
-.wy button{display:flex;align-items:center;gap:16px;width:100%;padding:16px 20px;border:0;border-radius:18px;background:none;color:var(--navy-800);font:inherit;text-align:left;cursor:pointer}
+.wy button{display:flex;align-items:center;gap:16px;width:100%;padding:18px 0;border:0;border-radius:18px;background:none;color:var(--navy-800);font:inherit;text-align:left;cursor:pointer}
 .wy button:focus-visible{outline-offset:-4px;border-radius:18px}
 .wy-n{flex:none;width:28px;font-size:.85rem;color:var(--blue-600)}
 .wy-t{flex:1;min-width:0;font-size:1.1rem;font-weight:500}
@@ -1276,7 +1276,7 @@ kbd{font:500 .75rem var(--font);border:1px solid var(--line-strong);border-radiu
 .wy.on button>.ic{transform:rotate(180deg)}
 .wy-body{display:none}
 .wy.on .wy-body{display:block}
-.wy-in{padding:0 20px 20px}
+.wy-in{padding:0 0 24px}
 .wy-in p{margin:0 0 16px;font-size:.98rem;line-height:1.6}
 .wy-steps,.wy-logos{margin:0;padding:0;list-style:none}
 .wy-steps{display:grid;gap:12px}
@@ -1306,6 +1306,9 @@ kbd{font:500 .75rem var(--font);border:1px solid var(--line-strong);border-radiu
 }
 @media (min-width:960px){
 .why{align-items:start}
+.wy button{padding-inline:20px}
+.wy:hover{z-index:1;background:#fff;box-shadow:0 18px 44px -14px rgba(18,38,74,.24),0 3px 10px rgba(18,38,74,.06)}
+.wy:hover::after,.wy:has(+ .wy:hover)::after{opacity:0}
 .wy-body,.wy.on .wy-body{display:grid;grid-template-rows:0fr;visibility:hidden;opacity:0;transition:grid-template-rows .45s cubic-bezier(.4,0,.2,1),opacity .3s,visibility 0s .45s}
 .wy.on .wy-body{grid-template-rows:1fr;visibility:visible;opacity:1;transition:grid-template-rows .45s cubic-bezier(.4,0,.2,1),opacity .4s .1s}
 .wy-in{min-height:0;overflow:hidden;padding:0 20px 0 64px}
