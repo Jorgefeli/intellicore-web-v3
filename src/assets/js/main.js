@@ -67,7 +67,7 @@
       Object.keys(map).forEach(function (id) { io.observe(d.getElementById(id)); });
     }
     var rv = new IntersectionObserver(function (entries) { entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); rv.unobserve(en.target); } }); }, { rootMargin: '0px 0px -8% 0px' });
-    d.querySelectorAll('.section .sh, .sol-rows, .prod-panels, .cards-3, .problems, .benefits, .apps, .feat, .flow, .layers').forEach(function (el) {
+    d.querySelectorAll('.section .sh, .sol-rows, .prod-panels, .hc-list, .cards-3, .problems, .benefits, .apps, .feat, .flow, .layers').forEach(function (el) {
       if (el.getBoundingClientRect().top > window.innerHeight) { el.classList.add('reveal'); rv.observe(el); }
     });
   }

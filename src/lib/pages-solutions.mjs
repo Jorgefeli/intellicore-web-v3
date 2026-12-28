@@ -5,6 +5,7 @@ import { esc, attr, url, icon, btn, img, pending, sectionHead, breadcrumbs, brea
 import { articleCard } from './pages-content.mjs';
 import { heroStage } from './hero-stage.mjs';
 import { whySection } from './why.mjs';
+import { casesSection } from './home-cases.mjs';
 import { copilotScreen } from './copilot-screen.mjs';
 import { mockSolution, miniVisual, prCard, approvalCard } from './mockups.mjs';
 
@@ -110,15 +111,16 @@ ${serviceExplorer()}
 ${platformCards()}
 </div></section>
 ${whySection()}
-<section class="section"><div class="wrap">
+${casesSection()}
+<section class="section section-soft"><div class="wrap">
 ${sectionHead({ eyebrow: 'Clientes', title: 'Organizaciones que exigen continuidad trabajan con nosotros.', text: 'Telecomunicaciones, banca, industria y minería, gobierno y defensa.' })}
 ${clientsBlock()}
 </div></section>
-<section class="section section-soft"><div class="wrap">
+<section class="section"><div class="wrap">
 <div class="sh-row">${sectionHead({ eyebrow: 'Alianzas', title: 'Trabajamos con los fabricantes líderes de cada área.' })}${btn('/portafolio/#alianzas', 'Ver matriz de alianzas', 'link')}</div>
 <ul class="logo-grid logo-grid-dense">${allianceLogos.map(([k, n]) => logo('alianzas', k, n)).join('')}</ul>
 </div></section>
-<section class="section"><div class="wrap">
+<section class="section section-soft"><div class="wrap">
 <div class="sh-row">${sectionHead({ eyebrow: 'Contenido', title: 'Conocimiento para decidir mejor sobre tecnología.' })}${btn('/contenido/', 'Ver todo el contenido', 'link')}</div>
 <div class="cards-3">${latest.map(articleCard).join('')}</div>
 </div></section>
