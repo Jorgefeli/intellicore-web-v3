@@ -1,4 +1,4 @@
-// Intellicore v4 · JavaScript mínimo, sin dependencias. El sitio funciona sin JS (formulario incluido).
+// Intellicore v5 · JavaScript mínimo, sin dependencias. El sitio funciona sin JS (formulario incluido).
 (function () {
   'use strict';
   var d = document, root = d.body.getAttribute('data-root') || '/', preview = d.body.getAttribute('data-mode') === 'preview';
