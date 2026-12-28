@@ -163,25 +163,24 @@
     });
   }
 
-  // Clientes: el rubro bajo el cursor (o el que se toca) muestra sus logos
-  var ct = d.querySelector('[data-clients]');
-  if (ct) {
-    var ctTabs = ct.querySelectorAll('.ct-tab'), ctWait;
-    var ctOpen = function (b) {
-      ctTabs.forEach(function (x) {
+  // Clientes y Alianzas: la categoría bajo el cursor (o la que se toca) muestra sus logos
+  d.querySelectorAll('[data-tabs]').forEach(function (box) {
+    var tabs = box.querySelectorAll('.ct-tab'), wait;
+    var open = function (b) {
+      tabs.forEach(function (x) {
         x.setAttribute('aria-expanded', x === b);
         d.getElementById(x.getAttribute('aria-controls')).classList.toggle('on', x === b);
       });
     };
-    ctTabs.forEach(function (b) {
-      b.addEventListener('click', function () { ctOpen(b); });
+    tabs.forEach(function (b) {
+      b.addEventListener('click', function () { open(b); });
       b.addEventListener('pointerenter', function (e) {
-        clearTimeout(ctWait);
-        if (e.pointerType === 'mouse') ctWait = setTimeout(function () { ctOpen(b); }, 80);
+        clearTimeout(wait);
+        if (e.pointerType === 'mouse') wait = setTimeout(function () { open(b); }, 80);
       });
-      b.addEventListener('pointerleave', function () { clearTimeout(ctWait); });
+      b.addEventListener('pointerleave', function () { clearTimeout(wait); });
     });
-  }
+  });
 
   // Ilustraciones de Soluciones: un puntero dibujado recorre la interfaz y la usa, como si alguien estuviera trabajando.
   // Solo funciona con la ilustración a la vista y nunca con movimiento reducido. Devuelve la función que la reinicia.

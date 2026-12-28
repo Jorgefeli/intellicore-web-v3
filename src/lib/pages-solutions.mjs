@@ -31,11 +31,15 @@ export function productPanels() {
 </div>`;
 }
 
-// Portada: los rubros en una línea y, debajo, los logos del rubro que se apunta (o se toca).
-function clientTabs() {
-  return `<div class="ct" data-clients><ul class="ct-tabs">${clientSectors.map((g, i) => `<li><button type="button" class="ct-tab" aria-expanded="${!i}" aria-controls="ct-${i + 1}">${esc(g.name)}</button></li>`).join('')}</ul>
-<div class="ct-panel">${clientSectors.map((g, i) => `<ul class="ct-logos ct-${g.items.length}${i ? '' : ' on'}" id="ct-${i + 1}" aria-label="${attr(g.name)}">${g.items.map(([k, n]) => `<li>${img(`img/logos/clientes/${k}.webp`, n, 160, 64)}</li>`).join('')}</ul>`).join('')}</div></div>${pending('Logos tomados de la presentación institucional y del sitio actual. Confirmar la autorización de uso de cada marca antes de publicar.')}`;
+// Portada (Clientes y Alianzas): categorías en una línea y, debajo, los logos de la que se apunta (o se toca).
+function logoTabs(dir, groups) {
+  return `<div class="ct" data-tabs><ul class="ct-tabs ct-n${groups.length}">${groups.map((g, i) => `<li><button type="button" class="ct-tab" aria-expanded="${!i}" aria-controls="${dir}-${i + 1}">${esc(g.name)}</button></li>`).join('')}</ul>
+<div class="ct-panel">${groups.map((g, i) => `<ul class="ct-logos ct-${g.items.length}${i ? '' : ' on'}" id="${dir}-${i + 1}" aria-label="${attr(g.name)}">${g.items.map(([k, n]) => `<li>${img(`img/logos/${dir}/${k}.webp`, n, 160, 64)}</li>`).join('')}</ul>`).join('')}</div></div>`;
 }
+
+// Alianzas en cinco categorías: automatización e IA se muestran juntas (IA tiene una sola marca).
+const allianceTabs = [['Ciberseguridad', 'Ciberseguridad'], ['Redes y telecomunicaciones', 'Redes y telecomunicaciones'], ['Automatización e IA', 'Automatización y observabilidad', 'Inteligencia artificial'], ['Infraestructura y plataformas', 'Infraestructura y plataformas'], ['Hardware', 'Hardware']]
+  .map(([name, ...areas]) => ({ name, items: byArea(areas).flatMap((a) => a.items) }));
 
 function clientsBlock() {
   return `<div class="clients">${clientSectors.map((s) => `<div class="client-sector"><p class="cs-name">${esc(s.name)}</p><ul class="logo-grid">${s.items.map(([k, n]) => logo('clientes', k, n)).join('')}</ul></div>`).join('')}</div>${pending('Logos tomados de la presentación institucional y del sitio actual. Confirmar la autorización de uso de cada marca antes de publicar.')}`;
@@ -99,7 +103,6 @@ export function productShowcase(which) {
 
 export function home() {
   const latest = [...articles].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 3);
-  const allianceLogos = alliances.flatMap((g) => g.items).slice(0, 12);
   const body = `
 <section class="hero hero-home"><div class="hero-top"><div class="wrap">
 <div class="hero-copy"><p class="eyebrow">Ingeniería tecnológica desde ${site.founded}</p>
@@ -120,13 +123,13 @@ ${whySection()}
 ${casesSection()}
 <section class="section section-soft"><div class="wrap">
 ${sectionHead({ eyebrow: 'Clientes', title: 'Organizaciones que exigen continuidad trabajan con nosotros' })}
-${clientTabs()}
-</div></section>
-<section class="section"><div class="wrap">
-<div class="sh-row">${sectionHead({ eyebrow: 'Alianzas', title: 'Trabajamos con los fabricantes líderes de cada área.' })}${btn('/portafolio/#alianzas', 'Ver matriz de alianzas', 'link')}</div>
-<ul class="logo-grid logo-grid-dense">${allianceLogos.map(([k, n]) => logo('alianzas', k, n)).join('')}</ul>
+${logoTabs('clientes', clientSectors)}
 </div></section>
 <section class="section section-soft"><div class="wrap">
+<div class="sh-row sh-row-end">${sectionHead({ eyebrow: 'Alianzas', title: 'Trabajamos con los fabricantes líderes de cada área' })}${btn('/portafolio/#alianzas', 'Ver matriz de alianzas', 'link')}</div>
+${logoTabs('alianzas', allianceTabs)}
+</div></section>
+<section class="section"><div class="wrap">
 <div class="sh-row">${sectionHead({ eyebrow: 'Contenido', title: 'Conocimiento para decidir mejor sobre tecnología.' })}${btn('/contenido/', 'Ver todo el contenido', 'link')}</div>
 <div class="cards-3">${latest.map(articleCard).join('')}</div>
 </div></section>

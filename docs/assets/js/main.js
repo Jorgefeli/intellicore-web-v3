@@ -138,24 +138,23 @@ if (e.pointerType === 'mouse') whyWait = setTimeout(function () { whyOpen(li); }
 li.addEventListener('pointerleave', function () { clearTimeout(whyWait); });
 });
 }
-var ct = d.querySelector('[data-clients]');
-if (ct) {
-var ctTabs = ct.querySelectorAll('.ct-tab'), ctWait;
-var ctOpen = function (b) {
-ctTabs.forEach(function (x) {
+d.querySelectorAll('[data-tabs]').forEach(function (box) {
+var tabs = box.querySelectorAll('.ct-tab'), wait;
+var open = function (b) {
+tabs.forEach(function (x) {
 x.setAttribute('aria-expanded', x === b);
 d.getElementById(x.getAttribute('aria-controls')).classList.toggle('on', x === b);
 });
 };
-ctTabs.forEach(function (b) {
-b.addEventListener('click', function () { ctOpen(b); });
+tabs.forEach(function (b) {
+b.addEventListener('click', function () { open(b); });
 b.addEventListener('pointerenter', function (e) {
-clearTimeout(ctWait);
-if (e.pointerType === 'mouse') ctWait = setTimeout(function () { ctOpen(b); }, 80);
+clearTimeout(wait);
+if (e.pointerType === 'mouse') wait = setTimeout(function () { open(b); }, 80);
 });
-b.addEventListener('pointerleave', function () { clearTimeout(ctWait); });
+b.addEventListener('pointerleave', function () { clearTimeout(wait); });
 });
-}
+});
 function sxWorker(box) {
 if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return function () {};
 var timer, seen = false, live = null;
