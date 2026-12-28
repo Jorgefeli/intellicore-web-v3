@@ -4,6 +4,7 @@ import { articles } from '../data/articles.mjs';
 import { esc, attr, url, icon, btn, img, pending, sectionHead, breadcrumbs, breadcrumbLd, ctaBand, faq, faqLd, logo, networkArt, layout, orgLd, abs } from './html.mjs';
 import { articleCard } from './pages-content.mjs';
 import { heroStage } from './hero-stage.mjs';
+import { whySection } from './why.mjs';
 import { copilotScreen } from './copilot-screen.mjs';
 import { mockSolution, miniVisual, prCard, approvalCard } from './mockups.mjs';
 
@@ -108,15 +109,7 @@ ${serviceExplorer()}
 <header class="sh sh-plat"><p class="eyebrow">Plataformas propias</p><h2>Tecnología desarrollada por Intellicore</h2><p class="lead"><span>Dos plataformas para desarrollar software y operar agentes de IA</span> <span>con control humano sobre lo que importa.</span></p></header>
 ${platformCards()}
 </div></section>
-<section class="section"><div class="wrap why">
-<div class="why-intro">${sectionHead({ eyebrow: 'Por qué Intellicore', title: 'Experiencia en operaciones que no admiten pausas.' })}
-<p>Desde ${site.founded} trabajamos para organizaciones de sectores regulados y de operación continua, con un método formal y especialistas por área.</p>${btn('/portafolio/', 'Ver casos y alianzas', 'link')}</div>
-<ol class="why-list">
-<li><strong>Método formal en cinco etapas</strong><span>Iniciación, planificación, ejecución, control y cierre, con altos estándares de seguridad y gestión de procesos.</span></li>
-<li><strong>Fabricantes líderes, un integrador</strong><span>Stellar Cyber, Versa Networks, UiPath, Red Hat, Dell y otras marcas, combinadas según su necesidad.</span></li>
-<li><strong>Tecnología propia</strong><span>DevSense e Intellicore Agents Platform, desarrolladas y soportadas en Chile, en español.</span></li>
-<li><strong>Presencia regional</strong><span>Oficinas en Santiago, Bogotá y Lima.</span></li>
-</ol></div></section>
+${whySection()}
 <section class="section section-soft"><div class="wrap">
 ${sectionHead({ eyebrow: 'Clientes', title: 'Organizaciones que exigen continuidad trabajan con nosotros.', text: 'Telecomunicaciones, banca, industria y minería, gobierno y defensa.' })}
 ${clientsBlock()}

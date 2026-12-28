@@ -67,7 +67,7 @@
       Object.keys(map).forEach(function (id) { io.observe(d.getElementById(id)); });
     }
     var rv = new IntersectionObserver(function (entries) { entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); rv.unobserve(en.target); } }); }, { rootMargin: '0px 0px -8% 0px' });
-    d.querySelectorAll('.section .sh, .sol-rows, .prod-panels, .why-list, .cards-3, .problems, .benefits, .apps, .feat, .flow, .layers').forEach(function (el) {
+    d.querySelectorAll('.section .sh, .sol-rows, .prod-panels, .cards-3, .problems, .benefits, .apps, .feat, .flow, .layers').forEach(function (el) {
       if (el.getBoundingClientRect().top > window.innerHeight) { el.classList.add('reveal'); rv.observe(el); }
     });
   }
@@ -137,6 +137,29 @@
         if (dy) window.scrollBy({ top: dy, behavior: 'instant' });
         sxPlay();
       });
+    });
+  }
+
+  // Por qué Intellicore: el cuadro bajo el cursor se abre; en pantallas táctiles, el que se toca
+  var why = d.querySelector('[data-why]');
+  if (why) {
+    var whyItems = why.querySelectorAll('.wy'), whyWait;
+    var whyOpen = function (li) {
+      if (li.classList.contains('on')) return;
+      var b = li.querySelector('button'), y = b.getBoundingClientRect().top;
+      whyItems.forEach(function (x) {
+        x.classList.toggle('on', x === li);
+        x.querySelector('button').setAttribute('aria-expanded', x === li);
+      });
+      if (window.innerWidth < 960) window.scrollBy({ top: b.getBoundingClientRect().top - y, behavior: 'instant' });
+    };
+    whyItems.forEach(function (li) {
+      li.querySelector('button').addEventListener('click', function () { whyOpen(li); });
+      li.addEventListener('pointerenter', function (e) {
+        clearTimeout(whyWait);
+        if (e.pointerType === 'mouse') whyWait = setTimeout(function () { whyOpen(li); }, 80);
+      });
+      li.addEventListener('pointerleave', function () { clearTimeout(whyWait); });
     });
   }
 
