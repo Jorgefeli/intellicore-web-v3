@@ -69,10 +69,10 @@ export function home() {
   const allianceLogos = alliances.flatMap((g) => g.items).slice(0, 12);
   const body = `
 <section class="hero hero-home"><div class="wrap hero-grid">
-<div class="hero-copy"><p class="eyebrow eyebrow-light">Ingeniería tecnológica desde ${site.founded}</p>
+<div class="hero-copy"><p class="eyebrow">Ingeniería tecnológica desde ${site.founded}</p>
 <h1>Operamos, protegemos y automatizamos la TI que su negocio no puede detener.</h1>
 <p class="lead">Automatización, ciberseguridad, infraestructura e ingeniería de software para telecomunicaciones, banca, minería y gobierno, desde Chile, Colombia y Perú.</p>
-<div class="hero-actions">${btn('/contacto/', 'Solicitar una reunión', 'light')}${btn('/soluciones/', 'Explorar soluciones', 'ghost-light')}</div></div>
+<div class="hero-actions">${btn('/contacto/', 'Solicitar una reunión', 'primary')}${btn('/soluciones/', 'Explorar soluciones', 'ghost')}</div></div>
 <div class="hero-visual">${homeConsole()}<p class="float-chip fc-1">${icon('shield')}<span><strong>Incidente contenido</strong>18 min de respuesta</span></p><p class="float-chip fc-2">${icon('automation')}<span><strong>+1.300 h liberadas</strong>con robots de software</span></p></div>
 </div><div class="wrap">${trustStrip()}</div></section>
 <section class="section"><div class="wrap">
@@ -121,9 +121,9 @@ export function solutionsIndex() {
   ];
   const body = `
 <section class="hero hero-page"><div class="wrap">${breadcrumbs(crumbs)}
-<p class="eyebrow eyebrow-light">Soluciones</p><h1>Tecnología que resuelve problemas de negocio, no sólo de TI.</h1>
+<p class="eyebrow">Soluciones</p><h1>Tecnología que resuelve problemas de negocio, no sólo de TI.</h1>
 <p class="lead">Cuatro áreas de solución y dos plataformas propias. Cada una parte de un problema concreto de su operación y termina en un resultado que se puede medir.</p>
-<div class="hero-actions">${btn('/contacto/', 'Contactar a un especialista', 'light')}${btn('#plataformas', 'Ver plataformas propias', 'ghost-light')}</div></div></section>
+<div class="hero-actions">${btn('/contacto/', 'Contactar a un especialista', 'primary')}${btn('#plataformas', 'Ver plataformas propias', 'ghost')}</div></div></section>
 <section class="section"><div class="wrap"><div class="area-list">${solutions.map((s) => `
 <article class="area"><div class="area-head"><span class="sol-num">${s.num}</span>${icon(s.icon)}<h2><a href="${url(`/soluciones/${s.slug}/`)}">${esc(s.name)}</a></h2></div>
 <p class="area-h">${esc(s.h1)}</p><p>${esc(s.short)}</p>${miniVisual(s.slug)}
@@ -150,8 +150,8 @@ export function solutionPage(s) {
   const prods = s.products.map((k) => products[k]);
   const body = `
 <section class="hero hero-page"><div class="wrap hero-grid">
-<div>${breadcrumbs(crumbs)}<p class="eyebrow eyebrow-light">${esc(s.eyebrow)}</p><h1>${esc(s.h1)}</h1><p class="lead">${esc(s.lead)}</p>
-<div class="hero-actions">${btn(`/contacto/?area=${s.slug}`, 'Agendar un diagnóstico', 'light')}${btn('#servicios', 'Ver servicios', 'ghost-light')}</div></div>
+<div>${breadcrumbs(crumbs)}<p class="eyebrow">${esc(s.eyebrow)}</p><h1>${esc(s.h1)}</h1><p class="lead">${esc(s.lead)}</p>
+<div class="hero-actions">${btn(`/contacto/?area=${s.slug}`, 'Agendar un diagnóstico', 'primary')}${btn('#servicios', 'Ver servicios', 'ghost')}</div></div>
 <div class="hero-visual">${mockSolution(s.slug)}</div></div></section>
 <nav class="subnav" aria-label="En esta página"><div class="wrap"><ul><li><a href="#desafios">Desafíos</a></li><li><a href="#servicios">Servicios</a></li><li><a href="#beneficios">Beneficios</a></li><li><a href="#aplicaciones">Aplicaciones</a></li>${groups.length ? '<li><a href="#alianzas">Alianzas</a></li>' : ''}<li><a href="#preguntas">Preguntas</a></li></ul></div></nav>
 <section class="section" id="desafios"><div class="wrap">${sectionHead({ eyebrow: 'Desafíos de negocio', title: 'Lo que suele frenar a las organizaciones.' })}

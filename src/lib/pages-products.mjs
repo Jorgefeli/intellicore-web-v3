@@ -24,9 +24,9 @@ export function devsense() {
   ];
   const body = `
 <section class="hero hero-page hero-devsense"><div class="wrap hero-grid">
-<div>${breadcrumbs(crumbs)}<p class="eyebrow eyebrow-light">Plataforma propia · AI Software Factory</p><h1>DevSense: de un requerimiento aprobado a software probado.</h1>
+<div>${breadcrumbs(crumbs)}<p class="eyebrow">Plataforma propia · AI Software Factory</p><h1>DevSense: de un requerimiento aprobado a software probado.</h1>
 <p class="lead">DevSense resuelve de principio a fin la preparación del entorno, el desarrollo, las correcciones y la validación, hasta cumplir el requerimiento aprobado. Su equipo define la intención y aprueba la entrega.</p>
-<div class="hero-actions">${btn('/contacto/?area=devsense', 'Solicitar un piloto', 'light')}<a class="btn btn-ghost-light" href="${p.external}" target="_blank" rel="noopener">Visitar devsense.ai${icon('external')}<span class="sr-only"> (abre en una pestaña nueva)</span></a></div></div>
+<div class="hero-actions">${btn('/contacto/?area=devsense', 'Solicitar un piloto', 'primary')}<a class="btn btn-ghost" href="${p.external}" target="_blank" rel="noopener">Visitar devsense.ai${icon('external')}<span class="sr-only"> (abre en una pestaña nueva)</span></a></div></div>
 <div class="hero-visual stack"><figure class="shot">${img('img/media/devsense-960.webp', 'Panel de uso de pipelines de DevSense', 960, 624, { lazy: false })}</figure>${prCard()}</div>
 </div></section>
 <nav class="subnav" aria-label="En esta página"><div class="wrap"><ul><li><a href="#diferencial">Diferencial</a></li><li><a href="#como-funciona">Cómo funciona</a></li><li><a href="#casos-de-uso">Casos de uso</a></li><li><a href="#seguridad">Seguridad</a></li><li><a href="#modalidades">Modalidades</a></li><li><a href="#piloto">Piloto</a></li></ul></div></nav>
@@ -79,9 +79,9 @@ export function agents() {
   ];
   const body = `
 <section class="hero hero-page hero-agents"><div class="wrap hero-grid">
-<div>${breadcrumbs(crumbs)}<p class="eyebrow eyebrow-light">Plataforma propia · Agentes de IA</p><h1>Agentes de IA que operan dentro de su infraestructura.</h1>
+<div>${breadcrumbs(crumbs)}<p class="eyebrow">Plataforma propia · Agentes de IA</p><h1>Agentes de IA que operan dentro de su infraestructura.</h1>
 <p class="lead">Modelos locales en CPU o GPU propia, modelos frontier por agente y aprobación humana sobre cada acción sensible. Una plataforma basada en skills, independiente del modelo que los ejecuta.</p>
-<div class="hero-actions">${btn('/contacto/?area=agents-platform', 'Agendar sesión de diagnóstico', 'light')}${btn('#arquitectura', 'Ver arquitectura', 'ghost-light')}</div>${pending('Confirmar nombre comercial definitivo y fecha de lanzamiento público de la plataforma.')}</div>
+<div class="hero-actions">${btn('/contacto/?area=agents-platform', 'Agendar sesión de diagnóstico', 'primary')}${btn('#arquitectura', 'Ver arquitectura', 'ghost')}</div>${pending('Confirmar nombre comercial definitivo y fecha de lanzamiento público de la plataforma.')}</div>
 <div class="hero-visual stack"><figure class="shot">${img('img/media/agents-catalogo.webp', 'Catálogo de agentes con versión, estado y canales', 800, 449, { lazy: false })}</figure>${approvalCard()}</div>
 </div></section>
 <nav class="subnav" aria-label="En esta página"><div class="wrap"><ul><li><a href="#plataforma">Plataforma</a></li><li><a href="#arquitectura">Arquitectura</a></li><li><a href="#modelos">Modelos</a></li><li><a href="#control">Control</a></li><li><a href="#comparativa">Comparativa</a></li><li><a href="#piloto">Piloto</a></li></ul></div></nav>
