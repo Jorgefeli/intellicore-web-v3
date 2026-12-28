@@ -102,10 +102,10 @@ function header() {
   }).join('');
   return `<a class="skip" href="#main">Saltar al contenido</a>
 <header class="site-header"><div class="hdr">
+<a class="brand" href="${url('/')}" aria-label="Intellicore, ir al inicio"><img src="${asset('img/brand/logo.svg')}" alt="Intellicore" width="148" height="25"></a>
 <button class="icon-btn sq menu-btn" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Abrir menú">${icon('menu', 'ic i-open')}${icon('close', 'ic i-close')}</button>
 <nav class="main-nav" id="main-nav" aria-label="Principal"><ul>${items}</ul>
 <div class="nav-mobile-cta">${btn('/contacto/', 'Contáctenos')}</div></nav>
-<a class="brand" href="${url('/')}" aria-label="Intellicore, ir al inicio"><img src="${asset('img/brand/logo.svg')}" alt="Intellicore" width="148" height="25"></a>
 <div class="hdr-actions">
 ${btn('/contacto/', 'Contáctenos', 'primary', ' data-hdr-cta')}
 </div></div></header>
