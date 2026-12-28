@@ -836,3 +836,20 @@ kbd{font:500 .75rem var(--font);border:1px solid var(--line-strong);border-radiu
 @media (min-width:960px){.pcards{grid-template-rows:repeat(7,auto);row-gap:0}.pcard{display:grid;grid-template-rows:subgrid;grid-row:span 7;align-content:start}.pcard .btn-link{align-self:end;justify-self:start}.pcard-tag{justify-self:start}.pcard-models{align-self:start}}
 /* v5 · Menú móvil: texto blanco en el botón Contáctenos */
 .main-nav .nav-mobile-cta .btn{color:#fff;font-weight:500}
+/* v5 · Header: menú a la izquierda, logo centrado, CTA a la derecha */
+.hdr,.site-header.scrolled .hdr{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}
+.main-nav{grid-column:1;grid-row:1;margin:0}
+.brand{grid-column:2;grid-row:1}
+.hdr-actions{grid-column:3;grid-row:1;justify-self:end}
+.menu-btn{grid-column:1;grid-row:1;justify-self:start}
+@media (min-width:1081px){
+  .main-nav>ul>li{white-space:nowrap}
+  .mega{left:0;transform:translate(0,6px);white-space:normal}
+  .has-mega:hover .mega,.has-mega.open .mega,.has-mega:focus-within .mega{transform:none}
+}
+@media (min-width:1081px) and (max-width:1280px){
+  .hdr,.site-header.scrolled .hdr{gap:16px}
+  .brand img{width:130px}
+  .main-nav>ul{gap:16px}
+  .main-nav>ul>li>a{font-size:.9rem}
+}
