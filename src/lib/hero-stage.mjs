@@ -21,22 +21,23 @@ const availability = () => card('Disponibilidad', `${metric('99,98%', 'últimos 
 function desktop() {
   const modules = [['automation', 'Procesos'], ['shield', 'Seguridad'], ['server', 'Redes'], ['code', 'Software'], ['agents', 'Agentes'], ['users', 'Equipos']];
   const boards = [['target', 'Centro de operaciones'], ['shield', 'CyberSOC'], ['globe', 'Red SD-WAN'], ['automation', 'Robots RPA'], ['code', 'Entregas CI/CD']];
-  return `<div class="st-desktop"><div class="st-side">${img('img/brand/logo.svg', '', 148, 25, { lazy: false })}
+  return `<div class="st-side">${img('img/brand/logo.svg', '', 148, 25, { lazy: false })}
 <p class="st-proj"><b>TI</b><span>Operación TI<small>Producción</small></span>${icon('chevron')}</p>
 <ul class="st-mods">${modules.map(([i, t]) => `<li>${icon(i)}${t}</li>`).join('')}</ul>
 <p class="st-lab">Paneles</p><ul class="st-boards">${boards.map(([i, t], n) => `<li${n ? '' : ' class="on"'}>${icon(i)}${t}</li>`).join('')}</ul></div>
 <div class="st-main">${head('target')}
 <div class="st-r1">${availability()}${card('Automatización', gauge(73, '73%'))}${card('Incidentes', `${metric('3', 'abiertos', '-62%')}${area([9, 8, 8, 7, 6, 5, 4, 3], 90, '#8FC3EA')}`, 'st-flush')}</div>
 <div class="st-r2">${card('Eventos de seguridad', area(EVENTS, 150))}${card('Servicios', services())}</div>
-<div class="st-r2">${card('Despliegues por semana', area([3, 4, 4, 6, 7, 9, 10, 12], 150, '#AEB9F2'))}${card('Robots', services())}</div></div></div>`;
+<div class="st-r2">${card('Despliegues por semana', area([3, 4, 4, 6, 7, 9, 10, 12], 150, '#AEB9F2'))}${card('Robots', services())}</div></div>`;
 }
 
-const tablet = () => `<div class="st-tablet"><ul class="st-rail">${['automation', 'shield', 'server', 'target', 'code', 'agents', 'users'].map((i) => `<li${i === 'target' ? ' class="on"' : ''}>${icon(i)}</li>`).join('')}</ul>
-<div class="st-main">${head('target', false)}<div class="st-r3">${availability()}${card('Automatización', gauge(73, '73%'))}</div>${card('Eventos de seguridad', area(EVENTS, 150))}${card('Servicios', services())}</div></div>`;
+const tablet = () => `<ul class="st-rail">${['automation', 'shield', 'server', 'target', 'code', 'agents', 'users'].map((i) => `<li${i === 'target' ? ' class="on"' : ''}>${icon(i)}</li>`).join('')}</ul>
+<div class="st-main">${head('target', false)}<div class="st-r3">${availability()}${card('Automatización', gauge(73, '73%'))}</div>${card('Eventos de seguridad', area(EVENTS, 150))}${card('Servicios', services())}</div>`;
 
-const phone = () => `<div class="st-phone"><p class="st-status"><span>9:41</span><i></i><span>5G</span></p><div class="st-main">${head('target', false, 'Operaciones')}${availability()}${card('Automatización', gauge(73, '73%'))}${card('Servicios', services())}</div></div>`;
+const phone = () => `<p class="st-status"><span>9:41</span><i></i><span>5G</span></p><div class="st-main">${head('target', false, 'Operaciones')}${availability()}${card('Automatización', gauge(73, '73%'))}${card('Servicios', services())}</div>`;
 
-const operations = () => desktop() + tablet() + phone();
+// Cada escena devuelve sus tres pantallas [clase, contenido]: escritorio, tablet y teléfono.
+const operations = () => [['', desktop()], ['', tablet()], ['', phone()]];
 
 // ---- Piezas compartidas por las demás escenas ----
 const list = (items, on, cls) => `<ul class="${cls}">${items.map(([i, t]) => `<li${t === on ? ' class="on"' : ''}>${icon(i)}${esc(t)}</li>`).join('')}</ul>`;
@@ -81,7 +82,8 @@ const SERVICE = `[i]// Registro de un pedido[/i]
 }`;
 const termTabs = (on) => `<p class="st-tt">${['PROBLEMAS', 'SALIDA', 'TERMINAL'].map((t) => `<span${t === on ? ' class="on"' : ''}>${t}</span>`).join('')}</p>`;
 const files = [['d', 'servicio-pedidos'], ['d', '.config'], ['s on', 'ajustes.json'], ['s', 'tareas.json'], ['d', 'src'], ['s', 'pedidos.js'], ['s', 'inventario.js'], ['s', 'clientes.js'], ['d', 'pruebas'], ['s', 'pedidos.test.js'], ['s', 'clientes.test.js'], ['d', 'docs'], ['s', 'arquitectura.md'], ['s', 'api.md'], ['', 'pipeline.yml'], ['', 'LEEME.md']];
-const development = () => `<div class="st-desktop st-ide">${rail(['doc', 'search', 'share', 'check', 'layers'], 'doc')}
+const development = () => [
+  ['st-ide', `${rail(['doc', 'search', 'share', 'check', 'layers'], 'doc')}
 <div class="st-tree"><p class="st-lab">EXPLORADOR</p><ul>${files.map(([c, t]) => `<li class="${c}">${esc(t)}</li>`).join('')}</ul></div>
 <div class="st-edit"><p class="st-ftabs"><span class="on">ajustes.json</span><span>pedidos.js</span></p>
 <div class="st-panes"><div>${code(SETTINGS, true)}</div><div><p class="st-lab">Ajustes del equipo</p>${code(`{
@@ -91,15 +93,16 @@ const development = () => `<div class="st-desktop st-ide">${rail(['doc', 'search
 <div class="st-term">${termTabs('TERMINAL')}${code(`~/servicio-pedidos $ npm run build
 [u]✓[/u] Compilado en 2,4 s
 [u]✓[/u] Análisis de seguridad: 0 hallazgos
-~/servicio-pedidos $ `)}</div></div></div>
-<div class="st-tablet">${rail(['doc', 'search', 'share', 'check', 'layers'], 'check')}<div class="st-edit"><p class="st-ftabs"><span class="on">pedidos.js</span><span>pedidos.test.js</span></p><div class="st-panes st-one"><div>${code(SERVICE, true)}</div></div>
+~/servicio-pedidos $ `)}</div></div>`],
+  ['', `${rail(['doc', 'search', 'share', 'check', 'layers'], 'check')}<div class="st-edit"><p class="st-ftabs"><span class="on">pedidos.js</span><span>pedidos.test.js</span></p><div class="st-panes st-one"><div>${code(SERVICE, true)}</div></div>
 <div class="st-term">${termTabs('SALIDA')}${code(`$ npm test
 [u]✓[/u] crea un pedido válido
 [u]✓[/u] rechaza un pedido sin cliente
 [u]✓[/u] avisa a inventario
 [u]✓[/u] registra la auditoría
-Pruebas: [u]48 correctas[/u], 48 en total`)}</div></div></div>
-<div class="st-phone">${status}<div class="st-main">${head('code', false, 'Entrega')}${card('Cobertura', `${metric('92%', 'del código', '+3')}${area([70, 74, 73, 79, 83, 86, 92], 90)}`, 'st-flush')}${card('Pipeline', states([['Compilación', 'Lista · 2,4 s'], ['Pruebas', '48 de 48'], ['Seguridad', 'Sin hallazgos'], ['Despliegue', 'En curso', 'warn']]))}</div></div>`;
+Pruebas: [u]48 correctas[/u], 48 en total`)}</div></div>`],
+  ['', `${status}<div class="st-main">${head('code', false, 'Entrega')}${card('Cobertura', `${metric('92%', 'del código', '+3')}${area([70, 74, 73, 79, 83, 86, 92], 90)}`, 'st-flush')}${card('Pipeline', states([['Compilación', 'Lista · 2,4 s'], ['Pruebas', '48 de 48'], ['Seguridad', 'Sin hallazgos'], ['Despliegue', 'En curso', 'warn']]))}</div>`],
+];
 
 // ---- DevSense: uso de los pipelines ----
 const VIOLET = '#6D43E8';
@@ -108,12 +111,14 @@ const runs = (data, w, h) => { const s = w / data.length; const top = Math.max(.
 const quality = (name, ok, changes, blocked) => `<div>${pair(name, `${ok}%`)}${pct([ok, '#2FA673'], [changes, VIOLET], [blocked, '#F0805A'])}<p class="st-key"><span>Aprobado</span><span>Con cambios</span><span>Bloqueado</span></p></div>`;
 const stats = (items) => `<ul class="st-stats">${items.map(([a, b, c]) => `<li>${esc(a)}<strong>${esc(b)}</strong>${esc(c)}</li>`).join('')}</ul>`;
 const dsMenu = [['Control', [['target', 'Centro de control'], ['agents', 'Agente DevSense']]], ['Proyecto', [['layers', 'Proyectos'], ['code', 'Repositorios']]], ['Entrega', [['doc', 'Backlog'], ['clock', 'Planificación'], ['infinity', 'Pipelines']]], ['Validación', [['shield', 'Sandbox'], ['users', 'Revisión humana']]], ['Análisis', [['automation', 'Uso'], ['globe', 'Ejecución']]]];
-const devsense = () => `<div class="st-desktop st-ds"><div class="st-side"><p class="st-proj"><b>DS</b><span>DevSense<small>Fábrica de software con IA</small></span></p>${dsMenu.map(([t, items]) => `<p class="st-lab">${t}</p>${list(items, 'Uso', 'st-boards')}`).join('')}</div>
+const devsense = () => [
+  ['st-ds', `<div class="st-side"><p class="st-proj"><b>DS</b><span>DevSense<small>Fábrica de software con IA</small></span></p>${dsMenu.map(([t, items]) => `<p class="st-lab">${t}</p>${list(items, 'Uso', 'st-boards')}`).join('')}</div>
 <div class="st-main">${head('automation', false, 'Uso de pipelines')}${tags(['Todos los repositorios', 'Últimos 21 días', 'Agrupar por día'])}
 <div class="st-r2">${card('Ejecuciones en el tiempo', `<div class="st-between"><p class="st-v">284</p>${tags(['Ejecuciones', 'Completadas', 'Bloqueadas'], 'Ejecuciones')}</div>${runs(RUNS, 400, 128)}`)}${card('Resumen', stats([['Convergencia', '43%', 'completó el pipeline'], ['Sin retrabajo', '54%', 'a la primera'], ['Duración media', '45 min', 'sin contar esperas']]))}</div>
-${card('Calidad por etapa', `<div class="st-r3">${quality('Desarrollo', 89, 7, 4)}${quality('Entorno', 73, 21, 6)}</div>`)}</div></div>
-<div class="st-tablet st-ds">${rail(['target', 'agents', 'layers', 'infinity', 'shield', 'automation'], 'automation')}<div class="st-main">${head('infinity', false, 'Etapas del pipeline')}${tags(['Volumen', 'Calidad', 'Retrabajo'], 'Calidad')}${card('Calidad por etapa', `<div class="st-stack">${quality('Análisis', 94, 4, 2)}${quality('Desarrollo', 89, 7, 4)}${quality('Pruebas', 81, 14, 5)}${quality('Entorno', 73, 21, 6)}</div>`)}${card('Ejecuciones por repositorio', `${pair('servicio-pedidos', '96')}${pct([80, VIOLET])}`)}</div></div>
-<div class="st-phone st-ds">${status}<div class="st-main">${head('automation', false, 'Uso')}${card('Ejecuciones', `${metric('284', 'en 21 días')}<div class="st-gap">${runs(RUNS.slice(8), 160, 80)}</div>`)}${card('Resumen', stats([['Convergencia', '43%', 'completó el pipeline'], ['Sin retrabajo', '54%', 'a la primera']]))}</div></div>`;
+${card('Calidad por etapa', `<div class="st-r3">${quality('Desarrollo', 89, 7, 4)}${quality('Entorno', 73, 21, 6)}</div>`)}</div>`],
+  ['st-ds', `${rail(['target', 'agents', 'layers', 'infinity', 'shield', 'automation'], 'automation')}<div class="st-main">${head('infinity', false, 'Etapas del pipeline')}${tags(['Volumen', 'Calidad', 'Retrabajo'], 'Calidad')}${card('Calidad por etapa', `<div class="st-stack">${quality('Análisis', 94, 4, 2)}${quality('Desarrollo', 89, 7, 4)}${quality('Pruebas', 81, 14, 5)}${quality('Entorno', 73, 21, 6)}</div>`)}${card('Ejecuciones por repositorio', `${pair('servicio-pedidos', '96')}${pct([80, VIOLET])}`)}</div>`],
+  ['st-ds', `${status}<div class="st-main">${head('automation', false, 'Uso')}${card('Ejecuciones', `${metric('284', 'en 21 días')}<div class="st-gap">${runs(RUNS.slice(8), 160, 80)}</div>`)}${card('Resumen', stats([['Convergencia', '43%', 'completó el pipeline'], ['Sin retrabajo', '54%', 'a la primera']]))}</div>`],
+];
 
 // ---- Modelos: entrenamiento automático ----
 const VARS = [['frecuencia_compra', 100], ['antiguedad_meses', 80], ['ticket_promedio', 74], ['canal_contacto', 64], ['region', 53], ['reclamos_90d', 44], ['plan_actual', 38], ['uso_app', 31]];
@@ -132,14 +137,16 @@ function scatter(w, h, n) {
   return `<svg class="st-bars" viewBox="0 0 ${w} ${h}"><g stroke="#E3EAF3">${[0.25, 0.5, 0.75].map((g) => `<line x1="0" x2="${w}" y1="${h * g}" y2="${h * g}"/>`).join('')}</g><g fill="#5AAEDE" fill-opacity=".65">${dots}</g><path d="${line}" fill="none" stroke="#1E3660" stroke-width="2"/></svg>`;
 }
 const dial = (v, label) => { const len = 2 * Math.PI * 42; return `<div><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="42"/><circle class="v" cx="50" cy="50" r="42" stroke-dasharray="${((len * v) / 10).toFixed(1)} ${len.toFixed(1)}" transform="rotate(-90 50 50)"/><text x="50" y="61" text-anchor="middle">${v}</text></svg>${esc(label)}</div>`; };
-const models = () => `<div class="st-desktop st-ml">${rail(['layers', 'target', 'spark', 'doc', 'users'], 'spark')}<div class="st-main">${head('spark', false, 'Experimento: fuga de clientes')}
+const models = () => [
+  ['st-ml', `${rail(['layers', 'target', 'spark', 'doc', 'users'], 'spark')}<div class="st-main">${head('spark', false, 'Experimento: fuga de clientes')}
 <div class="st-r2">${card('Datos de entrenamiento', `<ul class="st-facts">${[['15 mil', 'Filas'], ['105', 'Columnas'], ['13', 'Descartadas'], ['Sí', 'Validación'], ['fuga', 'Objetivo'], ['2', 'Clases'], ['18%', 'Frecuencia'], ['Sí', 'Prueba']].map(([a, b]) => `<li><small>${b}</small>${a}</li>`).join('')}</ul>`)}${card('Estado: completado', `<ul class="st-acts">${['Interpretar el modelo', 'Evaluar con otros datos', 'Descargar predicciones', 'Ver resumen'].map((t) => `<li>${t}${icon('arrow')}</li>`).join('')}</ul>`)}</div>
-<div class="st-r2">${card('Iteraciones · error de validación', `<div class="st-between"><p class="st-v">0,1155</p>${tags(['Error', 'ROC', 'Lift'], 'Error')}</div>${scatter(400, 170, 150)}`)}${card('Importancia de variables', importance(7))}</div></div></div>
-<div class="st-tablet">${rail(['layers', 'target', 'spark', 'doc', 'users'], 'target')}<div class="st-main">${head('target', false, 'Configuración')}${card('Ajustes del experimento', `<div class="st-dials">${dial(7, 'Precisión')}${dial(5, 'Tiempo')}</div>${tags(['Clasificación', 'Reproducible'], 'Clasificación')}`)}${card('Recursos', `${pair('CPU', '')}${pct([64])}<div class="st-gap">${pair('Memoria', '')}${pct([42, '#5AAEDE'])}</div>`)}${card('Registro', code(`Preparación de datos    [u]44,5 s[/u]
+<div class="st-r2">${card('Iteraciones · error de validación', `<div class="st-between"><p class="st-v">0,1155</p>${tags(['Error', 'ROC', 'Lift'], 'Error')}</div>${scatter(400, 170, 150)}`)}${card('Importancia de variables', importance(7))}</div></div>`],
+  ['', `${rail(['layers', 'target', 'spark', 'doc', 'users'], 'target')}<div class="st-main">${head('target', false, 'Configuración')}${card('Ajustes del experimento', `<div class="st-dials">${dial(7, 'Precisión')}${dial(5, 'Tiempo')}</div>${tags(['Clasificación', 'Reproducible'], 'Clasificación')}`)}${card('Recursos', `${pair('CPU', '')}${pct([64])}<div class="st-gap">${pair('Memoria', '')}${pct([42, '#5AAEDE'])}</div>`)}${card('Registro', code(`Preparación de datos    [u]44,5 s[/u]
 Ajuste de modelos       [u]12,8 min[/u]
 Selección de variables  [u]9,6 min[/u]
-Validación              [u]0,1155[/u]`))}</div></div>
-<div class="st-phone">${status}<div class="st-main">${head('spark', false, 'Modelo')}${card('Error de validación', `${metric('0,1155', 'mejor modelo')}<div class="st-gap">${scatter(160, 80, 60)}</div>`)}${card('Variables', importance(6))}</div></div>`;
+Validación              [u]0,1155[/u]`))}</div>`],
+  ['', `${status}<div class="st-main">${head('spark', false, 'Modelo')}${card('Error de validación', `${metric('0,1155', 'mejor modelo')}<div class="st-gap">${scatter(160, 80, 60)}</div>`)}${card('Variables', importance(6))}</div>`],
+];
 
 // ---- Servidores: consola web ----
 const TERM = `[b][admin@servidor-01 ~]$[/b] ls -l
@@ -160,15 +167,22 @@ dic 28 10:50:30 servidor-01 api[6606]: certificado TLS cargado
 dic 28 10:50:31 servidor-01 api[6606]: 12 conexiones activas
 dic 28 10:51:02 servidor-01 api[6606]: control de estado correcto
 [b][admin@servidor-01 ~]$[/b] `;
-const servers = () => `<div class="st-desktop st-srv"><div class="st-bar"><i></i><i></i><i></i><p>${icon('shield')}https://servidor-01.local/sistema/terminal</p></div>
+const servers = () => [
+  ['st-srv', `<div class="st-bar"><i></i><i></i><i></i><p>${icon('shield')}https://servidor-01.local/sistema/terminal</p></div>
 <div class="st-side"><p class="st-proj"><b>01</b><span>servidor-01<small>Producción</small></span></p>${list([['server', 'Sistema'], ['doc', 'Registros'], ['globe', 'Redes'], ['users', 'Cuentas'], ['automation', 'Servicios'], ['layers', 'Aplicaciones'], ['alert', 'Diagnóstico'], ['shield', 'Seguridad'], ['infinity', 'Actualizaciones'], ['code', 'Terminal']], 'Terminal', 'st-boards')}</div>
-<div class="st-edit"><p class="st-thead">admin@servidor-01: ~</p>${code(TERM)}</div></div>
-<div class="st-tablet">${rail(['server', 'doc', 'globe', 'users', 'automation', 'shield'], 'server')}<div class="st-main">${head('server', false, 'Sistema')}<div class="st-r3">${card('CPU', `${metric('34%', '8 núcleos')}${area([22, 30, 26, 41, 35, 44, 31, 34], 100)}`, 'st-flush')}${card('Memoria', `${metric('11,8 GB', 'de 32 GB')}${area([9, 10, 10, 11, 11, 12, 12, 11.8], 100, '#AEB9F2')}`, 'st-flush')}</div>${card('Registro reciente', code(`10:50:23  [u]API de pedidos iniciada[/u]
+<div class="st-edit"><p class="st-thead">admin@servidor-01: ~</p>${code(TERM)}</div>`],
+  ['', `${rail(['server', 'doc', 'globe', 'users', 'automation', 'shield'], 'server')}<div class="st-main">${head('server', false, 'Sistema')}<div class="st-r3">${card('CPU', `${metric('34%', '8 núcleos')}${area([22, 30, 26, 41, 35, 44, 31, 34], 100)}`, 'st-flush')}${card('Memoria', `${metric('11,8 GB', 'de 32 GB')}${area([9, 10, 10, 11, 11, 12, 12, 11.8], 100, '#AEB9F2')}`, 'st-flush')}</div>${card('Registro reciente', code(`10:50:23  [u]API de pedidos iniciada[/u]
 10:50:30  certificado TLS cargado
 10:51:02  control de estado correcto
-10:55:00  respaldo programado [u]listo[/u]`))}${card('Almacenamiento', `${pair('/datos · 412 GB de 1 TB', '')}${pct([41])}`)}</div></div>
-<div class="st-phone">${status}<div class="st-main">${head('server', false, 'Servidores')}${card('Activos', metric('24 de 24', 'en línea', '100%'))}${card('Servicios', states([['api-pedidos', 'Activo · 25 min'], ['base-datos', 'Activo · 41 días'], ['respaldos', 'Activo · 41 días'], ['monitoreo', 'Activo · 12 días'], ['actualizaciones', '2 pendientes', 'warn']]))}</div></div>`;
+10:55:00  respaldo programado [u]listo[/u]`))}${card('Almacenamiento', `${pair('/datos · 412 GB de 1 TB', '')}${pct([41])}`)}</div>`],
+  ['', `${status}<div class="st-main">${head('server', false, 'Servidores')}${card('Activos', metric('24 de 24', 'en línea', '100%'))}${card('Servicios', states([['api-pedidos', 'Activo · 25 min'], ['base-datos', 'Activo · 41 días'], ['respaldos', 'Activo · 41 días'], ['monitoreo', 'Activo · 12 días'], ['actualizaciones', '2 pendientes', 'warn']]))}</div>`],
+];
 
 const SCENES = [operations, development, devsense, models, servers];
 
-export const heroStage = () => `<figure class="stage" data-stage><div class="st-box" aria-hidden="true">${SCENES.map((scene, i) => `<div class="st-scene${i ? '' : ' on'}">${scene()}</div>`).join('')}</div><figcaption>Interfaz ilustrativa · datos de ejemplo</figcaption></figure>`;
+/** Los tres marcos de vidrio son fijos; sólo cambia el contenido (.st-pane), que se funde de una escena a la siguiente. */
+export function heroStage() {
+  const scenes = SCENES.map((scene) => scene());
+  const frame = (name, k) => `<div class="st-${name}">${scenes.map((s, i) => `<div class="st-pane${s[k][0] ? ` ${s[k][0]}` : ''}${i ? '' : ' on'}">${s[k][1]}</div>`).join('')}</div>`;
+  return `<figure class="stage" data-stage><div class="st-box" aria-hidden="true"><div class="st-scene">${['desktop', 'tablet', 'phone'].map(frame).join('')}</div></div><figcaption>Interfaz ilustrativa · datos de ejemplo</figcaption></figure>`;
+}

@@ -90,15 +90,15 @@ d.querySelectorAll('.cases-grid [data-sector]').forEach(function (el) { el.hidde
 });
 var stage = d.querySelector('[data-stage]');
 if (stage && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-var scenes = stage.querySelectorAll('.st-scene'), cur = 0, held = false;
+var frames = Array.prototype.map.call(stage.querySelectorAll('.st-scene > div'), function (f) { return f.children; }), cur = 0, held = false;
 stage.addEventListener('mouseenter', function () { held = true; });
 stage.addEventListener('mouseleave', function () { held = false; });
 setInterval(function () {
 if (held || d.hidden) return;
-scenes[cur].classList.remove('on');
-cur = (cur + 1) % scenes.length;
-scenes[cur].classList.add('on');
-}, 6000);
+var next = (cur + 1) % frames[0].length;
+frames.forEach(function (panes) { panes[cur].classList.remove('on'); panes[next].classList.add('on'); });
+cur = next;
+}, 7000);
 }
 var form = d.getElementById('contact-form');
 if (!form) return;

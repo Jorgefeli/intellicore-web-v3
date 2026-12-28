@@ -921,8 +921,10 @@ kbd{font:500 .75rem var(--font);border:1px solid var(--line-strong);border-radiu
 .st-scene p,.st-scene ul{margin:0}
 .st-scene .ic{width:calc(var(--u)*1.6);height:calc(var(--u)*1.6)}
 .st-desktop,.st-tablet,.st-phone{position:absolute;background:#fff;overflow:hidden}
-.st-desktop{left:calc(var(--u)*7);top:calc(var(--u)*1);width:calc(var(--u)*74);height:calc(var(--u)*50);display:grid;grid-template-columns:calc(var(--u)*19) minmax(0,1fr);border-radius:calc(var(--u)*1.2);box-shadow:0 0 0 1px var(--line-strong),0 calc(var(--u)*2) calc(var(--u)*5) calc(var(--u)*-2) rgba(16,33,58,.35);transform:perspective(calc(var(--u)*150)) rotateY(7deg) rotateX(3deg);transform-origin:50% 0}
-.st-tablet{left:calc(var(--u)*68);top:calc(var(--u)*7);width:calc(var(--u)*46);height:calc(var(--u)*46);display:grid;grid-template-columns:calc(var(--u)*5) minmax(0,1fr);border:calc(var(--u)*.8) solid var(--logo-ink);border-radius:calc(var(--u)*2.4);box-shadow:0 calc(var(--u)*2) calc(var(--u)*5) calc(var(--u)*-1.5) rgba(16,33,58,.45)}
+.st-desktop{left:calc(var(--u)*7);top:calc(var(--u)*1);width:calc(var(--u)*74);height:calc(var(--u)*50);border-radius:calc(var(--u)*1.2);box-shadow:0 0 0 1px var(--line-strong),0 calc(var(--u)*2) calc(var(--u)*5) calc(var(--u)*-2) rgba(16,33,58,.35);transform:perspective(calc(var(--u)*150)) rotateY(7deg) rotateX(3deg);transform-origin:50% 0}
+.st-desktop .st-pane{display:grid;grid-template-columns:calc(var(--u)*19) minmax(0,1fr)}
+.st-tablet .st-pane{display:grid;grid-template-columns:calc(var(--u)*5) minmax(0,1fr)}
+.st-tablet{left:calc(var(--u)*68);top:calc(var(--u)*7);width:calc(var(--u)*46);height:calc(var(--u)*46);border:calc(var(--u)*.8) solid var(--logo-ink);border-radius:calc(var(--u)*2.4);box-shadow:0 calc(var(--u)*2) calc(var(--u)*5) calc(var(--u)*-1.5) rgba(16,33,58,.45)}
 .st-phone{left:calc(var(--u)*101);top:calc(var(--u)*10);width:calc(var(--u)*21);height:calc(var(--u)*46);border:calc(var(--u)*.7) solid var(--logo-ink);border-radius:calc(var(--u)*3.2);box-shadow:0 calc(var(--u)*2) calc(var(--u)*5) calc(var(--u)*-1.5) rgba(16,33,58,.5)}
 .st-side{padding:calc(var(--u)*1.6) calc(var(--u)*1.2);border-right:1px solid var(--line);background:var(--tint-50)}
 .st-side>img{width:calc(var(--u)*9.5);margin-bottom:calc(var(--u)*1.4)}
@@ -981,9 +983,12 @@ kbd{font:500 .75rem var(--font);border:1px solid var(--line-strong);border-radiu
 
 /* v5 · Portada: varias escenas (operaciones, desarrollo, DevSense, modelos, servidores) que se alternan */
 .st-box{display:grid}
-/* La pantalla que sale se va antes de que entre la siguiente: son translúcidas y no deben superponerse */
-.st-scene{grid-area:1/1;min-width:0;opacity:0;visibility:hidden;transition:opacity .3s ease,visibility 0s .3s}
-.st-scene.on{opacity:1;visibility:visible;transition:opacity .5s ease .3s,visibility 0s .3s}
+/* Los marcos quedan fijos y sólo se funde el contenido; cada pantalla empieza un poco después que la anterior */
+.st-scene{grid-area:1/1;min-width:0}
+.st-pane{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .9s ease-in-out var(--d,0s),visibility 0s calc(.9s + var(--d,0s))}
+.st-pane.on{opacity:1;visibility:visible;transition:opacity 1.2s ease-in-out calc(.45s + var(--d,0s)),visibility 0s calc(.45s + var(--d,0s))}
+.st-tablet{--d:.12s}
+.st-phone{--d:.24s}
 /* Fundido a blanco como capa superior: una máscara en la escena impediría el desenfoque del vidrio */
 .st-box::after{content:"";grid-area:1/1;z-index:2;margin:0 -50vw;background:linear-gradient(rgba(255,255,255,0) 66%,#fff 98%);pointer-events:none}
 .st-pct{display:block;width:100%;height:calc(var(--u)*.6);border-radius:calc(var(--u)*.4);background:var(--tint-100)}
@@ -1008,7 +1013,7 @@ kbd{font:500 .75rem var(--font);border:1px solid var(--line-strong);border-radiu
 .st-code em{font-style:normal;color:#A3491A}
 .st-code i{font-style:normal;color:#3B7D4F}
 .st-code u{text-decoration:none;color:#0B7A55;font-weight:500}
-.st-ide{grid-template-columns:calc(var(--u)*4) calc(var(--u)*15) minmax(0,1fr)}
+.st-desktop .st-ide{grid-template-columns:calc(var(--u)*4) calc(var(--u)*15) minmax(0,1fr)}
 .st-ide .st-rail{gap:calc(var(--u)*1.7);padding-top:calc(var(--u)*1.6)}
 .st-ide .st-rail li{border:0;background:none;width:auto;height:auto;color:var(--ink-500)}
 .st-ide .st-rail .on{color:var(--navy-800)}
@@ -1050,7 +1055,7 @@ kbd{font:500 .75rem var(--font);border:1px solid var(--line-strong);border-radiu
 .st-tablet .st-stack{width:calc(var(--u)*23)}
 .st-panes.st-one{grid-template-columns:minmax(0,1fr)}
 /* Modelos */
-.st-ml{grid-template-columns:calc(var(--u)*5) minmax(0,1fr)}
+.st-desktop .st-ml{grid-template-columns:calc(var(--u)*5) minmax(0,1fr)}
 .st-ml .st-r2{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);padding-right:calc(var(--u)*11)}
 .st-acts li{display:flex;justify-content:space-between;align-items:center;padding:calc(var(--u)*.52) calc(var(--u)*.9);margin-bottom:calc(var(--u)*.4);border-radius:calc(var(--u)*.5);background:var(--tint-100);color:var(--navy-800);font-size:calc(var(--u)*.98);white-space:nowrap}
 .st-acts li:first-child{background:var(--navy-800);color:#fff}
@@ -1061,7 +1066,7 @@ kbd{font:500 .75rem var(--font);border:1px solid var(--line-strong);border-radiu
 .st-dials .v{stroke:var(--logo-core);stroke-linecap:round}
 .st-dials text{font:400 30px var(--font);fill:var(--navy-800)}
 /* Servidores */
-.st-srv{grid-template-columns:calc(var(--u)*15) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
+.st-desktop .st-srv{grid-template-columns:calc(var(--u)*15) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
 .st-bar{grid-column:1/-1;display:flex;align-items:center;gap:calc(var(--u)*.6);padding:calc(var(--u)*.8) calc(var(--u)*1.2);border-bottom:1px solid var(--line);background:var(--tint-50)}
 .st-bar i{width:calc(var(--u)*.9);height:calc(var(--u)*.9);border-radius:50%;background:var(--line-strong)}
 .st-bar p{display:flex;align-items:center;gap:calc(var(--u)*.6);width:calc(var(--u)*44);margin-left:calc(var(--u)*1);padding:calc(var(--u)*.45) calc(var(--u)*1);border:1px solid var(--line);border-radius:calc(var(--u)*2);background:#fff;font-size:calc(var(--u)*.98)}
