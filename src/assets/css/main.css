@@ -916,7 +916,7 @@ kbd{font:500 .75rem var(--font);border:1px solid var(--line-strong);border-radiu
 .stage{margin:clamp(32px,3.4vw,52px) 0 0}
 .stage figcaption{text-align:center;font-size:.72rem;color:var(--ink-500);margin-top:8px}
 .st-box{container-type:inline-size}
-.st-scene{--u:.76vw;position:relative;margin:0 calc(var(--u)*-4);height:calc(var(--u)*42);overflow:hidden;color:var(--ink-700);line-height:1.3;-webkit-mask-image:linear-gradient(#000 76%,transparent);mask-image:linear-gradient(#000 76%,transparent)}
+.st-scene{--u:.76vw;position:relative;margin:0 calc(var(--u)*-4);height:calc(var(--u)*42);overflow:hidden;color:var(--ink-700);line-height:1.3}
 @supports (width:1cqw){.st-scene{--u:calc(100cqw/120)}}
 .st-scene p,.st-scene ul{margin:0}
 .st-scene .ic{width:calc(var(--u)*1.6);height:calc(var(--u)*1.6)}
@@ -981,8 +981,11 @@ kbd{font:500 .75rem var(--font);border:1px solid var(--line-strong);border-radiu
 
 /* v5 · Portada: varias escenas (operaciones, desarrollo, DevSense, modelos, servidores) que se alternan */
 .st-box{display:grid}
-.st-scene{grid-area:1/1;min-width:0;opacity:0;visibility:hidden;transition:opacity .6s ease,visibility 0s .6s}
-.st-scene.on{opacity:1;visibility:visible;transition:opacity .6s ease}
+/* La pantalla que sale se va antes de que entre la siguiente: son translúcidas y no deben superponerse */
+.st-scene{grid-area:1/1;min-width:0;opacity:0;visibility:hidden;transition:opacity .3s ease,visibility 0s .3s}
+.st-scene.on{opacity:1;visibility:visible;transition:opacity .5s ease .3s,visibility 0s .3s}
+/* Fundido a blanco como capa superior: una máscara en la escena impediría el desenfoque del vidrio */
+.st-box::after{content:"";grid-area:1/1;z-index:2;margin:0 -50vw;background:linear-gradient(rgba(255,255,255,0) 66%,#fff 98%);pointer-events:none}
 .st-pct{display:block;width:100%;height:calc(var(--u)*.6);border-radius:calc(var(--u)*.4);background:var(--tint-100)}
 .st-bars{display:block;width:100%;height:auto}
 .st-tags{display:flex;gap:calc(var(--u)*.5);font-size:calc(var(--u)*.9);white-space:nowrap}
@@ -1072,7 +1075,7 @@ kbd{font:500 .75rem var(--font);border:1px solid var(--line-strong);border-radiu
 /* v5 · Portada: degradado azul, más oscuro detrás del título, con textura de código casi invisible */
 .hero-home{padding-top:0}
 .hero-top{--fin:45%;--luz:70%;--ancho:38%;position:relative;isolation:isolate;padding-top:calc(var(--hdr-space) + clamp(36px,4vw,80px));background:
-  linear-gradient(transparent 62%,#fff 97%),
+  linear-gradient(transparent 58%,#fff 92%),
   radial-gradient(var(--ancho) 34% at 0 4%,rgba(143,195,234,.75),transparent),
   radial-gradient(var(--ancho) 38% at 100% 0,rgba(90,174,222,.6),transparent),
   radial-gradient(42% 30% at 0 var(--luz),rgba(124,186,232,.8),transparent),
@@ -1084,3 +1087,31 @@ kbd{font:500 .75rem var(--font);border:1px solid var(--line-strong);border-radiu
 .hero-home .eyebrow{color:var(--sky-100)}
 @media (max-width:1080px){.hero-top{--fin:57%;--luz:82%;--ancho:24%}}
 @media (max-width:759px){.hero-top{--fin:69%;--luz:88%;--ancho:20%}}
+
+/* v5 · Portada: pantallas en estilo vidrio, sin marcos negros; dejan ver el degradado */
+.st-scene{--v1:rgba(208,229,251,.56);--v2:rgba(255,255,255,.52);--v3:rgba(255,255,255,.34);--vb:rgba(255,255,255,.62);--line:rgba(30,54,96,.13);--ink-500:#3A4C6B;--ink-700:#23344F;--navy-800:#142A50}
+.st-desktop,.st-tablet,.st-phone{background:var(--v1);border:1px solid var(--vb);-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 calc(var(--u)*2) calc(var(--u)*5) calc(var(--u)*-2) rgba(10,24,52,.45)}
+.st-tablet,.st-phone{background:rgba(232,243,253,.56)}
+/* Sin desfoque en el panel inclinado: con perspectiva el navegador deja una costura visible, y detrás sólo hay degradado */
+.st-desktop{-webkit-backdrop-filter:none;backdrop-filter:none}
+.st-main,.st-phone .st-main,.st-side,.st-rail,.st-tree,.st-edit,.st-status{background:none}
+.st-card{background:var(--v2);border-color:var(--vb)}
+.st-proj,.st-mods li,.st-boards .on,.st-ic,.st-chip,.st-rail li,.st-tags span,.st-tree .on,.st-ftabs .on,.st-bar p{background:var(--v2);border-color:var(--vb)}
+.st-boards .on{box-shadow:0 0 0 1px var(--vb)}
+.st-rail .on{border-color:var(--navy-800)}
+.st-ftabs,.st-term,.st-bar{background:var(--v3)}
+.st-pct,.st-acts li,.st-proj b{background:rgba(30,54,96,.12)}
+.st-acts li:first-child,.st-tags .on{background:var(--navy-800);border-color:var(--navy-800)}
+.st-ds .st-tags .on{background:rgba(109,67,232,.16);border-color:rgba(109,67,232,.3)}
+.st-gauge path,.st-dials circle{stroke:rgba(30,54,96,.12)}
+.st-gauge .st-g1{stroke:#2FA673}
+.st-dials .v{stroke:var(--logo-core)}
+.st-bars rect[fill="#F4F1FD"]{fill:rgba(109,67,232,.1)}
+.st-status i{background:rgba(20,42,80,.22)}
+.st-code{color:#23344F}
+.st-code.num span::before{color:#5C6C87}
+.st-code b{color:#144A8C}
+.st-code em{color:#8A3A10}
+.st-code i{color:#22603A}
+.st-code u{color:#075E40}
+.st-n span{color:#065F46}
