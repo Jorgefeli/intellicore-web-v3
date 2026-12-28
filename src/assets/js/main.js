@@ -163,6 +163,26 @@
     });
   }
 
+  // Clientes: la caja bajo el cursor (o la que se toca) muestra los logos de su rubro
+  var ct = d.querySelector('[data-clients]');
+  if (ct) {
+    var ctTabs = ct.querySelectorAll('.ct-tab'), ctWait;
+    var ctOpen = function (b) {
+      ctTabs.forEach(function (x) {
+        x.setAttribute('aria-expanded', x === b);
+        d.getElementById(x.getAttribute('aria-controls')).classList.toggle('on', x === b);
+      });
+    };
+    ctTabs.forEach(function (b) {
+      b.addEventListener('click', function () { ctOpen(b); });
+      b.addEventListener('pointerenter', function (e) {
+        clearTimeout(ctWait);
+        if (e.pointerType === 'mouse') ctWait = setTimeout(function () { ctOpen(b); }, 80);
+      });
+      b.addEventListener('pointerleave', function () { clearTimeout(ctWait); });
+    });
+  }
+
   // Ilustraciones de Soluciones: un puntero dibujado recorre la interfaz y la usa, como si alguien estuviera trabajando.
   // Solo funciona con la ilustración a la vista y nunca con movimiento reducido. Devuelve la función que la reinicia.
   function sxWorker(box) {

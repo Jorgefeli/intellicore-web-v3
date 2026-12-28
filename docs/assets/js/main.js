@@ -138,6 +138,24 @@ if (e.pointerType === 'mouse') whyWait = setTimeout(function () { whyOpen(li); }
 li.addEventListener('pointerleave', function () { clearTimeout(whyWait); });
 });
 }
+var ct = d.querySelector('[data-clients]');
+if (ct) {
+var ctTabs = ct.querySelectorAll('.ct-tab'), ctWait;
+var ctOpen = function (b) {
+ctTabs.forEach(function (x) {
+x.setAttribute('aria-expanded', x === b);
+d.getElementById(x.getAttribute('aria-controls')).classList.toggle('on', x === b);
+});
+};
+ctTabs.forEach(function (b) {
+b.addEventListener('click', function () { ctOpen(b); });
+b.addEventListener('pointerenter', function (e) {
+clearTimeout(ctWait);
+if (e.pointerType === 'mouse') ctWait = setTimeout(function () { ctOpen(b); }, 80);
+});
+b.addEventListener('pointerleave', function () { clearTimeout(ctWait); });
+});
+}
 function sxWorker(box) {
 if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return function () {};
 var timer, seen = false, live = null;
