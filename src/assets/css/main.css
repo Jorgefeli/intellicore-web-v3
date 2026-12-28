@@ -1125,7 +1125,7 @@ kbd{font:500 .75rem var(--font);border:1px solid var(--line-strong);border-radiu
 .sx-row .ic{flex:none;width:20px;height:20px;color:var(--ink-500);transition:transform .3s}
 .sx-row [aria-expanded=true]{color:var(--navy-800)}
 .sx-row [aria-expanded=true] .ic{transform:rotate(180deg)}
-.sx-panel{display:none;min-width:0;background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;margin:16px 0 24px}
+.sx-panel{display:none;min-width:0;background:#fff;border-radius:20px;overflow:hidden;margin:16px 0 24px}
 .sx-panel.on{display:grid;grid-template-columns:minmax(0,1fr)}
 .sx-txt{padding:clamp(22px,2.6vw,36px)}
 .sx-txt p{margin:0 0 16px;font-size:.98rem}
@@ -1173,10 +1173,9 @@ kbd{font:500 .75rem var(--font);border:1px solid var(--line-strong);border-radiu
 .sx .mk-donut circle{transition:stroke-dasharray .8s ease}
 .sx .mk-dot,.sx .mk-pipe span{transition:background-color .35s,box-shadow .35s,color .35s}
 
-/* v5 · Título de Soluciones en una línea, con "un solo responsable técnico" en Montserrat Medium Italic; el subtítulo corta en "punta a punta," y el enlace va a la altura del título */
-@font-face{font-family:"Montserrat";font-style:italic;font-display:swap;font-weight:500;src:url(../fonts/montserrat-latin-500-italic.woff2) format("woff2")}
+/* v5 · Título de Soluciones en una línea, con "un solo responsable técnico" en Montserrat SemiBold; el subtítulo corta en "punta a punta," y el enlace va a la altura del título */
 .sh-sol{max-width:none;margin-bottom:40px}
-.sh-sol h2 em{font-style:italic;font-weight:500}
+.sh-sol h2 em{font-style:normal;font-weight:600}
 .sh-sol .btn{margin-top:16px}
 @media (min-width:760px){.sh-sol h2{white-space:nowrap}.sh-sol .lead{max-width:none}.sh-sol .lead span{display:block}}
 @media (min-width:1020px){.sh-sol .lead{margin-bottom:0}.sh-sol{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:32px}.sh-sol .eyebrow,.sh-sol .lead{grid-column:1/-1}.sh-sol .btn{grid-area:2/2;align-self:baseline;margin:0;padding-top:0;padding-bottom:0}.sh-sol h2{grid-area:2/1;align-self:baseline}}
