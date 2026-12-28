@@ -93,7 +93,7 @@ export function home() {
 <div class="hero-visual">${heroStage()}</div>
 </div></div><div class="wrap">${trustStrip()}</div></section>
 <section class="section section-soft"><div class="wrap">
-<div class="sh-row">${sectionHead({ eyebrow: 'Soluciones', title: 'Cuatro áreas, un solo responsable técnico.', text: 'Diseñamos, implementamos y operamos la tecnología de punta a punta, para que su equipo no tenga que coordinar a cinco proveedores.' })}${btn('/soluciones/', 'Ver todas las soluciones', 'link')}</div>
+<div class="sh-row"><header class="sh sh-sol"><p class="eyebrow">Soluciones</p><h2>Cuatro áreas, <em>un solo</em> responsable técnico.</h2><p class="lead"><span>Diseñamos, implementamos y operamos la tecnología de punta a punta,</span> <span>para que su equipo no tenga que coordinar a cinco proveedores.</span></p></header>${btn('/soluciones/', 'Ver todas las soluciones', 'link')}</div>
 ${serviceExplorer()}
 </div></section>
 <section class="section section-platforms"><div class="wrap">

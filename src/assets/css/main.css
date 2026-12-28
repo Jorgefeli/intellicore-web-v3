@@ -1172,3 +1172,9 @@ kbd{font:500 .75rem var(--font);border:1px solid var(--line-strong);border-radiu
 .sx .mk-chart rect,.sx .mk-map circle,.sx .mk-topo circle{transition:fill .35s}
 .sx .mk-donut circle{transition:stroke-dasharray .8s ease}
 .sx .mk-dot,.sx .mk-pipe span{transition:background-color .35s,box-shadow .35s,color .35s}
+
+/* v5 · Título de Soluciones en una línea, con "un solo" en Montserrat Bold Italic; el subtítulo corta en "punta a punta," */
+@font-face{font-family:"Montserrat";font-style:italic;font-display:swap;font-weight:700;src:url(../fonts/montserrat-latin-700-italic.woff2) format("woff2")}
+.sh-sol{max-width:none}
+.sh-sol h2 em{font-style:italic;font-weight:700}
+@media (min-width:760px){.sh-sol h2{white-space:nowrap}.sh-sol .lead{max-width:none}.sh-sol .lead span{display:block}}
