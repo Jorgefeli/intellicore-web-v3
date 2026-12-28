@@ -3,7 +3,8 @@ import { solutions, products } from '../data/solutions.mjs';
 import { articles } from '../data/articles.mjs';
 import { esc, attr, url, icon, btn, img, pending, sectionHead, breadcrumbs, breadcrumbLd, ctaBand, faq, faqLd, logo, networkArt, layout, orgLd, abs } from './html.mjs';
 import { articleCard } from './pages-content.mjs';
-import { homeConsole, mockSolution, miniVisual, prCard, approvalCard } from './mockups.mjs';
+import { heroStage } from './hero-stage.mjs';
+import { mockSolution, miniVisual, prCard, approvalCard } from './mockups.mjs';
 
 const byArea = (names) => alliances.filter((a) => names.includes(a.area));
 
@@ -68,12 +69,12 @@ export function home() {
   const latest = [...articles].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 3);
   const allianceLogos = alliances.flatMap((g) => g.items).slice(0, 12);
   const body = `
-<section class="hero hero-home"><div class="wrap hero-grid">
+<section class="hero hero-home"><div class="wrap">
 <div class="hero-copy"><p class="eyebrow">Ingeniería tecnológica desde ${site.founded}</p>
 <h1>Operamos, protegemos y automatizamos la TI que su negocio no puede detener.</h1>
 <p class="lead">Automatización, ciberseguridad, infraestructura <br class="br-wide">e ingeniería de software para América Latina.</p>
 <div class="hero-actions">${btn('/contacto/', 'Solicitar una reunión', 'primary')}${btn('/soluciones/', 'Explorar soluciones', 'ghost')}</div></div>
-<div class="hero-visual">${homeConsole()}<p class="float-chip fc-1">${icon('shield')}<span><strong>Incidente contenido</strong>18 min de respuesta</span></p><p class="float-chip fc-2">${icon('automation')}<span><strong>+1.300 h liberadas</strong>con robots de software</span></p></div>
+<div class="hero-visual">${heroStage()}</div>
 </div><div class="wrap">${trustStrip()}</div></section>
 <section class="section section-soft"><div class="wrap">
 <div class="sh-row">${sectionHead({ eyebrow: 'Soluciones', title: 'Cuatro áreas, un solo responsable técnico.', text: 'Diseñamos, implementamos y operamos la tecnología de punta a punta, para que su equipo no tenga que coordinar a cinco proveedores.' })}${btn('/soluciones/', 'Ver todas las soluciones', 'link')}</div>
