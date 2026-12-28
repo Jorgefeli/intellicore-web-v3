@@ -169,7 +169,6 @@ const servers = () => `<div class="st-desktop st-srv"><div class="st-bar"><i></i
 10:55:00  respaldo programado [u]listo[/u]`))}${card('Almacenamiento', `${pair('/datos · 412 GB de 1 TB', '')}${pct([41])}`)}</div></div>
 <div class="st-phone">${status}<div class="st-main">${head('server', false, 'Servidores')}${card('Activos', metric('24 de 24', 'en línea', '100%'))}${card('Servicios', states([['api-pedidos', 'Activo · 25 min'], ['base-datos', 'Activo · 41 días'], ['respaldos', 'Activo · 41 días'], ['monitoreo', 'Activo · 12 días'], ['actualizaciones', '2 pendientes', 'warn']]))}</div></div>`;
 
-const SCENES = [['Operaciones', operations], ['Desarrollo', development], ['DevSense', devsense], ['Modelos de IA', models], ['Servidores', servers]];
+const SCENES = [operations, development, devsense, models, servers];
 
-export const heroStage = () => `<figure class="stage" data-stage><div class="st-tabs" role="group" aria-label="Elegir la pantalla ilustrativa">${SCENES.map(([t], i) => `<button type="button" data-scene="${i}" aria-pressed="${i === 0}">${t}</button>`).join('')}<button type="button" class="st-pause" aria-label="Pausar la alternancia de pantallas"><i></i></button></div>
-<div class="st-box" aria-hidden="true">${SCENES.map(([, scene], i) => `<div class="st-scene${i ? '' : ' on'}">${scene()}</div>`).join('')}</div><figcaption>Interfaz ilustrativa · datos de ejemplo</figcaption></figure>`;
+export const heroStage = () => `<figure class="stage" data-stage><div class="st-box" aria-hidden="true">${SCENES.map((scene, i) => `<div class="st-scene${i ? '' : ' on'}">${scene()}</div>`).join('')}</div><figcaption>Interfaz ilustrativa · datos de ejemplo</figcaption></figure>`;

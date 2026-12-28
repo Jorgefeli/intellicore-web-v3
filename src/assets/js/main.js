@@ -106,23 +106,18 @@
     d.querySelectorAll('.cases-grid [data-sector]').forEach(function (el) { el.hidden = s && el.getAttribute('data-sector') !== s; });
   });
 
-  // Portada: escenas ilustrativas que se alternan solas; se detienen al elegir una, al pausar o con movimiento reducido
+  // Portada: escenas ilustrativas que se alternan solas; se detienen con el cursor encima y con movimiento reducido
   var stage = d.querySelector('[data-stage]');
-  if (stage) {
-    var tabs = stage.querySelectorAll('[data-scene]'), scenes = stage.querySelectorAll('.st-scene'), pause = stage.querySelector('.st-pause');
-    var cur = 0, held = false, auto = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var go = function (n) {
-      cur = n;
-      scenes.forEach(function (s, i) { s.classList.toggle('on', i === n); });
-      tabs.forEach(function (b, i) { b.setAttribute('aria-pressed', i === n); });
-    };
-    var setAuto = function (v) { auto = v; pause.classList.toggle('off', !v); pause.setAttribute('aria-label', v ? 'Pausar la alternancia de pantallas' : 'Alternar las pantallas automáticamente'); };
-    setAuto(auto);
-    tabs.forEach(function (b, i) { b.addEventListener('click', function () { go(i); setAuto(false); }); });
-    pause.addEventListener('click', function () { setAuto(!auto); });
+  if (stage && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    var scenes = stage.querySelectorAll('.st-scene'), cur = 0, held = false;
     stage.addEventListener('mouseenter', function () { held = true; });
     stage.addEventListener('mouseleave', function () { held = false; });
-    setInterval(function () { if (auto && !held && !d.hidden && !stage.querySelector(':focus-visible')) go((cur + 1) % scenes.length); }, 6000);
+    setInterval(function () {
+      if (held || d.hidden) return;
+      scenes[cur].classList.remove('on');
+      cur = (cur + 1) % scenes.length;
+      scenes[cur].classList.add('on');
+    }, 6000);
   }
 
   // Formulario de contacto: validación, envío real y estados. Nunca muestra éxito sin confirmación del servidor.

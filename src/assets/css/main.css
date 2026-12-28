@@ -980,15 +980,6 @@ kbd{font:500 .75rem var(--font);border:1px solid var(--line-strong);border-radiu
 }
 
 /* v5 · Portada: varias escenas (operaciones, desarrollo, DevSense, modelos, servidores) que se alternan */
-.st-tabs{display:none}
-.js .st-tabs{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;margin:0 0 clamp(16px,1.8vw,26px)}
-.st-tabs button{font:400 .875rem/1.2 var(--font);color:var(--ink-700);background:#fff;border:1px solid var(--line-strong);border-radius:99px;padding:9px 16px;min-height:38px;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
-.st-tabs button:hover{border-color:var(--logo-core);color:var(--logo-ink)}
-.st-tabs [aria-pressed=true]{background:var(--logo-ink);border-color:var(--logo-ink);color:#fff}
-.st-tabs [aria-pressed=true]:hover{color:#fff}
-.st-tabs .st-pause{display:grid;place-items:center;width:38px;padding:0}
-.st-pause i{width:9px;height:11px;border:solid currentColor;border-width:0 3px}
-.st-pause.off i{width:0;height:0;border:solid transparent;border-width:6px 0 6px 10px;border-left-color:currentColor;margin-left:3px}
 .st-box{display:grid}
 .st-scene{grid-area:1/1;min-width:0;opacity:0;visibility:hidden;transition:opacity .6s ease,visibility 0s .6s}
 .st-scene.on{opacity:1;visibility:visible;transition:opacity .6s ease}
@@ -1077,7 +1068,3 @@ kbd{font:500 .75rem var(--font);border:1px solid var(--line-strong);border-radiu
 .st-srv .st-boards li{padding:calc(var(--u)*.62) calc(var(--u)*.8)}
 .st-srv .st-edit .st-code{padding:calc(var(--u)*1.2) calc(var(--u)*1.4)}
 .st-thead{display:flex;align-items:center;gap:calc(var(--u)*1);padding:calc(var(--u)*.8) calc(var(--u)*1.4);border-bottom:1px solid var(--line);font-size:calc(var(--u)*1.05);color:var(--navy-800)}
-@media (max-width:759px){
-  .js .st-tabs{gap:6px}
-  .st-tabs button{font-size:.8125rem;padding:8px 12px}
-}
