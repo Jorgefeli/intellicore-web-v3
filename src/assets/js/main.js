@@ -117,7 +117,7 @@
       var next = (cur + 1) % frames[0].length;
       frames.forEach(function (panes) { panes[cur].classList.remove('on'); panes[next].classList.add('on'); });
       cur = next;
-    }, 7000);
+    }, 9000);
   }
 
   // Formulario de contacto: validación, envío real y estados. Nunca muestra éxito sin confirmación del servidor.

@@ -985,10 +985,10 @@ kbd{font:500 .75rem var(--font);border:1px solid var(--line-strong);border-radiu
 .st-box{display:grid}
 /* Los marcos quedan fijos y sólo se funde el contenido; cada pantalla empieza un poco después que la anterior */
 .st-scene{grid-area:1/1;min-width:0}
-.st-pane{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .9s ease-in-out var(--d,0s),visibility 0s calc(.9s + var(--d,0s))}
-.st-pane.on{opacity:1;visibility:visible;transition:opacity 1.2s ease-in-out calc(.45s + var(--d,0s)),visibility 0s calc(.45s + var(--d,0s))}
-.st-tablet{--d:.12s}
-.st-phone{--d:.24s}
+.st-pane{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity 1.6s ease-in-out var(--d,0s),visibility 0s calc(1.6s + var(--d,0s))}
+.st-pane.on{opacity:1;visibility:visible;transition:opacity 2.1s ease-in-out calc(.8s + var(--d,0s)),visibility 0s calc(.8s + var(--d,0s))}
+.st-tablet{--d:.2s}
+.st-phone{--d:.4s}
 /* Fundido a blanco como capa superior: una máscara en la escena impediría el desenfoque del vidrio */
 .st-box::after{content:"";grid-area:1/1;z-index:2;margin:0 -50vw;background:linear-gradient(rgba(255,255,255,0) 66%,#fff 98%);pointer-events:none}
 .st-pct{display:block;width:100%;height:calc(var(--u)*.6);border-radius:calc(var(--u)*.4);background:var(--tint-100)}

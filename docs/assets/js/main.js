@@ -98,7 +98,7 @@ if (held || d.hidden) return;
 var next = (cur + 1) % frames[0].length;
 frames.forEach(function (panes) { panes[cur].classList.remove('on'); panes[next].classList.add('on'); });
 cur = next;
-}, 7000);
+}, 9000);
 }
 var form = d.getElementById('contact-form');
 if (!form) return;
