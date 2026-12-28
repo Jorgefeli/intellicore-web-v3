@@ -1125,3 +1125,22 @@ kbd{font:500 .75rem var(--font);border:1px solid var(--line-strong);border-radiu
 .st-code i{color:#22603A}
 .st-code u{color:#075E40}
 .st-n span{color:#065F46}
+
+/* v5 · Franja de clientes: todos los logotipos se deslizan hacia la derecha en bucle; se detiene con el cursor encima */
+.hero .trust{display:block;padding-top:12px}
+.trust-view{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}
+.trust-track{display:flex;width:max-content;animation:trust 70s linear infinite}
+.trust-view:hover .trust-track{animation-play-state:paused}
+.trust .trust-track ul{--sep:clamp(40px,4.6vw,68px);display:flex;flex:none;align-items:center;gap:var(--sep);padding:12px var(--sep) 12px 0}
+.trust li{flex:none}
+.trust li img{display:block;width:auto;height:auto;max-width:116px;max-height:42px}
+@keyframes trust{from{transform:translateX(-50%)}to{transform:none}}
+@media (prefers-reduced-motion:reduce){.trust-view{-webkit-mask-image:none;mask-image:none}.trust-track{width:auto}.trust .trust-track ul{flex:1;flex-wrap:wrap;justify-content:center;gap:20px 36px;padding-right:0}.trust-track ul[aria-hidden]{display:none!important}}
+
+/* v5 · Las columnas de logotipos pueden encogerse: en teléfonos angostos empujaban la página 5 px hacia el lado */
+.client-sector{min-width:0}
+.logo-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (min-width:640px){.logo-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (min-width:960px){.logo-grid{grid-template-columns:repeat(5,minmax(0,1fr))}.logo-grid-dense{grid-template-columns:repeat(6,minmax(0,1fr))}.logo-grid-sm{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.logo{grid-template-columns:minmax(0,1fr)}
+.logo img{max-width:min(140px,100%)}

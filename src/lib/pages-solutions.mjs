@@ -36,9 +36,14 @@ export function bento() {
   return `<div class="bento">${solutions.map((s, i) => `<a class="bento-card" href="${url(`/soluciones/${s.slug}/`)}"><div class="bento-txt"><p class="bento-n">${s.num}</p><h3>${esc(s.name)}</h3><p>${esc(s.short)}</p><span class="btn btn-link">Ver solución${icon('arrow')}</span></div>${miniVisual(s.slug)}</a>`).join('')}</div>`;
 }
 
+/** Franja de clientes en movimiento continuo hacia la derecha. La segunda lista es la copia que cierra el bucle. */
 function trustStrip() {
-  const pick = [['entel', 'Entel'], ['claro', 'Claro'], ['codelco', 'Codelco'], ['banco-ripley', 'Banco Ripley'], ['cencosud', 'Cencosud'], ['bolsa-santiago', 'Bolsa de Comercio de Santiago'], ['wom', 'WOM'], ['enaex', 'Enaex']];
-  return `<div class="trust"><p>Organizaciones que trabajan con Intellicore</p><ul>${pick.map(([k, n]) => `<li><img src="${url(`/assets/img/logos/clientes/${k}.webp`)}" alt="${attr(n)}" width="120" height="44" loading="lazy" decoding="async"></li>`).join('')}</ul></div>`;
+  const names = Object.fromEntries(clientSectors.flatMap((g) => g.items));
+  // Orden pensado para alternar sectores y formas; los clientes que se agreguen a los datos aparecen al final.
+  const order = ['entel', 'banco-ripley', 'codelco', 'claro', 'carabineros', 'cencosud', 'enaex', 'wom', 'bolsa-santiago', 'gtd', 'chilecompra', 'pdi', 'skberge', 'etb', 'paygroup', 'armada', 'skc', 'subdere'];
+  const keys = [...order.filter((k) => names[k]), ...Object.keys(names).filter((k) => !order.includes(k))];
+  const list = (copy) => `<ul${copy ? ' aria-hidden="true"' : ' aria-label="Clientes de Intellicore"'}>${keys.map((k) => `<li><img src="${url(`/assets/img/logos/clientes/${k}.webp`)}" alt="${copy ? '' : attr(names[k])}" width="120" height="44" decoding="async"></li>`).join('')}</ul>`;
+  return `<div class="trust"><div class="trust-view"><div class="trust-track">${list(false)}${list(true)}</div></div></div>`;
 }
 
 export function platformCards() {
