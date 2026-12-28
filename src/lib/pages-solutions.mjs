@@ -4,6 +4,7 @@ import { articles } from '../data/articles.mjs';
 import { esc, attr, url, icon, btn, img, pending, sectionHead, breadcrumbs, breadcrumbLd, ctaBand, faq, faqLd, logo, networkArt, layout, orgLd, abs } from './html.mjs';
 import { articleCard } from './pages-content.mjs';
 import { heroStage } from './hero-stage.mjs';
+import { copilotScreen } from './copilot-screen.mjs';
 import { mockSolution, miniVisual, prCard, approvalCard } from './mockups.mjs';
 
 const byArea = (names) => alliances.filter((a) => names.includes(a.area));
@@ -59,21 +60,17 @@ function trustStrip() {
 
 const modelChips = (models) => `<ul class="ds-models" aria-label="Modelos integrados">${models.map((m) => `<li>${esc(m)}</li>`).join('')}</ul>`;
 
-/** Plataformas de la portada: DevSense (pantalla sobre degradado, texto a la derecha) y Agents Platform (espejado, con un teléfono). */
+/** Plataformas de la portada: DevSense (pantalla sobre degradado, texto a la derecha) y Agents Platform (espejado, con la pantalla del Copilot). */
 export function platformCards() {
   const d = products.devsense; const a = products['agents-platform'];
   const stages = [['Entorno preparado', 'ok'], ['Desarrollo', 'ok'], ['Correcciones', 'ok'], ['Validación en curso', 'run']];
-  const agents = [['Asistente de escritura', 'Publicado', 'ok'], ['Asistente de voz', 'Por aprobar', 'warn'], ['Fuentes privadas', 'Publicado', 'ok'], ['Accesos', 'En pausa', '']];
   return `<article class="ds"><figure class="ds-stage"><div class="ds-screen">${img('img/media/devsense.webp', 'Panel de uso de pipelines de DevSense', 1440, 936)}</div>
 <div class="ds-win" aria-hidden="true"><p class="ds-wt">${icon('infinity')}DevSense</p><ul>${stages.map(([t, c]) => `<li class="${c}"><span>${c === 'ok' ? icon('check') : ''}</span>${esc(t)}</li>`).join('')}</ul><p class="ds-in"><span>Portal de clientes</span><i>${icon('arrow')}</i></p></div>
 <figcaption>Interfaz ilustrativa · datos de ejemplo</figcaption></figure>
 <div class="ds-copy"><h3>${esc(d.name)}</h3><p class="ds-line">AI Software Factory. No Babysitting as a Service.</p>
 <p class="ds-text">DevSense resuelve de principio a fin la preparación del entorno, el desarrollo, las correcciones y la validación, hasta cumplir el requerimiento aprobado. Su equipo define la intención y aprueba la entrega.</p>
 ${modelChips(['Anthropic', 'OpenAI', 'Gemini'])}${btn('/soluciones/devsense/', 'Conocer DevSense', 'link')}</div></article>
-<article class="ds ds-rev"><figure class="ds-stage"><div class="ds-phone" aria-hidden="true"><div class="ds-scr"><p class="ds-status"><span>9:41</span><i></i><span>5G</span></p>
-<p class="ds-top"><i>${icon('menu')}</i><b>Agentes${icon('chevron')}</b><i>${icon('search')}</i></p>
-<div class="ds-list"><p class="ds-tabs"><b>Todos</b><span>Publicados</span><span class="dot">Pendientes</span></p><p class="ds-h">Operación</p>
-<ul>${agents.map(([n, st, c]) => `<li>${icon('agents')}<span>${esc(n)}</span><em class="${c}">${esc(st)}</em></li>`).join('')}</ul></div></div></div>
+<article class="ds ds-rev"><figure class="ds-stage"><div class="ds-screen">${copilotScreen()}</div>
 <figcaption>Interfaz ilustrativa · datos de ejemplo</figcaption></figure>
 <div class="ds-copy"><h3>${esc(a.name)}</h3><p class="ds-line">${esc(a.tagline.replace(/^Agentes de IA dentro/, 'Agentes de IA que operan dentro'))}</p>
 <p class="ds-text">Modelos locales en CPU o GPU propia, modelos frontier por agente y aprobación humana sobre cada acción sensible. Una plataforma de agentes basada en skills, independiente del modelo que los ejecuta.</p>
@@ -108,7 +105,7 @@ export function home() {
 ${serviceExplorer()}
 </div></section>
 <section class="section section-platforms"><div class="wrap">
-<header class="sh sh-plat"><p class="eyebrow">Plataformas propias</p><h2><span>Tecnología desarrollada</span> <span>por Intellicore</span></h2><p class="lead"><span>Dos plataformas para desarrollar software y operar agentes de IA</span> <span>con control humano sobre lo que importa.</span></p></header>
+<header class="sh sh-plat"><p class="eyebrow">Plataformas propias</p><h2>Tecnología desarrollada por Intellicore</h2><p class="lead"><span>Dos plataformas para desarrollar software y operar agentes de IA</span> <span>con control humano sobre lo que importa.</span></p></header>
 ${platformCards()}
 </div></section>
 <section class="section"><div class="wrap why">
