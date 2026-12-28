@@ -1,4 +1,4 @@
-// «Casos de estudio» de la portada: tres imágenes cuadradas con el sector al centro y el título debajo.
+// «Cases» de la portada: tres imágenes cuadradas con el sector al centro y el título debajo.
 // Usa los casos de src/data/portfolio.mjs; los que tienen demo: true se rotulan como «Caso de demostración».
 // Cuando haya casos reales autorizados, el sector puede reemplazarse por el logo del cliente en blanco.
 import { cases } from '../data/portfolio.mjs';
@@ -15,7 +15,7 @@ export function casesSection() {
   const list = cases.filter((c) => c.approved).slice(0, 3);
   if (!list.length) return '';
   return `<section class="section section-cases"><div class="wrap">
-<div class="sh-row"><header class="sh"><p class="eyebrow">Portfolio</p><h2>Casos de estudio</h2></header>${btn('/portafolio/#casos', 'Ver todos los casos', 'link')}</div>
+<div class="sh-row"><header class="sh"><p class="eyebrow">Portfolio</p><h2>Cases</h2></header>${btn('/portafolio/#casos', 'Ver todos los cases', 'link')}</div>
 <ul class="hc-list">${list.map(card).join('\n')}</ul>
 </div></section>`;
 }

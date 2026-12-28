@@ -182,7 +182,7 @@ export function solutionPage(s) {
 <ul class="benefits">${s.benefits.map(([t, d]) => `<li><strong>${esc(t)}</strong><p>${esc(d)}</p></li>`).join('')}</ul></div></section>
 <section class="section section-soft" id="aplicaciones"><div class="wrap">${sectionHead({ eyebrow: 'Aplicaciones prácticas', title: 'Dónde se aplica.', text: 'Escenarios típicos de uso. Son ilustrativos y no describen proyectos de clientes específicos.' })}
 <div class="apps">${s.applications.map(([t, d]) => `<div class="app"><p class="app-t">${esc(t)}</p><p>${esc(d)}</p></div>`).join('')}</div>
-<p class="more">${btn('/portafolio/#casos', 'Ver casos de estudio', 'link')}</p></div></section>
+<p class="more">${btn('/portafolio/#casos', 'Ver cases', 'link')}</p></div></section>
 ${prods.length ? `<section class="section section-dark"><div class="wrap split">${sectionHead({ eyebrow: 'Plataforma relacionada', title: prods[0].name, text: prods[0].short })}<div class="rel-prod"><p class="prod-line">${esc(prods[0].tagline)}</p>${btn(`/soluciones/${prods[0].slug}/`, `Conocer ${prods[0].name}`, 'light')}</div></div></section>` : ''}
 ${groups.length ? `<section class="section" id="alianzas"><div class="wrap">${sectionHead({ eyebrow: 'Alianzas', title: 'Tecnología de fabricantes líderes.' })}
 ${groups.map((g) => `<div class="alliance-group"><p class="cs-name">${esc(g.area)}</p><ul class="alliance-list">${g.items.map(([k, n, d]) => `<li><img src="${url(`/assets/img/logos/alianzas/${k}.webp`)}" alt="${attr(n)}" width="120" height="48" loading="lazy" decoding="async"><div><strong>${esc(n)}</strong><p>${esc(d)}</p></div></li>`).join('')}</ul></div>`).join('')}</div></section>` : ''}

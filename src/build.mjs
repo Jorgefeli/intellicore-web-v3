@@ -73,7 +73,7 @@ page('/404.html', () => notFound(), { index: false });
 const idx = [
   ...solutions.map((s) => ({ t: s.name, d: s.short, u: `/soluciones/${s.slug}/`, k: 'Solución', x: s.services.map((x) => x[0]).join(' ') })),
   ...Object.values(products).map((p) => ({ t: p.name, d: p.short, u: `/soluciones/${p.slug}/`, k: 'Plataforma', x: p.tag })),
-  { t: 'Portfolio y alianzas', d: 'Casos de estudio, clientes y matriz de fabricantes.', u: '/portafolio/', k: 'Página', x: 'clientes alianzas partners fabricantes' },
+  { t: 'Portfolio y alianzas', d: 'Cases, clientes y matriz de fabricantes.', u: '/portafolio/', k: 'Página', x: 'casos de estudio clientes alianzas partners fabricantes' },
   { t: 'Equipo', d: 'Liderazgo, áreas y oficinas.', u: '/equipo/', k: 'Página', x: 'oficinas santiago bogotá lima' },
   { t: 'Contacto', d: 'Solicite una reunión con un especialista.', u: '/contacto/', k: 'Página', x: 'reunión diagnóstico piloto cotización' },
   ...articles.map((a) => ({ t: a.title, d: a.excerpt, u: `/contenido/${a.slug}/`, k: 'Artículo', x: a.categories.join(' ') })),

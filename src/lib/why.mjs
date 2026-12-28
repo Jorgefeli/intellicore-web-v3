@@ -25,6 +25,6 @@ const topics = [
 
 export const whySection = () => `<section class="section section-soft section-why"><div class="wrap why">
 <div class="why-intro"><header class="sh"><p class="eyebrow">Por qué Intellicore</p><h2>Experiencia en<br> operaciones que<br> <em>no admiten pausas</em></h2></header>
-<p>Desde ${site.founded} trabajamos para organizaciones de sectores regulados y de operación continua, con un método formal${BR} y especialistas por área.</p>${btn('/portafolio/', 'Ver casos y alianzas', 'link')}</div>
+<p>Desde ${site.founded} trabajamos para organizaciones de sectores regulados y de operación continua, con un método formal${BR} y especialistas por área.</p>${btn('/portafolio/', 'Ver cases y alianzas', 'link')}</div>
 <ol class="why-list" data-why>${topics.map(([t, s, text, art], i) => `<li class="wy${i ? '' : ' on'}"><h3><button type="button" aria-expanded="${!i}" aria-controls="wy-${i + 1}"><span class="wy-n">0${i + 1}</span><span class="wy-t">${esc(t)}<small>${esc(s)}</small></span>${icon('chevron')}</button></h3>
 <div class="wy-body" id="wy-${i + 1}"><div class="wy-in"><p>${esc(text).replace('|', BR)}</p>${art()}</div></div></li>`).join('\n')}</ol></div></section>`;
