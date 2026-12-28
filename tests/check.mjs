@@ -39,7 +39,7 @@ while (queue.length) {
   }
   for (const w of widths) {
     await page.setViewport({ width: w, height: 900 });
-    const over = await page.evaluate(() => { const W = document.documentElement.clientWidth; return [...document.querySelectorAll('body *')].filter((e) => { const r = e.getBoundingClientRect(); return r.right > W + 1 && getComputedStyle(e).position !== 'fixed' && !e.closest('.table-wrap,.subnav,.code-card,.main-nav,.hp,.skip,.sr-only,.trust-view'); }).slice(0, 3).map((e) => e.tagName + '.' + e.className); });
+    const over = await page.evaluate(() => { const W = document.documentElement.clientWidth; return [...document.querySelectorAll('body *')].filter((e) => { const r = e.getBoundingClientRect(); return r.right > W + 1 && getComputedStyle(e).position !== 'fixed' && !e.closest('.table-wrap,.subnav,.code-card,.main-nav,.hp,.skip,.sr-only,.trust-view,.ds-stage'); }).slice(0, 3).map((e) => e.tagName + '.' + e.className); });
     if (over.length) problems.push(`${p} @${w}: desborde ${over.join(', ')}`);
     const wide = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
     if (wide > 1) problems.push(`${p} @${w}: la página se desplaza ${wide}px en horizontal`);

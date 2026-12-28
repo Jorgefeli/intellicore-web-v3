@@ -57,16 +57,27 @@ function trustStrip() {
   return `<div class="trust"><div class="trust-view"><div class="trust-track">${list(false)}${list(true)}</div></div></div>`;
 }
 
+const modelChips = (models) => `<ul class="ds-models" aria-label="Modelos integrados">${models.map((m) => `<li>${esc(m)}</li>`).join('')}</ul>`;
+
+/** Plataformas de la portada: DevSense (pantalla sobre degradado, texto a la derecha) y Agents Platform (espejado, con un teléfono). */
 export function platformCards() {
   const d = products.devsense; const a = products['agents-platform'];
-  const card = (cls, ic, p, line, text, shot, alt, w, h, models, href, cta) => `<article class="pcard ${cls}"><p class="pcard-tag">${icon(ic)}${esc(p.tag)}</p><h3>${esc(p.name)}</h3><p class="pcard-line">${esc(line)}</p>
-<figure class="pcard-shot">${img(shot, alt, w, h)}</figure><p class="pcard-text">${esc(text)}</p>
-<ul class="pcard-models" aria-label="Modelos integrados">${models.map((m) => `<li>${esc(m)}</li>`).join('')}</ul>
-${btn(href, cta, 'link')}</article>`;
-  return `<div class="pcards">
-${card('pcard-devsense', 'infinity', d, 'AI Software Factory. No Babysitting as a Service.', 'DevSense resuelve de principio a fin la preparación del entorno, el desarrollo, las correcciones y la validación, hasta cumplir el requerimiento aprobado. Su equipo define la intención y aprueba la entrega.', 'img/media/devsense-960.webp', 'Panel de uso de pipelines de DevSense', 960, 624, ['Anthropic', 'OpenAI', 'Gemini'], '/soluciones/devsense/', 'Conocer DevSense')}
-${card('pcard-agents', 'agents', a, a.tagline.replace(/^Agentes de IA dentro/, 'Agentes de IA que operan dentro'), 'Modelos locales en CPU o GPU propia, modelos frontier por agente y aprobación humana sobre cada acción sensible. Una plataforma de agentes basada en skills, independiente del modelo que los ejecuta.', 'img/media/agents-catalogo.webp', 'Catálogo de agentes de Intellicore Agents Platform', 800, 449, ['Qwen3', 'Mistral', 'Muse Glimmer', 'Claude', 'GPT', 'Gemini', 'Grok'], '/soluciones/agents-platform/', 'Conocer Agents Platform')}
-</div>`;
+  const stages = [['Entorno preparado', 'ok'], ['Desarrollo', 'ok'], ['Correcciones', 'ok'], ['Validación en curso', 'run']];
+  const agents = [['Asistente de escritura', 'Publicado', 'ok'], ['Asistente de voz', 'Por aprobar', 'warn'], ['Fuentes privadas', 'Publicado', 'ok'], ['Accesos', 'En pausa', '']];
+  return `<article class="ds"><figure class="ds-stage"><div class="ds-screen">${img('img/media/devsense.webp', 'Panel de uso de pipelines de DevSense', 1440, 936)}</div>
+<div class="ds-win" aria-hidden="true"><p class="ds-wt">${icon('infinity')}DevSense</p><ul>${stages.map(([t, c]) => `<li class="${c}"><span>${c === 'ok' ? icon('check') : ''}</span>${esc(t)}</li>`).join('')}</ul><p class="ds-in"><span>Portal de clientes</span><i>${icon('arrow')}</i></p></div>
+<figcaption>Interfaz ilustrativa · datos de ejemplo</figcaption></figure>
+<div class="ds-copy"><h3>${esc(d.name)}</h3><p class="ds-line">AI Software Factory. No Babysitting as a Service.</p>
+<p class="ds-text">DevSense resuelve de principio a fin la preparación del entorno, el desarrollo, las correcciones y la validación, hasta cumplir el requerimiento aprobado. Su equipo define la intención y aprueba la entrega.</p>
+${modelChips(['Anthropic', 'OpenAI', 'Gemini'])}${btn('/soluciones/devsense/', 'Conocer DevSense', 'link')}</div></article>
+<article class="ds ds-rev"><figure class="ds-stage"><div class="ds-phone" aria-hidden="true"><div class="ds-scr"><p class="ds-status"><span>9:41</span><i></i><span>5G</span></p>
+<p class="ds-top"><i>${icon('menu')}</i><b>Agentes${icon('chevron')}</b><i>${icon('search')}</i></p>
+<div class="ds-list"><p class="ds-tabs"><b>Todos</b><span>Publicados</span><span class="dot">Pendientes</span></p><p class="ds-h">Operación</p>
+<ul>${agents.map(([n, st, c]) => `<li>${icon('agents')}<span>${esc(n)}</span><em class="${c}">${esc(st)}</em></li>`).join('')}</ul></div></div></div>
+<figcaption>Interfaz ilustrativa · datos de ejemplo</figcaption></figure>
+<div class="ds-copy"><h3>${esc(a.name)}</h3><p class="ds-line">${esc(a.tagline.replace(/^Agentes de IA dentro/, 'Agentes de IA que operan dentro'))}</p>
+<p class="ds-text">Modelos locales en CPU o GPU propia, modelos frontier por agente y aprobación humana sobre cada acción sensible. Una plataforma de agentes basada en skills, independiente del modelo que los ejecuta.</p>
+${modelChips(['Qwen3', 'Mistral', 'Muse Glimmer', 'Claude', 'GPT', 'Gemini', 'Grok'])}${btn('/soluciones/agents-platform/', 'Conocer Agents Platform', 'link')}</div></article>`;
 }
 
 export function productShowcase(which) {
