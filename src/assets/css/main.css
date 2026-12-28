@@ -1169,7 +1169,8 @@ kbd{font:500 .75rem var(--font);border:1px solid var(--line-strong);border-radiu
 @media (min-width:1020px){.sh-sol .lead{margin-bottom:0}.sh-sol{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:32px}.sh-sol .eyebrow,.sh-sol .lead{grid-column:1/-1}.sh-sol .btn{grid-area:2/2;align-self:baseline;margin:0;padding-top:0;padding-bottom:0}.sh-sol h2{grid-area:2/1;align-self:baseline}}
 
 /* v5 · Plataformas propias: título en una línea y subtítulo debajo, en dos */
-.sh-plat{max-width:none}
+.sh-plat{max-width:none;text-align:center}
+.sh-plat .lead{margin-inline:auto}
 @media (min-width:760px){.sh-plat h2{white-space:nowrap}.sh-plat .lead{max-width:none}.sh-plat .lead span{display:block}}
 
 /* v5 · DevSense en la portada: pantalla sobre degradado, con una ventana encima, y el texto a la derecha */
