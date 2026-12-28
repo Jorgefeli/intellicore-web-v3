@@ -31,9 +31,9 @@ export function productPanels() {
 </div>`;
 }
 
-// Portada: una caja por rubro y, debajo, una franja con los logos del rubro que se apunta (o se toca).
+// Portada: los rubros en una línea y, debajo, los logos del rubro que se apunta (o se toca).
 function clientTabs() {
-  return `<div class="ct" data-clients><ul class="ct-tabs">${clientSectors.map((g, i) => `<li><button type="button" class="ct-tab" aria-expanded="${!i}" aria-controls="ct-${i + 1}">${esc(g.name)}<small>${g.items.length} organizaciones</small></button></li>`).join('')}</ul>
+  return `<div class="ct" data-clients><ul class="ct-tabs">${clientSectors.map((g, i) => `<li><button type="button" class="ct-tab" aria-expanded="${!i}" aria-controls="ct-${i + 1}">${esc(g.name)}</button></li>`).join('')}</ul>
 <div class="ct-panel">${clientSectors.map((g, i) => `<ul class="ct-logos ct-${g.items.length}${i ? '' : ' on'}" id="ct-${i + 1}" aria-label="${attr(g.name)}">${g.items.map(([k, n]) => `<li>${img(`img/logos/clientes/${k}.webp`, n, 160, 64)}</li>`).join('')}</ul>`).join('')}</div></div>${pending('Logos tomados de la presentación institucional y del sitio actual. Confirmar la autorización de uso de cada marca antes de publicar.')}`;
 }
 
@@ -119,7 +119,7 @@ ${platformCards()}
 ${whySection()}
 ${casesSection()}
 <section class="section section-soft"><div class="wrap">
-${sectionHead({ eyebrow: 'Clientes', title: 'Organizaciones que exigen continuidad trabajan con nosotros.', text: 'Telecomunicaciones, banca, industria y minería, gobierno y defensa.' })}
+${sectionHead({ eyebrow: 'Clientes', title: 'Organizaciones que exigen continuidad trabajan con nosotros' })}
 ${clientTabs()}
 </div></section>
 <section class="section"><div class="wrap">

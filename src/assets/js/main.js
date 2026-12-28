@@ -163,7 +163,7 @@
     });
   }
 
-  // Clientes: la caja bajo el cursor (o la que se toca) muestra los logos de su rubro
+  // Clientes: el rubro bajo el cursor (o el que se toca) muestra sus logos
   var ct = d.querySelector('[data-clients]');
   if (ct) {
     var ctTabs = ct.querySelectorAll('.ct-tab'), ctWait;
