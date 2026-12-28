@@ -894,3 +894,11 @@ kbd{font:500 .75rem var(--font);border:1px solid var(--line-strong);border-radiu
 .hero .mk-code .g{color:#047857}
 .hero .mk-btns span{border-color:var(--line-strong);color:var(--navy-800)}
 .hero .mk-btns .ok{border-color:var(--blue-600);color:#fff}
+/* v5 · Botones principales en el azul oscuro de «Intelli» (logo.svg); al pasar el mouse, el azul de «core» */
+:root{--logo-ink:#0B1220;--logo-core:#335B85}
+.btn-primary,.hero .mk-btns .ok{background:var(--logo-ink)}
+.hero .mk-btns .ok{border-color:var(--logo-ink)}
+.btn-primary:hover{background:var(--logo-core)}
+/* v5 · Logos: crecen un poco al pasar el mouse */
+.trust img,.logo img,.alliance-list img{transition:transform .25s var(--ease),filter .2s,opacity .2s}
+@media (hover:hover){.trust li:hover img,.logo:hover img,.alliance-list li:hover img{transform:scale(1.12)}}

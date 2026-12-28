@@ -94,7 +94,7 @@ ${articlesDraft ? pending('Borrador heredado del prototipo: revisar contenido, a
 <li><a href="mailto:?subject=${shareT}&amp;body=${shareUrl}" aria-label="Compartir por correo">${icon('mail')}</a></li>
 <li><button type="button" class="copy-link" data-copy="${abs(path)}" aria-label="Copiar enlace">${icon('link')}</button></li></ul></div></aside>
 <div class="prose">${html}
-<aside class="post-cta"><p class="eyebrow">${sol ? esc(sol.name) : 'Intellicore'}</p><p class="post-cta-t">¿Quiere aplicar esto en su organización?</p><p>Converse con un especialista y revisemos su caso.</p><div class="cta-actions">${btn(`/contacto/?area=${a.solution || 'otro'}`, 'Hablar con un especialista')}${btn(solHref, sol ? `Ver ${sol.name}` : 'Ver soluciones', 'link')}</div></aside>
+<aside class="post-cta"><p class="eyebrow">${sol ? esc(sol.name) : 'Intellicore'}</p><p class="post-cta-t">¿Quiere aplicar esto en su organización?</p><p>Converse con un especialista y revisemos su caso.</p><div class="cta-actions">${btn(`/contacto/?area=${a.solution || 'otro'}`, 'Hablar con un especialista', 'light')}${btn(solHref, sol ? `Ver ${sol.name}` : 'Ver soluciones', 'link')}</div></aside>
 </div></div>
 </article>
 ${related.length ? `<section class="section section-soft"><div class="wrap">${sectionHead({ eyebrow: 'Artículos relacionados', title: 'Siga leyendo.' })}<div class="cards-3">${related.map(articleCard).join('')}</div></div></section>` : ''}`;
