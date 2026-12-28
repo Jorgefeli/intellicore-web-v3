@@ -1140,9 +1140,12 @@ kbd{font:500 .75rem var(--font);border:1px solid var(--line-strong);border-radiu
 .sx-row:first-child{border-top:1px solid var(--line-strong)}
 .sx-row button{padding:14px 16px}
 .sx-row:has([aria-expanded=true]),.sx-row:has(+ .sx-panel + .sx-row [aria-expanded=true]){border-color:transparent}
-.sx-row .ic,.sx-row [aria-expanded=true] .ic{transform:rotate(-90deg);opacity:0}
+.sx-row .ic,.sx-row [aria-expanded=true] .ic{transform:rotate(-90deg)}
+.sx-row button:hover{color:var(--navy-800)}
+.sx-row button:hover .sx-thumb{transform:scale(1.05)}
+.sx-row button:hover .ic{color:var(--logo-core)}
 .sx-row [aria-expanded=true]{background:#fff;border-radius:14px;box-shadow:0 0 0 1.5px var(--logo-core)}
-.sx-row [aria-expanded=true] .ic{opacity:1;color:var(--logo-core)}
+.sx-row [aria-expanded=true] .ic{color:var(--logo-core)}
 .sx-row [aria-expanded=true] .sx-thumb{transform:scale(1.05)}
 .sx-panel,.sx-panel.on{display:grid;grid-column:2;grid-row:1/span 4;grid-template-columns:minmax(0,5fr) minmax(0,7fr);margin:0}
 .sx-panel{opacity:0;visibility:hidden;transition:opacity .4s ease,visibility 0s .4s}
@@ -1153,3 +1156,19 @@ kbd{font:500 .75rem var(--font);border:1px solid var(--line-strong);border-radiu
 }
 @media (min-width:1000px) and (max-width:1239px){.sx-row .ic{display:none}}
 @media (scripting:none){.sx{display:block}.sx-panel{display:grid;opacity:1;visibility:visible;margin:16px 0 24px}.sx-row .ic{display:none}}
+
+/* v5 · Puntero animado en las ilustraciones de Soluciones */
+.sx-cur,.sx-cur span{position:absolute;left:0;top:0;transition:transform 0s cubic-bezier(.45,.05,.25,1)}
+.sx-cur{z-index:3;pointer-events:none}
+.sx-cur span{transition-timing-function:cubic-bezier(.3,.1,.35,1)}
+.sx-cur svg{position:absolute;max-width:none;left:-5px;top:-3px;width:25px;height:25px;fill:var(--logo-ink);stroke:#fff;stroke-width:1.6;stroke-linejoin:round;filter:drop-shadow(0 3px 5px rgba(11,18,32,.35));transform-origin:20% 10%;transition:transform .16s}
+.sx-cur i{position:absolute;left:-15px;top:-15px;width:30px;height:30px;border-radius:50%;background:var(--logo-core);opacity:0;transform:scale(.3);transition:opacity .4s,transform .4s}
+.sx-cur.click svg{transform:scale(.8)}
+.sx-cur.click i{opacity:.4;transform:none;transition-duration:.12s}
+.sx-tip{position:absolute;z-index:2;padding:6px 11px;border-radius:8px;background:var(--navy-800);color:#fff;font-size:.74rem;font-weight:500;line-height:1.35;white-space:nowrap;pointer-events:none;opacity:0;transform:translateY(5px);transition:opacity .22s,transform .22s}
+.sx-tip.on{opacity:1;transform:none}
+.sx .mk-body{transition:opacity .4s}
+.sx .mk-body.sx-reset{opacity:.25}
+.sx .mk-chart rect,.sx .mk-map circle,.sx .mk-topo circle{transition:fill .35s}
+.sx .mk-donut circle{transition:stroke-dasharray .8s ease}
+.sx .mk-dot,.sx .mk-pipe span{transition:background-color .35s,box-shadow .35s,color .35s}
