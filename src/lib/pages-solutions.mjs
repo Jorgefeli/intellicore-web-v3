@@ -75,11 +75,11 @@ export function home() {
 <div class="hero-actions">${btn('/contacto/', 'Solicitar una reunión', 'primary')}${btn('/soluciones/', 'Explorar soluciones', 'ghost')}</div></div>
 <div class="hero-visual">${homeConsole()}<p class="float-chip fc-1">${icon('shield')}<span><strong>Incidente contenido</strong>18 min de respuesta</span></p><p class="float-chip fc-2">${icon('automation')}<span><strong>+1.300 h liberadas</strong>con robots de software</span></p></div>
 </div><div class="wrap">${trustStrip()}</div></section>
-<section class="section"><div class="wrap">
+<section class="section section-soft"><div class="wrap">
 <div class="sh-row">${sectionHead({ eyebrow: 'Soluciones', title: 'Cuatro áreas, un solo responsable técnico.', text: 'Diseñamos, implementamos y operamos la tecnología de punta a punta, para que su equipo no tenga que coordinar a cinco proveedores.' })}${btn('/soluciones/', 'Ver todas las soluciones', 'link')}</div>
 ${bento()}
 </div></section>
-<section class="section section-soft section-platforms"><div class="wrap">
+<section class="section section-platforms"><div class="wrap">
 ${sectionHead({ eyebrow: 'Plataformas propias', title: 'Tecnología desarrollada por Intellicore.', text: 'Dos plataformas para desarrollar software y operar agentes de IA con control humano sobre lo que importa.' })}
 ${platformCards()}
 </div></section>

@@ -903,6 +903,8 @@ kbd{font:500 .75rem var(--font);border:1px solid var(--line-strong);border-radiu
 .trust img,.logo img,.alliance-list img{transition:transform .25s var(--ease),filter .2s,opacity .2s}
 @media (hover:hover){.trust li:hover img,.logo:hover img,.alliance-list li:hover img{transform:scale(1.12)}}
 /* v5 · Inicio: menos espacio entre botones, franja de clientes y Soluciones */
-.hero-home{padding-bottom:clamp(4px,.8vw,12px)}
+.hero-home{padding-bottom:clamp(24px,2.5vw,36px)}
 .hero .trust{margin-top:clamp(24px,2.2vw,32px);padding-top:24px}
 .hero-home + .section{padding-top:clamp(28px,2.8vw,40px)}
+/* v5 · Plataformas propias sobre fondo blanco: borde fino para que se distingan las tarjetas */
+.section-platforms .pcard{border:1px solid var(--line)}
