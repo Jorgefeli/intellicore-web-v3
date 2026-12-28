@@ -114,6 +114,7 @@
     stage.addEventListener('mouseleave', function () { held = false; });
     setInterval(function () {
       if (held || d.hidden) return;
+      stage.classList.add('st-live');
       var next = (cur + 1) % frames[0].length;
       frames.forEach(function (panes) { panes[cur].classList.remove('on'); panes[next].classList.add('on'); });
       cur = next;

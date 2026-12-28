@@ -983,10 +983,13 @@ kbd{font:500 .75rem var(--font);border:1px solid var(--line-strong);border-radiu
 
 /* v5 · Portada: varias escenas (operaciones, desarrollo, DevSense, modelos, servidores) que se alternan */
 .st-box{display:grid}
+/* Las transiciones se activan con la primera alternancia (.st-live), para que nada parpadee al cargar */
 /* Los marcos quedan fijos y sólo se funde el contenido; cada pantalla empieza un poco después que la anterior */
 .st-scene{grid-area:1/1;min-width:0}
-.st-pane{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity 1.6s ease-in-out var(--d,0s),visibility 0s calc(1.6s + var(--d,0s))}
-.st-pane.on{opacity:1;visibility:visible;transition:opacity 2.1s ease-in-out calc(.8s + var(--d,0s)),visibility 0s calc(.8s + var(--d,0s))}
+.st-pane{position:absolute;inset:0;opacity:0;visibility:hidden}
+.st-pane.on{opacity:1;visibility:visible}
+.st-live .st-pane{transition:opacity 1.6s ease-in-out var(--d,0s),visibility 0s calc(1.6s + var(--d,0s))}
+.st-live .st-pane.on{transition:opacity 2.1s ease-in-out calc(.8s + var(--d,0s)),visibility 0s calc(.8s + var(--d,0s))}
 .st-tablet{--d:.2s}
 .st-phone{--d:.4s}
 /* Fundido a blanco como capa superior: una máscara en la escena impediría el desenfoque del vidrio */
@@ -1079,7 +1082,7 @@ kbd{font:500 .75rem var(--font);border:1px solid var(--line-strong);border-radiu
 
 /* v5 · Portada: degradado azul, más oscuro detrás del título, con textura de código casi invisible */
 .hero-home{padding-top:0}
-.hero-top{--fin:45%;--luz:70%;--ancho:38%;position:relative;isolation:isolate;padding-top:calc(var(--hdr-space) + clamp(36px,4vw,80px));background:
+.hero-top{--fin:52%;--luz:76%;--ancho:38%;position:relative;isolation:isolate;padding-top:calc(var(--hdr-space) + clamp(36px,4vw,80px));background:
   linear-gradient(transparent 58%,#fff 92%),
   radial-gradient(var(--ancho) 34% at 0 4%,rgba(143,195,234,.75),transparent),
   radial-gradient(var(--ancho) 38% at 100% 0,rgba(90,174,222,.6),transparent),
@@ -1087,9 +1090,9 @@ kbd{font:500 .75rem var(--font);border:1px solid var(--line-strong);border-radiu
   radial-gradient(40% 32% at 100% var(--luz),rgba(90,174,222,.55),transparent),
   linear-gradient(172deg,#24487C 0,#0F2145 16%,#0F2145 calc(var(--fin) - 9%),#1E3660 var(--fin),#4478B4 calc(var(--fin) + 17%),#A9CDEA calc(var(--fin) + 36%),#fff)}
 .hero-top::before{content:"";position:absolute;inset:0;z-index:-1;background:url(../img/media/hero-codigo.svg) 50% 0;opacity:.2;pointer-events:none;-webkit-mask-image:radial-gradient(60% 46% at 50% 30%,rgba(0,0,0,.3) 40%,#000);mask-image:radial-gradient(60% 46% at 50% 30%,rgba(0,0,0,.3) 40%,#000)}
-.hero-home h1{color:#fff;font-weight:600}
+.hero-home h1{color:#fff;font-weight:600;font-size:clamp(2rem,9.2vw,2.5rem);line-height:1.12}
 /* Tres líneas fijas donde caben; en teléfonos el corte es natural */
-@media (min-width:600px){.hero-home h1 span{display:block}}
+@media (min-width:600px){.hero-home h1{font-size:min(6vw,4.5rem)}.hero-home h1 span{display:block}}
 .hero-home .lead{color:#DCE7F5;text-wrap:balance}
 .hero-home .eyebrow{color:var(--sky-100)}
 @media (max-width:1080px){.hero-top{--fin:57%;--luz:82%;--ancho:24%}}
