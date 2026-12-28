@@ -101,6 +101,26 @@ frames.forEach(function (panes) { panes[cur].classList.remove('on'); panes[next]
 cur = next;
 }, 9000);
 }
+var sx = d.querySelector('[data-sx]');
+if (sx) {
+var sxBtns = sx.querySelectorAll('.sx-row button'), sxWait;
+var sxOpen = function (b) {
+var y = b.getBoundingClientRect().top;
+sxBtns.forEach(function (x) {
+x.setAttribute('aria-expanded', x === b);
+d.getElementById(x.getAttribute('aria-controls')).classList.toggle('on', x === b);
+});
+var dy = b.getBoundingClientRect().top - y;
+if (dy) window.scrollBy({ top: dy, behavior: 'instant' });
+};
+sxBtns.forEach(function (b) {
+b.addEventListener('click', function () { sxOpen(b); });
+b.addEventListener('pointerenter', function (e) {
+if (e.pointerType === 'mouse' && window.innerWidth >= 1000) sxWait = setTimeout(function () { sxOpen(b); }, 90);
+});
+b.addEventListener('pointerleave', function () { clearTimeout(sxWait); });
+});
+}
 var form = d.getElementById('contact-form');
 if (!form) return;
 var endpoint = form.getAttribute('data-endpoint'), status = form.querySelector('.form-status');

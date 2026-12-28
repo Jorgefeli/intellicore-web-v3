@@ -121,6 +121,29 @@
     }, 9000);
   }
 
+  // Soluciones de la portada: el cuadro bajo el cursor (o el que se toca) abre su texto y su ilustración
+  var sx = d.querySelector('[data-sx]');
+  if (sx) {
+    var sxBtns = sx.querySelectorAll('.sx-row button'), sxWait;
+    var sxOpen = function (b) {
+      var y = b.getBoundingClientRect().top;
+      sxBtns.forEach(function (x) {
+        x.setAttribute('aria-expanded', x === b);
+        d.getElementById(x.getAttribute('aria-controls')).classList.toggle('on', x === b);
+      });
+      // En pantallas angostas, al cerrarse el texto anterior el cuadro tocado debe quedar en su lugar
+      var dy = b.getBoundingClientRect().top - y;
+      if (dy) window.scrollBy({ top: dy, behavior: 'instant' });
+    };
+    sxBtns.forEach(function (b) {
+      b.addEventListener('click', function () { sxOpen(b); });
+      b.addEventListener('pointerenter', function (e) {
+        if (e.pointerType === 'mouse' && window.innerWidth >= 1000) sxWait = setTimeout(function () { sxOpen(b); }, 90);
+      });
+      b.addEventListener('pointerleave', function () { clearTimeout(sxWait); });
+    });
+  }
+
   // Formulario de contacto: validación, envío real y estados. Nunca muestra éxito sin confirmación del servidor.
   var form = d.getElementById('contact-form');
   if (!form) return;

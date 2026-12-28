@@ -32,8 +32,19 @@ function clientsBlock() {
   return `<div class="clients">${clientSectors.map((s) => `<div class="client-sector"><p class="cs-name">${esc(s.name)}</p><ul class="logo-grid">${s.items.map(([k, n]) => logo('clientes', k, n)).join('')}</ul></div>`).join('')}</div>${pending('Logos tomados de la presentación institucional y del sitio actual. Confirmar la autorización de uso de cada marca antes de publicar.')}`;
 }
 
-export function bento() {
-  return `<div class="bento">${solutions.map((s, i) => `<a class="bento-card" href="${url(`/soluciones/${s.slug}/`)}"><div class="bento-txt"><p class="bento-n">${s.num}</p><h3>${esc(s.name)}</h3><p>${esc(s.short)}</p><span class="btn btn-link">Ver solución${icon('arrow')}</span></div>${miniVisual(s.slug)}</a>`).join('')}</div>`;
+// Miniaturas de los cuadros de servicio (trazos sobre un degradado definido en el CSS)
+const serviceThumbs = {
+  'automatizacion-inteligente': '<path class="l" d="M27 34h16M69 34h16M56 21V13M56 47v8"/><rect class="g" x="11" y="26" width="16" height="16" rx="5"/><rect class="s" x="43" y="21" width="26" height="26" rx="8"/><path class="k" d="m50.5 34 4 4 7.5-8"/><rect class="g" x="85" y="26" width="16" height="16" rx="5"/><circle class="s" cx="56" cy="10.5" r="3"/><circle class="s" cx="56" cy="57.5" r="3"/>',
+  ciberseguridad: '<circle class="r" cx="56" cy="34" r="21"/><circle class="r" cx="56" cy="34" r="30"/><path class="s" d="M56 17.5 70 22v10.5c0 9-6 15-14 18.5-8-3.5-14-9.5-14-18.5V22z"/><path class="k" d="m50 34 4.5 4.5 8-9"/><circle class="g" cx="28" cy="22" r="3"/><circle class="g" cx="84" cy="46" r="3"/>',
+  'infraestructura-ti': '<rect class="s" x="30" y="13" width="52" height="12" rx="4"/><rect class="g" x="30" y="28" width="52" height="12" rx="4"/><rect class="s" x="30" y="43" width="52" height="12" rx="4"/><path class="k" d="M37 19h12M37 49h12"/><path class="l" d="M37 34h12"/><circle class="d" cx="75" cy="19" r="2"/><circle class="d" cx="75" cy="34" r="2"/><circle class="d" cx="75" cy="49" r="2"/>',
+  'ingenieria-digital': '<rect class="g" x="22" y="12" width="68" height="44" rx="7"/><path class="l" d="M22 22h68"/><circle class="s" cx="29" cy="17" r="1.6"/><circle class="s" cx="35" cy="17" r="1.6"/><path class="w" d="m44 32-7 7 7 7M68 32l7 7-7 7M59 30l-6 18"/>',
+};
+
+// Soluciones de la portada: cuatro cuadros a la izquierda y, a la derecha, el texto y la ilustración del que está activo.
+// En pantallas angostas cada texto se abre debajo de su cuadro.
+export function serviceExplorer() {
+  return `<div class="sx" data-sx>${solutions.map((s, i) => `<h3 class="sx-row"><button type="button" aria-expanded="${i === 0}" aria-controls="sx-${s.slug}"><svg class="sx-thumb" viewBox="0 0 112 68" aria-hidden="true">${serviceThumbs[s.slug] || ''}</svg><span class="sx-name"><span class="sx-n">${s.num}</span>${esc(s.name)}</span>${icon('chevron')}</button></h3>
+<div class="sx-panel${i === 0 ? ' on' : ''}" id="sx-${s.slug}"><div class="sx-txt"><p class="sx-k">${esc(s.name)}</p><p class="sx-t">${esc(s.h1)}</p><p>${esc(s.lead)}</p><a class="btn btn-link" href="${url(`/soluciones/${s.slug}/`)}">Ver solución${icon('arrow')}<span class="sr-only">: ${esc(s.name)}</span></a></div><div class="sx-art">${mockSolution(s.slug)}</div></div>`).join('\n')}</div>`;
 }
 
 /** Franja de clientes en movimiento continuo hacia la derecha. La segunda lista es la copia que cierra el bucle. */
@@ -83,7 +94,7 @@ export function home() {
 </div></div><div class="wrap">${trustStrip()}</div></section>
 <section class="section section-soft"><div class="wrap">
 <div class="sh-row">${sectionHead({ eyebrow: 'Soluciones', title: 'Cuatro áreas, un solo responsable técnico.', text: 'Diseñamos, implementamos y operamos la tecnología de punta a punta, para que su equipo no tenga que coordinar a cinco proveedores.' })}${btn('/soluciones/', 'Ver todas las soluciones', 'link')}</div>
-${bento()}
+${serviceExplorer()}
 </div></section>
 <section class="section section-platforms"><div class="wrap">
 ${sectionHead({ eyebrow: 'Plataformas propias', title: 'Tecnología desarrollada por Intellicore.', text: 'Dos plataformas para desarrollar software y operar agentes de IA con control humano sobre lo que importa.' })}

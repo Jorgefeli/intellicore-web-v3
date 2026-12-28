@@ -102,7 +102,7 @@ ${rows([['Criterio 1 · Exportación desde el panel', 'Cumple'], ['Criterio 2 ·
 <div class="mk-btns"><span>Abrir Sandbox</span><span class="ok">Revisar PR</span></div></div>`);
 }
 
-// Mini visual para tarjetas del "bento"
+// Mini visual de la página de soluciones
 export function miniBars() { return barChart([30, 52, 41, 66, 58, 80, 72], { w: 220, h: 90 }); }
 export function miniLine() { return lineChart([{ data: [12, 18, 15, 24, 22, 31, 29, 38], color: '#8FC3EA' }], { w: 240, h: 90 }); }
 
