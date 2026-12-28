@@ -834,3 +834,5 @@ kbd{font:500 .75rem var(--font);border:1px solid var(--line-strong);border-radiu
 .people.people-lead{margin-bottom:clamp(36px,3vw,56px)}
 /* v4 · Plataformas en inicio: imágenes y bloques alineados entre las dos tarjetas */
 @media (min-width:960px){.pcards{grid-template-rows:repeat(7,auto);row-gap:0}.pcard{display:grid;grid-template-rows:subgrid;grid-row:span 7;align-content:start}.pcard .btn-link{align-self:end;justify-self:start}.pcard-tag{justify-self:start}.pcard-models{align-self:start}}
+/* v5 · Menú móvil: texto blanco en el botón Contáctenos */
+.main-nav .nav-mobile-cta .btn{color:#fff;font-weight:500}
