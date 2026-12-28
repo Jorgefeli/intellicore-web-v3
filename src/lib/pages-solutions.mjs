@@ -71,7 +71,7 @@ export function home() {
   const body = `
 <section class="hero hero-home"><div class="hero-top"><div class="wrap">
 <div class="hero-copy"><p class="eyebrow">Ingeniería tecnológica desde ${site.founded}</p>
-<h1>Operamos, protegemos y automatizamos la TI que su negocio no puede detener.</h1>
+<h1><span>Operamos, protegemos</span> <span>y automatizamos la TI que</span> <span>su negocio no puede detener</span></h1>
 <p class="lead">Automatización, ciberseguridad, infraestructura e ingeniería de software para América Latina.</p>
 <div class="hero-actions">${btn('/contacto/', 'Solicitar una reunión', 'light')}${btn('/soluciones/', 'Explorar soluciones', 'ghost-light')}</div></div>
 <div class="hero-visual">${heroStage()}</div>
