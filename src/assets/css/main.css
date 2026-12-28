@@ -908,3 +908,6 @@ kbd{font:500 .75rem var(--font);border:1px solid var(--line-strong);border-radiu
 .hero-home + .section{padding-top:clamp(28px,2.8vw,40px)}
 /* v5 · Plataformas propias sobre fondo blanco: borde fino para que se distingan las tarjetas */
 .section-platforms .pcard{border:1px solid var(--line)}
+/* v5 · Inicio: corte de línea fijo del texto de presentación, sólo donde caben las dos líneas */
+.br-wide{display:none}
+@media (min-width:560px) and (max-width:959px),(min-width:1081px){.br-wide{display:inline}}
