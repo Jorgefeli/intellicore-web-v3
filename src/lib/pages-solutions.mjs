@@ -97,7 +97,7 @@ export function home() {
 ${serviceExplorer()}
 </div></section>
 <section class="section section-platforms"><div class="wrap">
-${sectionHead({ eyebrow: 'Plataformas propias', title: 'Tecnología desarrollada por Intellicore.', text: 'Dos plataformas para desarrollar software y operar agentes de IA con control humano sobre lo que importa.' })}
+<header class="sh sh-plat"><p class="eyebrow">Plataformas propias</p><h2><span>Tecnología desarrollada</span> <span>por Intellicore</span></h2><p class="lead"><span>Dos plataformas para desarrollar software y operar agentes de IA</span> <span>con control humano sobre lo que importa.</span></p></header>
 ${platformCards()}
 </div></section>
 <section class="section"><div class="wrap why">
