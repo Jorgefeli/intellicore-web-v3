@@ -21,7 +21,7 @@ const topics = [
   ['Presencia regional', 'Oficinas en Santiago, Bogotá y Lima.', 'Atendemos proyectos en Chile, Colombia y Perú desde nuestras tres oficinas, con la casa matriz en Santiago.', artCities],
 ];
 
-export const whySection = () => `<section class="section section-why"><div class="wrap why">
+export const whySection = () => `<section class="section section-soft section-why"><div class="wrap why">
 <div class="why-intro"><header class="sh"><p class="eyebrow">Por qué Intellicore</p><h2>Experiencia en operaciones que <em>no admiten pausas</em>.</h2></header>
 <p>Desde ${site.founded} trabajamos para organizaciones de sectores regulados y de operación continua, con un método formal y especialistas por área.</p>${btn('/portafolio/', 'Ver casos y alianzas', 'link')}</div>
 <ol class="why-list" data-why>${topics.map(([t, s, text, art], i) => `<li class="wy${i ? '' : ' on'}"><h3><button type="button" aria-expanded="${!i}" aria-controls="wy-${i + 1}"><span class="wy-n">0${i + 1}</span><span class="wy-t">${esc(t)}<small>${esc(s)}</small></span>${icon('chevron')}</button></h3>
