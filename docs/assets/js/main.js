@@ -136,7 +136,7 @@ return n;
 input.addEventListener('input', refresh);
 if (input.value) refresh();
 more.addEventListener('click', function () { full = !full; refresh(); });
-var hb = d.querySelector('.hb'), onlyAll = d.querySelector('[data-only-all]'), calm = window.matchMedia('(prefers-reduced-motion: reduce)'), catWait;
+var hb = d.querySelector('.hb'), calm = window.matchMedia('(prefers-reduced-motion: reduce)'), catWait;
 var showCat = function (cat, push) {
 var link = cats.querySelector('[data-cat="' + cat + '"]');
 if (!link || cat === catNow) return;
@@ -160,7 +160,6 @@ if (cat) { var up = d.createElement('li'), a = d.createElement('a'); a.href = al
 li.setAttribute('aria-current', 'page'); li.textContent = cat ? name : 'Contenido'; ol.appendChild(li);
 hb.querySelectorAll('.hb-t').forEach(function (el) { el.classList.toggle('on', (el.getAttribute('data-hb') === 'cat') === !!cat); });
 if (cat) hb.querySelector('[data-hb="cat"] .hb-h').textContent = name;
-if (onlyAll) onlyAll.hidden = !!cat;
 input.value = ''; full = false;
 var n = refresh(), status = d.querySelector('[data-cat-status]');
 if (status) status.textContent = (cat ? name : 'Todo el contenido') + ': ' + n + (n === 1 ? ' artículo' : ' artículos');

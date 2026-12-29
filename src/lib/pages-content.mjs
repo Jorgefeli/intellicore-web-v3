@@ -3,7 +3,7 @@ import { site, categories } from '../data/site.mjs';
 import { solutions, products } from '../data/solutions.mjs';
 import { articles, articlesDraft } from '../data/articles.mjs';
 import { featuredArticles } from './featured.mjs';
-import { esc, attr, url, icon, btn, img, pending, sectionHead, breadcrumbs, breadcrumbLd, ctaBand, layout, abs } from './html.mjs';
+import { esc, attr, url, icon, btn, img, pending, sectionHead, breadcrumbs, breadcrumbLd, closingPanel, layout, abs } from './html.mjs';
 
 export const catName = (slug) => categories.find((c) => c.slug === slug)?.name || slug;
 const months = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sept', 'oct', 'nov', 'dic'];
@@ -61,13 +61,13 @@ ${articlesDraft ? pending('Artículos heredados del prototipo: revisar contenido
 <p class="empty" data-empty hidden>No encontramos artículos con ese criterio. <a href="${url('/contenido/')}">Ver todo el contenido</a>.</p><p class="sr-only" role="status" data-cat-status></p>`;
 }
 
-const contentCta = (hidden) => ctaBand({ title: '¿Tiene un desafío tecnológico?', text: 'Converse con nuestros especialistas.' }).replace('<section class="cta-band"', `<section class="cta-band" data-only-all${hidden ? ' hidden' : ''}`);
+const contentCta = closingPanel({ title: '¿Tiene un desafío tecnológico?', text: 'Converse con nuestros especialistas.' });
 
 export function contentIndex() {
   const crumbs = [['Inicio', '/'], ['Contenido', '/contenido/']];
   const body = `${band(crumbs)}
 <section class="section section-list"><div class="wrap">${listing(null)}</div></section>
-${contentCta(false)}`;
+${contentCta}`;
   return layout({ path: '/contenido/', title: indexTitle, description: 'Artículos sobre inteligencia artificial, automatización, ciberseguridad, cloud e infraestructura, ingeniería de software y transformación digital.', body, jsonld: [breadcrumbLd(crumbs), { '@context': 'https://schema.org', '@type': 'Blog', name: 'Contenido Intellicore', url: abs('/contenido/'), inLanguage: 'es-CL' }] });
 }
 
@@ -77,7 +77,7 @@ export function categoryPage(c) {
   const list = articles.filter((a) => a.categories.includes(c.slug));
   const body = `${band(crumbs, c)}
 <section class="section section-list"><div class="wrap">${list.length ? listing(c.slug) : `${chips(c.slug)}<p class="empty">Aún no hay artículos en esta categoría. <a href="${url('/contenido/')}">Ver todo el contenido</a>.</p>`}</div></section>
-${contentCta(true)}`;
+${contentCta}`;
   return layout({ path, title: catTitle(c), description: `Artículos de Intellicore sobre ${c.name.toLowerCase()} para empresas.`, body, jsonld: [breadcrumbLd(crumbs)], noindex: list.length === 0 });
 }
 
