@@ -118,26 +118,24 @@ var list = d.querySelector('[data-article-list]');
 if (list) {
 var input = d.querySelector('[data-article-search]'), empty = d.querySelector('[data-empty]');
 var catNow = curCat ? curCat.getAttribute('data-cat') : '';
-var more = d.querySelector('[data-al-more]'), start = +d.querySelector('[data-al]').getAttribute('data-start'), full = false;
+var blocks = d.querySelector('[data-ag]'), found = d.querySelector('[data-al]'), foundTitle = d.querySelector('[data-al-title]');
 var refresh = function () {
-var t = norm(input.value.trim()), n = 0;
+var t = norm(input.value.trim()), n = 0, home = !t && !catNow;
 list.querySelectorAll('[data-text]').forEach(function (el) {
 var ok = (!catNow || el.getAttribute('data-cats').split(' ').indexOf(catNow) > -1) && (!t || norm(el.getAttribute('data-text')).indexOf(t) > -1);
 el.hidden = !ok; if (ok) n++;
-el.classList.toggle('is-more', ok && n > start);
 });
-more.hidden = !!t || n <= start;
-list.classList.toggle('all', full || !!t);
-more.textContent = full ? 'Ver menos' : 'Ver más'; more.setAttribute('aria-expanded', full);
+blocks.hidden = !home;
+found.hidden = home || !n;
+foundTitle.textContent = catNow ? cats.querySelector('[data-cat="' + catNow + '"]').textContent : 'Resultados';
 empty.hidden = n > 0;
-if (feat) feat.hidden = !!(t || catNow); // al buscar, los resultados quedan justo debajo
+if (feat) feat.hidden = !home; // al buscar, los resultados quedan justo debajo
 return n;
 };
 input.addEventListener('input', refresh);
 if (input.value) refresh();
-more.addEventListener('click', function () { full = !full; refresh(); });
 var hb = d.querySelector('.hb'), calm = window.matchMedia('(prefers-reduced-motion: reduce)'), catWait;
-var showCat = function (cat, push) {
+var showCat = function (cat, push, top) {
 var link = cats.querySelector('[data-cat="' + cat + '"]');
 if (!link || cat === catNow) return;
 var href = link.href, name = link.textContent;
@@ -147,10 +145,10 @@ if (cats.scrollWidth > cats.clientWidth) cats.scrollTo({ left: link.parentNode.o
 if (push) {
 d.querySelectorAll('a[href]').forEach(function (a) { if (a.getAttribute('href').charAt(0) !== '#') a.href = a.href; });
 d.querySelectorAll('img[src]').forEach(function (m) { if (!m.complete) m.src = m.src; });
-try { history.pushState({ cat: cat }, '', href); } catch (err) { /* file:// */ }
+try { history.replaceState({ cat: history.state && history.state.cat || '', top: window.pageYOffset }, ''); history.pushState({ cat: cat }, '', href); } catch (err) { /* file:// */ }
 }
 d.title = link.getAttribute('data-title');
-var parts = [hb, d.querySelector('[data-al]'), feat, empty].filter(Boolean);
+var parts = [hb, blocks, found, feat, empty].filter(Boolean);
 parts.forEach(function (el) { el.classList.add('is-out'); });
 clearTimeout(catWait);
 catWait = setTimeout(function () {
@@ -160,9 +158,10 @@ if (cat) { var up = d.createElement('li'), a = d.createElement('a'); a.href = al
 li.setAttribute('aria-current', 'page'); li.textContent = cat ? name : 'Contenido'; ol.appendChild(li);
 hb.querySelectorAll('.hb-t').forEach(function (el) { el.classList.toggle('on', (el.getAttribute('data-hb') === 'cat') === !!cat); });
 if (cat) hb.querySelector('[data-hb="cat"] .hb-h').textContent = name;
-input.value = ''; full = false;
+input.value = '';
 var n = refresh(), status = d.querySelector('[data-cat-status]');
 if (status) status.textContent = (cat ? name : 'Todo el contenido') + ': ' + n + (n === 1 ? ' artículo' : ' artículos');
+if (top >= 0) window.scrollTo({ top: top, behavior: 'instant' });
 void list.offsetWidth;
 parts.forEach(function (el) { el.classList.remove('is-out'); });
 }, calm.matches ? 0 : 260);
@@ -174,7 +173,13 @@ var a = e.target.closest('a');
 if (!a || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
 e.preventDefault(); showCat(a.getAttribute('data-cat'), true);
 });
-window.addEventListener('popstate', function (e) { if (e.state && typeof e.state.cat === 'string') showCat(e.state.cat, false); });
+window.addEventListener('popstate', function (e) { if (e.state && typeof e.state.cat === 'string') showCat(e.state.cat, false, e.state.top); });
+blocks.addEventListener('click', function (e) {
+var a = e.target.closest('[data-go-cat]');
+if (!a || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+e.preventDefault(); showCat(a.getAttribute('data-go-cat'), true, 0);
+cats.querySelector('[aria-current]').focus({ preventScroll: true });
+});
 }
 }
 var cf = d.querySelector('[data-case-filter]');

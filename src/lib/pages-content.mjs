@@ -44,30 +44,43 @@ function band(crumbs, category) {
 
 // Todas las páginas del listado llevan los mismos artículos; los que no son de la categoría quedan ocultos.
 // Formato de lista: imagen cuadrada, título, categoría y fecha. Fotos en src/assets/img/articulos-lista/<slug>.webp (520 × 520).
-const LIST_START = 6; // artículos a la vista antes de «Ver más»
 const listPhoto = (a) => (existsSync(new URL(`../assets/img/articulos-lista/${a.slug}.webp`, import.meta.url)) ? img(`img/articulos-lista/${a.slug}.webp`, '', 520, 520) : `<img src="${url(`/assets/img/contenido/${a.slug}.svg`)}" alt="" width="520" height="520" loading="lazy" decoding="async">`);
-const articleRow = (a) => `<a class="al-row" href="${url(`/contenido/${a.slug}/`)}"><span class="al-pic">${listPhoto(a)}</span><div class="al-txt"><h3>${esc(a.title)}</h3><div class="al-meta"><span>${esc(catName(a.categories[0]))}</span> <time datetime="${a.date}">${fmtDate(a.date)}</time></div></div></a>`;
+const articleRow = (a, cat = a.categories[0]) => `<a class="al-row" href="${url(`/contenido/${a.slug}/`)}"><span class="al-pic">${listPhoto(a)}</span><div class="al-txt"><h3>${esc(a.title)}</h3><div class="al-meta"><span>${esc(catName(cat))}</span> <time datetime="${a.date}">${fmtDate(a.date)}</time></div></div></a>`;
+
+// «Todo»: un bloque por categoría con BLOCK_SIZE artículos. Un artículo puede tener varias categorías: se eligen primero
+// los que aún no aparecen en otro bloque, luego los que no están en el bloque vecino, los de categoría principal y los más nuevos.
+const BLOCK_SIZE = 2;
+function categoryBlocks(sorted) {
+  const cats = categories.map((c) => ({ ...c, all: sorted.filter((a) => a.categories.includes(c.slug)), pick: [] })).filter((c) => c.all.length);
+  const used = (a) => cats.filter((c) => c.pick.includes(a)).length;
+  [...cats].sort((x, y) => x.all.length - y.all.length).forEach((c) => {
+    const i = cats.indexOf(c), near = (a) => [cats[i - 1], cats[i + 1]].some((n) => n?.pick.includes(a));
+    const rank = (a) => [used(a), +near(a), +(a.categories[0] !== c.slug), sorted.indexOf(a)];
+    c.pick = [...c.all].sort((a, b) => { const p = rank(a), q = rank(b), k = p.findIndex((v, n) => v !== q[n]); return k < 0 ? 0 : p[k] - q[k]; }).slice(0, BLOCK_SIZE).sort((a, b) => sorted.indexOf(a) - sorted.indexOf(b));
+  });
+  return cats.map((c) => `<section class="al"><h2>${esc(c.name)}</h2><a class="al-more" href="${url(`/contenido/categoria/${c.slug}/`)}" data-go-cat="${c.slug}" aria-label="Ver más de ${attr(c.name)}">Ver más</a><div class="al-list">${c.pick.map((a) => `<div>${articleRow(a, c.slug)}</div>`).join('')}</div></section>`).join('\n');
+}
 
 function listing(active) {
   const sorted = [...articles].sort((a, b) => b.date.localeCompare(a.date));
-  const shown = sorted.filter((a) => !active || a.categories.includes(active));
-  const state = (a) => (!shown.includes(a) ? ' hidden' : shown.indexOf(a) >= LIST_START ? ' class="is-more"' : '');
   return `<div class="content-tools"><label class="search-inline"><span class="sr-only">Buscar artículos</span>${icon('search')}<input type="search" placeholder="Buscar artículos" data-article-search></label>${chips(active)}</div>
 ${featuredArticles(fmtDate, !!active)}
 ${articlesDraft ? pending('Artículos heredados del prototipo: revisar contenido, autoría y fechas antes de publicar.') : ''}
-<div class="al" data-al data-start="${LIST_START}"><h2>Artículos recientes</h2>
-<div class="al-list" id="al-list" data-article-list>${sorted.map((a) => `<div data-cats="${a.categories.join(' ')}" data-text="${attr((a.title + ' ' + a.excerpt).toLowerCase())}"${state(a)}>${articleRow(a)}</div>`).join('')}</div>
-<button class="al-more" type="button" aria-expanded="false" aria-controls="al-list" data-al-more${shown.length > LIST_START ? '' : ' hidden'}>Ver más</button></div>
+<div class="ag" data-ag${active ? ' hidden' : ''}>
+${categoryBlocks(sorted)}
+</div>
+<div class="al" data-al${active ? '' : ' hidden'}><h2 data-al-title>${esc(active ? catName(active) : 'Resultados')}</h2>
+<div class="al-list" data-article-list>${sorted.map((a) => `<div data-cats="${a.categories.join(' ')}" data-text="${attr((a.title + ' ' + a.excerpt).toLowerCase())}"${active && !a.categories.includes(active) ? ' hidden' : ''}>${articleRow(a)}</div>`).join('')}</div></div>
 <p class="empty" data-empty hidden>No encontramos artículos con ese criterio. <a href="${url('/contenido/')}">Ver todo el contenido</a>.</p><p class="sr-only" role="status" data-cat-status></p>`;
 }
 
-const contentCta = closingPanel({ title: '¿Tiene un desafío tecnológico?', text: 'Converse con nuestros especialistas.' });
+const contentCta = () => closingPanel({ title: '¿Tiene un desafío tecnológico?', text: 'Converse con nuestros especialistas.' });
 
 export function contentIndex() {
   const crumbs = [['Inicio', '/'], ['Contenido', '/contenido/']];
   const body = `${band(crumbs)}
 <section class="section section-list"><div class="wrap">${listing(null)}</div></section>
-${contentCta}`;
+${contentCta()}`;
   return layout({ path: '/contenido/', title: indexTitle, description: 'Artículos sobre inteligencia artificial, automatización, ciberseguridad, cloud e infraestructura, ingeniería de software y transformación digital.', body, jsonld: [breadcrumbLd(crumbs), { '@context': 'https://schema.org', '@type': 'Blog', name: 'Contenido Intellicore', url: abs('/contenido/'), inLanguage: 'es-CL' }] });
 }
 
@@ -77,7 +90,7 @@ export function categoryPage(c) {
   const list = articles.filter((a) => a.categories.includes(c.slug));
   const body = `${band(crumbs, c)}
 <section class="section section-list"><div class="wrap">${list.length ? listing(c.slug) : `${chips(c.slug)}<p class="empty">Aún no hay artículos en esta categoría. <a href="${url('/contenido/')}">Ver todo el contenido</a>.</p>`}</div></section>
-${contentCta}`;
+${contentCta()}`;
   return layout({ path, title: catTitle(c), description: `Artículos de Intellicore sobre ${c.name.toLowerCase()} para empresas.`, body, jsonld: [breadcrumbLd(crumbs)], noindex: list.length === 0 });
 }
 
