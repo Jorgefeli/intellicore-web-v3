@@ -121,15 +121,15 @@ ${platformCards()}
 </div></section>
 ${whySection()}
 ${casesSection()}
-<section class="section section-soft"><div class="wrap">
+<section class="section section-soft section-cli"><div class="wrap">
 ${sectionHead({ eyebrow: 'Clientes', title: 'Organizaciones que exigen continuidad trabajan con nosotros' })}
 ${logoTabs('clientes', clientSectors)}
 </div></section>
-<section class="section section-soft section-join"><div class="wrap">
+<section class="section section-ali"><div class="wrap">
 ${sectionHead({ eyebrow: 'Alianzas', title: 'Trabajamos con los fabricantes líderes de cada área' })}
 ${logoTabs('alianzas', allianceTabs)}
 </div></section>
-<section class="section"><div class="wrap">
+<section class="section section-soft"><div class="wrap">
 <div class="sh-row">${sectionHead({ eyebrow: 'Contenido', title: 'Conocimiento para decidir mejor sobre tecnología.' })}${btn('/contenido/', 'Ver todo el contenido', 'link')}</div>
 <div class="cards-3">${latest.map(articleCard).join('')}</div>
 </div></section>
