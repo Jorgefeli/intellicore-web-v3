@@ -17,7 +17,7 @@ export function featuredArticles(fmtDate, hidden = false) {
   const on = (i) => (i ? ' inert' : '');
   const text = (a, i) => `<article class="fa-txt${i ? '' : ' on'}"${on(i)}><p class="fa-meta"><span>${esc(catName(a.categories[0]))}</span> <time datetime="${a.date}">${fmtDate(a.date)}</time></p><h3><a href="${url(`/contenido/${a.slug}/`)}">${esc(a.title)}</a></h3><p class="fa-sum">${esc(a.excerpt)}</p></article>`;
   const pic = (a, i) => `<a class="fa-pic${i ? '' : ' on'}" href="${url(`/contenido/${a.slug}/`)}" tabindex="-1" aria-hidden="true">${hasPhoto(a.slug) ? img(`img/destacados/${a.slug}.webp`, '', 1600, 900, { lazy: false }).replace(' fetchpriority="high"', hidden ? ' loading="lazy"' : i ? ' decoding="async"' : ' fetchpriority="high"') : `<img src="${url(`/assets/img/contenido/${a.slug}.svg`)}" alt="" width="800" height="450" loading="lazy">`}</a>`;
-  return `<section class="fa" data-featured aria-label="Artículos destacados"${hidden ? ' hidden' : ''}><h2 class="fa-tag">Destacados</h2>
+  return `<section class="fa" data-featured aria-label="Artículos destacados"${hidden ? ' hidden' : ''}><h2 class="fa-tag">En destaque</h2>
 <div class="fa-side"><div class="fa-texts">${list.map(text).join('')}</div>
 <div class="fa-nav"><button type="button" data-dir="-1" aria-label="Artículo anterior">${icon('arrow')}</button><p><span class="sr-only">Artículo </span><span data-fa-n>01</span> / ${pad(list.length)}</p><button type="button" data-dir="1" aria-label="Artículo siguiente">${icon('arrow')}</button></div></div>
 <div class="fa-pics">${list.map(pic).join('')}</div></section>`;
