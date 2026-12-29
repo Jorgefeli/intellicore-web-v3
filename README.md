@@ -1,6 +1,6 @@
 # Intellicore · sitio web v5
 
-> La v5 parte de una copia exacta de la v4 (28/12/2026). La v4 queda intacta en `intellicore-web-v4/` y en la rama `main` del repositorio `intellicore-web-v3`.
+> La v5 parte de una copia exacta de la v4 (28/12/2026). La v4 queda intacta en `intellicore-web-v4/` y en el commit `93fcb2f` de este repositorio.
 
 Sitio corporativo de Intellicore (intellicore.cl): **sitio estático multipágina** generado por un script Node sin
 dependencias, con un **endpoint PHP** para el formulario de contacto. Pensado para el hosting actual
