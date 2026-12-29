@@ -124,15 +124,13 @@ function footer() {
   const year = new Date().getFullYear();
   return `<footer class="site-footer"><div class="wrap">
 <div class="ft-grid">
-<div><p class="ft-title">Soluciones</p><ul>${sol}</ul></div>
-<div><p class="ft-title">Plataformas</p><ul>${prod}</ul></div>
-<div><p class="ft-title">Empresa</p><ul><li><a href="${url('/portafolio/')}">Portfolio y alianzas</a></li><li><a href="${url('/equipo/')}">Equipo</a></li><li><a href="${url('/contenido/')}">Contenido</a></li></ul></div>
-<div><p class="ft-title">Contacto</p><ul><li><a href="${url('/contacto/')}">Contáctenos</a></li><li><a href="${site.linkedin}" rel="noopener" target="_blank">LinkedIn<span class="sr-only"> (abre en una pestaña nueva)</span></a>${pending(site.linkedinPending ? 'Confirmar la URL de la página de empresa en LinkedIn.' : '', true)}</li></ul></div>
-<div><p class="ft-title">Legal</p><ul><li><a href="${url('/privacidad/')}">Política de privacidad</a></li><li><a href="${url('/sitemap.xml')}">Mapa del sitio</a></li></ul></div>
+<div class="ft-brand"><img src="${asset('img/brand/logo-light.svg')}" alt="Intellicore" width="160" height="27" loading="lazy"><p>Empresa chilena de ingeniería tecnológica desde ${site.founded}. Automatización, ciberseguridad, infraestructura e ingeniería digital para organizaciones que no pueden detenerse.</p>
+<a class="ft-social" href="${site.linkedin}" rel="noopener" target="_blank">${icon('linkedin')}<span>LinkedIn</span><span class="sr-only"> (abre en una pestaña nueva)</span></a>${pending(site.linkedinPending ? 'Confirmar la URL de la página de empresa en LinkedIn.' : '', true)}</div>
+<div><p class="ft-title">Soluciones</p><ul>${sol}</ul><p class="ft-title">Plataformas</p><ul>${prod}</ul></div>
+<div><p class="ft-title">Empresa</p><ul><li><a href="${url('/portafolio/')}">Portfolio y alianzas</a></li><li><a href="${url('/equipo/')}">Equipo</a></li><li><a href="${url('/contenido/')}">Contenido</a></li><li><a href="${url('/contacto/')}">Contacto</a></li><li><a href="${url('/privacidad/')}">Política de privacidad</a></li></ul></div>
+<div><p class="ft-title">Oficinas</p><ul class="ft-offices">${offices}</ul></div>
 </div>
-<div class="ft-info"><div class="ft-brand"><img src="${asset('img/brand/logo-light.svg')}" alt="Intellicore" width="160" height="27" loading="lazy"><p>Empresa chilena de ingeniería tecnológica desde ${site.founded}. Automatización, ciberseguridad, infraestructura e ingeniería digital para organizaciones que no pueden detenerse.</p></div>
-<ul class="ft-offices" aria-label="Oficinas">${offices}</ul></div>
-<div class="ft-bottom"><p>© ${year} Intellicore. ${site.legalNames.join(' · ')}.</p></div>
+<div class="ft-bottom"><p>© ${year} Intellicore. ${site.legalNames.join(' · ')}.</p><p><a href="${url('/privacidad/')}">Privacidad</a> · <a href="${url('/sitemap.xml')}">Mapa del sitio</a></p></div>
 </div></footer>
 <a class="to-top" href="#main" aria-label="Volver arriba">${icon('arrow')}</a>`;
 }
