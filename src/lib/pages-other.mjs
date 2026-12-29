@@ -18,13 +18,13 @@ export function portfolio() {
   const sectors = [...new Set(published.map((c) => c.sector))];
   const casesHtml = published.length
     ? `<ul class="chips" data-case-filter><li><button type="button" aria-pressed="true" data-sector="">Todos</button></li>${sectors.map((s) => `<li><button type="button" aria-pressed="false" data-sector="${attr(s)}">${esc(s)}</button></li>`).join('')}</ul><div class="cases-grid">${published.map((c) => `<div data-sector="${attr(c.sector)}">${caseCard(c)}</div>`).join('')}</div>${published.some((c) => c.demo) ? pending('Los casos marcados como «Caso de demostración» son ficticios y sirven para mostrar la estructura. Reemplazarlos por casos reales aprobados por cada cliente antes de publicar.') : ''}`
-    : `<div class="case-empty"><div><p class="eyebrow">Casos de estudio</p><h3>Estamos documentando nuestros proyectos con cada cliente.</h3><p>Publicaremos sólo casos aprobados por escrito por el cliente, con resultados verificables. Mientras tanto, podemos presentarle referencias en una reunión.</p>${btn('/contacto/?area=otro', 'Solicitar referencias', 'primary')}</div>
+    : `<div class="case-empty"><div><p class="eyebrow">Cases</p><h3>Estamos documentando nuestros proyectos con cada cliente.</h3><p>Publicaremos sólo casos aprobados por escrito por el cliente, con resultados verificables. Mientras tanto, podemos presentarle referencias en una reunión.</p>${btn('/contacto/?area=otro', 'Solicitar referencias', 'primary')}</div>
 <ol class="case-model" aria-label="Estructura de cada caso de estudio">${[['Contexto', 'Organización, sector y punto de partida.'], ['Desafío', 'Problema de negocio o técnico a resolver.'], ['Solución', 'Servicios y plataformas de Intellicore aplicados.'], ['Tecnologías', 'Fabricantes y herramientas utilizados.'], ['Implementación', 'Etapas, plazos y equipo.'], ['Resultados', 'Indicadores validados por el cliente.']].map(([t, d], i) => `<li><span>0${i + 1}</span><strong>${t}</strong><p>${d}</p></li>`).join('')}</ol></div>
 ${pending('No hay casos documentados ni autorizados. Entregar al menos 3 casos (uno por sector clave) con aprobación del cliente.')}`;
-  const body = `<section class="hero hero-page"><div class="wrap">${breadcrumbs(crumbs)}<p class="eyebrow eyebrow-light">Portfolio y alianzas</p><h1>Proyectos, clientes y fabricantes que respaldan cada entrega.</h1><p class="lead">Desde ${site.founded}, más de 600 proyectos para organizaciones de telecomunicaciones, banca, industria, minería y gobierno, con tecnología de los fabricantes líderes.</p>
-<div class="hero-actions">${btn('/contacto/', 'Solicitar una reunión', 'light')}${btn('#alianzas', 'Ver alianzas', 'ghost-light')}</div></div></section>
-<nav class="subnav" aria-label="En esta página"><div class="wrap"><ul><li><a href="#casos">Casos de estudio</a></li><li><a href="#clientes">Clientes</a></li><li><a href="#alianzas">Alianzas</a></li></ul></div></nav>
-<section class="section" id="casos"><div class="wrap">${sectionHead({ eyebrow: 'Proyectos', title: 'Casos de estudio.', text: 'Contexto, desafío, solución, tecnologías, implementación y resultados de cada proyecto.' })}${casesHtml}</div></section>
+  const body = `<section class="hero hero-page"><div class="wrap">${breadcrumbs(crumbs)}<p class="eyebrow">Portfolio y alianzas</p><h1>Proyectos, clientes y fabricantes que respaldan cada entrega.</h1><p class="lead">Desde ${site.founded}, más de 600 proyectos para organizaciones de telecomunicaciones, banca, industria, minería y gobierno, con tecnología de los fabricantes líderes.</p>
+<div class="hero-actions">${btn('/contacto/', 'Solicitar una reunión', 'primary')}${btn('#alianzas', 'Ver alianzas', 'ghost')}</div></div></section>
+<nav class="subnav" aria-label="En esta página"><div class="wrap"><ul><li><a href="#casos">Cases</a></li><li><a href="#clientes">Clientes</a></li><li><a href="#alianzas">Alianzas</a></li></ul></div></nav>
+<section class="section" id="casos"><div class="wrap">${sectionHead({ eyebrow: 'Proyectos', title: 'Cases', text: 'Contexto, desafío, solución, tecnologías, implementación y resultados de cada proyecto.' })}${casesHtml}</div></section>
 <section class="section section-soft" id="clientes"><div class="wrap">${sectionHead({ eyebrow: 'Clientes', title: 'Organizaciones que confían en Intellicore.' })}${clientsBlock()}</div></section>
 <section class="section" id="alianzas"><div class="wrap">${sectionHead({ eyebrow: 'Alianzas', title: 'Matriz de fabricantes por área.', text: 'Integramos la tecnología de cada fabricante con servicios de diseño, implementación y soporte propios.' })}
 <div class="alliance-matrix">${alliances.map((g) => `<div class="alliance-group"><p class="cs-name">${esc(g.area)}</p><ul class="alliance-list">${g.items.map(([k, n, d]) => `<li><img src="${url(`/assets/img/logos/alianzas/${k}.webp`)}" alt="${attr(n)}" width="120" height="48" loading="lazy" decoding="async"><div><strong>${esc(n)}</strong><p>${esc(d)}</p></div></li>`).join('')}</ul>${btn(`/soluciones/${g.solution}/`, `Ver ${solName(g.solution).toLowerCase()}`, 'link')}</div>`).join('')}</div>
@@ -40,7 +40,7 @@ export function casePage(c) {
   const crumbs = [['Inicio', '/'], ['Portfolio y alianzas', '/portafolio/'], [c.title, path]];
   const more = cases.filter((x) => x.slug !== c.slug && x.approved);
   const body = `<section class="hero hero-page"><div class="wrap hero-grid">
-<div>${breadcrumbs(crumbs)}${c.demo ? '<p class="demo-tag demo-tag-light">Caso de demostración · ficticio</p>' : ''}<p class="eyebrow eyebrow-light">${esc(c.sector)} · ${esc(solName(c.solution))}</p><h1>${esc(c.title)}</h1><p class="lead">${esc(c.excerpt)}</p>
+<div>${breadcrumbs(crumbs)}${c.demo ? '<p class="demo-tag">Caso de demostración · ficticio</p>' : ''}<p class="eyebrow">${esc(c.sector)} · ${esc(solName(c.solution))}</p><h1>${esc(c.title)}</h1><p class="lead">${esc(c.excerpt)}</p>
 <dl class="case-facts"><div><dt>Cliente</dt><dd>${esc(c.client)}</dd></div><div><dt>Duración</dt><dd>${esc(c.duration)}</dd></div><div><dt>Año</dt><dd>${c.year}</dd></div></dl></div>
 <div class="hero-visual">${mockSolution(c.solution)}</div></div></section>
 <section class="kpi-band"><div class="wrap"><ul class="kpis">${c.resultados.map(([v, l]) => `<li><strong>${esc(v)}</strong><span>${esc(l)}</span></li>`).join('')}</ul></div></section>
@@ -53,7 +53,7 @@ export function casePage(c) {
 ${c.quote ? `<blockquote><p>«${esc(c.quote.text)}»</p><footer>${esc(c.quote.author)}</footer></blockquote>` : ''}
 ${c.demo ? pending('Caso ficticio creado para demostrar la estructura editorial. No describe un cliente ni resultados reales.') : ''}
 </div></div></section>
-${more.length ? `<section class="section section-soft"><div class="wrap">${sectionHead({ eyebrow: 'Más casos', title: 'Otros proyectos.' })}<div class="cases-grid">${more.slice(0, 2).map(caseCard).join('')}</div></div></section>` : ''}
+${more.length ? `<section class="section section-soft"><div class="wrap">${sectionHead({ eyebrow: 'Más cases', title: 'Otros proyectos.' })}<div class="cases-grid">${more.slice(0, 2).map(caseCard).join('')}</div></div></section>` : ''}
 ${ctaBand({ title: '¿Un desafío similar?', text: 'Conversemos sobre su operación.', area: c.solution, primary: 'Agendar un diagnóstico' })}`;
   return layout({ path, title: `${c.title.slice(0, 54)} | Intellicore`, description: c.excerpt, body, jsonld: [breadcrumbLd(crumbs)], noindex: !!c.demo });
 }
@@ -68,7 +68,7 @@ export function teamPage() {
   };
   const lead = team.filter((p) => !p.demo); const demo = team.filter((p) => p.demo);
   const offices = { Chile: ['santiago', 'Santiago: casa matriz y centro de operaciones'], Colombia: ['bogota', 'Bogotá: proyectos y soporte para Colombia'], 'Perú': ['lima', 'Lima: soluciones de red y preventa para Perú'] };
-  const body = `<section class="hero hero-page"><div class="wrap hero-grid"><div>${breadcrumbs(crumbs)}<p class="eyebrow eyebrow-light">Equipo</p><h1>Especialistas por área, con un mismo estándar de trabajo.</h1><p class="lead">Más de 50 colaboradores en Chile, Colombia y Perú, organizados por área de solución y con soporte 7x24x365 en monitorización.</p></div>
+  const body = `<section class="hero hero-page"><div class="wrap hero-grid"><div>${breadcrumbs(crumbs)}<p class="eyebrow">Equipo</p><h1>Especialistas por área, con un mismo estándar de trabajo.</h1><p class="lead">Más de 50 colaboradores en Chile, Colombia y Perú, organizados por área de solución y con soporte 7x24x365 en monitorización.</p></div>
 <div class="hero-team">${demo.slice(0, 4).map((p, i) => `<img src="${url(`/assets/img/equipo/ejemplo-${i + 1}.webp`)}" alt="" width="800" height="600">`).join('')}</div></div></section>
 <section class="section"><div class="wrap">${sectionHead({ eyebrow: 'Liderazgo', title: 'Quienes lideran Intellicore.' })}<div class="people people-lead">${lead.map(card).join('')}</div>
 ${sectionHead({ title: 'Líderes por área.' })}<div class="people">${demo.map(card).join('')}</div>
@@ -85,7 +85,7 @@ ${ctaBand({ title: 'Hablemos con el especialista adecuado.', text: 'Cuéntenos q
 export function contactPage() {
   const crumbs = [['Inicio', '/'], ['Contacto', '/contacto/']];
   const opts = interestAreas.map(([v, l]) => `<option value="${v}">${esc(l)}</option>`).join('');
-  const body = `<section class="hero hero-page hero-compact"><div class="wrap">${breadcrumbs(crumbs)}<p class="eyebrow eyebrow-light">Contacto</p><h1>Solicite una reunión con un especialista.</h1><p class="lead">Cuéntenos su desafío. Le proponemos un diagnóstico de 30 minutos con el área que corresponde.</p></div></section>
+  const body = `<section class="hero hero-page hero-compact"><div class="wrap">${breadcrumbs(crumbs)}<p class="eyebrow">Contacto</p><h1>Solicite una reunión con un especialista.</h1><p class="lead">Cuéntenos su desafío. Le proponemos un diagnóstico de 30 minutos con el área que corresponde.</p></div></section>
 <section class="section"><div class="wrap contact-grid">
 <div class="form-card">
 <form id="contact-form" class="form" action="${url('/api/contacto.php')}" method="post" novalidate data-endpoint="${url('/api/contacto.php')}">
@@ -113,7 +113,7 @@ export function contactPage() {
 }
 
 export function thanksPage() {
-  const body = `<section class="hero hero-page hero-compact"><div class="wrap narrow"><p class="eyebrow eyebrow-light">Solicitud recibida</p><h1>Gracias. Recibimos su solicitud.</h1><p class="lead">Un especialista de Intellicore la revisará y le responderá por correo electrónico.</p></div></section>
+  const body = `<section class="hero hero-page hero-compact"><div class="wrap narrow"><p class="eyebrow">Solicitud recibida</p><h1>Gracias. Recibimos su solicitud.</h1><p class="lead">Un especialista de Intellicore la revisará y le responderá por correo electrónico.</p></div></section>
 <section class="section"><div class="wrap narrow">${pending('Confirmar el plazo de respuesta que Intellicore puede comprometer (por ejemplo, un día hábil) para indicarlo aquí.')}
 <p>Mientras tanto, puede conocer más sobre nuestras soluciones.</p><div class="cta-actions">${btn('/soluciones/', 'Explorar soluciones')}${btn('/contenido/', 'Leer contenido', 'link')}</div></div></section>`;
   return layout({ path: '/contacto/gracias/', title: 'Gracias por su solicitud | Intellicore', description: 'Su solicitud fue recibida.', body, noindex: true });
@@ -139,6 +139,6 @@ ${pending('Texto base para revisión del área legal de Intellicore. Debe ajusta
 }
 
 export function notFound() {
-  const body = `<section class="hero hero-page hero-compact"><div class="wrap narrow"><p class="eyebrow eyebrow-light">Error 404</p><h1>No encontramos esta página.</h1><p class="lead">Es posible que la dirección haya cambiado con el nuevo sitio.</p><div class="hero-actions">${btn('/', 'Ir al inicio', 'light')}${btn('/soluciones/', 'Ver soluciones', 'ghost-light')}</div></div></section>`;
+  const body = `<section class="hero hero-page hero-compact"><div class="wrap narrow"><p class="eyebrow">Error 404</p><h1>No encontramos esta página.</h1><p class="lead">Es posible que la dirección haya cambiado con el nuevo sitio.</p><div class="hero-actions">${btn('/', 'Ir al inicio', 'primary')}${btn('/soluciones/', 'Ver soluciones', 'ghost')}</div></div></section>`;
   return layout({ path: '/404.html', title: 'Página no encontrada | Intellicore', description: 'La página solicitada no existe.', body, noindex: true });
 }

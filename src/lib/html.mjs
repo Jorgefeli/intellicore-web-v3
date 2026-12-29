@@ -65,6 +65,11 @@ export function ctaBand({ title, text, area, primary = 'Solicitar una reunión',
   return `<section class="cta-band"><div class="wrap cta-inner"><div><h2>${esc(title)}</h2>${text ? `<p>${esc(text)}</p>` : ''}</div><div class="cta-actions">${btn(href, primary, 'light')}${secondary ? btn(secondary[1], secondary[0], 'ghost-light') : ''}</div></div></section>`;
 }
 
+// v5: cierre de la página inicial, un panel sobre el mismo fondo del pie.
+export function closingPanel({ title, text, label = 'Solicitar una reunión' }) {
+  return `<section class="fin"><div class="wrap"><div class="fin-box"><h2>${esc(title)}</h2><p>${esc(text)}</p><a class="btn btn-ghost-light" href="${url('/contacto/')}">${esc(label)}${icon('arrow')}</a></div></div></section>`;
+}
+
 export function faq(items) {
   return `<div class="faq">${items.map(([q, a]) => `<details><summary>${esc(q)}${icon('chevron')}</summary><p>${esc(a)}</p></details>`).join('')}</div>`;
 }
@@ -103,11 +108,11 @@ function header() {
   return `<a class="skip" href="#main">Saltar al contenido</a>
 <header class="site-header"><div class="hdr">
 <a class="brand" href="${url('/')}" aria-label="Intellicore, ir al inicio"><img src="${asset('img/brand/logo.svg')}" alt="Intellicore" width="148" height="25"></a>
+<button class="icon-btn sq menu-btn" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Abrir menú">${icon('menu', 'ic i-open')}${icon('close', 'ic i-close')}</button>
 <nav class="main-nav" id="main-nav" aria-label="Principal"><ul>${items}</ul>
 <div class="nav-mobile-cta">${btn('/contacto/', 'Contáctenos')}</div></nav>
 <div class="hdr-actions">
 ${btn('/contacto/', 'Contáctenos', 'primary', ' data-hdr-cta')}
-<button class="icon-btn sq menu-btn" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Abrir menú">${icon('menu', 'ic i-open')}${icon('close', 'ic i-close')}</button>
 </div></div></header>
 <dialog class="search" id="search" aria-label="Buscar en el sitio"><form method="dialog" class="search-box" role="search"><label for="q" class="sr-only">Buscar</label>${icon('search')}<input id="q" type="search" placeholder="Buscar soluciones, productos o artículos" autocomplete="off"><button class="icon-btn" value="close" aria-label="Cerrar búsqueda">${icon('close')}</button></form><ul class="search-results" id="search-results" aria-live="polite"></ul><p class="search-hint">Escriba al menos 2 letras. <kbd>Esc</kbd> para cerrar.</p></dialog>`;
 }
@@ -163,7 +168,7 @@ ${noindex || cfg.noindexAll ? '<meta name="robots" content="noindex, follow">' :
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#12264A">
+<meta name="theme-color" content="#ffffff">
 <link rel="icon" href="${asset('img/brand/favicon.svg')}" type="image/svg+xml">
 <link rel="icon" href="${asset('img/brand/favicon-32.png')}" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="${asset('img/brand/favicon-180.png')}">

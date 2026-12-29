@@ -40,7 +40,7 @@ ${articlesDraft ? pending('Artículos heredados del prototipo: revisar contenido
 
 export function contentIndex() {
   const crumbs = [['Inicio', '/'], ['Contenido', '/contenido/']];
-  const body = `<section class="hero hero-page hero-compact"><div class="wrap">${breadcrumbs(crumbs)}<p class="eyebrow eyebrow-light">Contenido</p><h1>Conocimiento para decidir mejor sobre tecnología.</h1><p class="lead">Conceptos, guías y tendencias en inteligencia artificial, automatización, ciberseguridad, infraestructura y software empresarial.</p></div></section>
+  const body = `<section class="hero hero-page hero-compact"><div class="wrap">${breadcrumbs(crumbs)}<p class="eyebrow">Contenido</p><h1>Conocimiento para decidir mejor sobre tecnología.</h1><p class="lead">Conceptos, guías y tendencias en inteligencia artificial, automatización, ciberseguridad, infraestructura y software empresarial.</p></div></section>
 <section class="section"><div class="wrap">${listing(articles, null)}</div></section>
 ${ctaBand({ title: '¿Tiene un desafío tecnológico?', text: 'Converse con nuestros especialistas.' })}`;
   return layout({ path: '/contenido/', title: 'Contenido sobre IA, ciberseguridad, cloud y software | Intellicore', description: 'Artículos sobre inteligencia artificial, automatización, ciberseguridad, cloud e infraestructura, ingeniería de software y transformación digital.', body, jsonld: [breadcrumbLd(crumbs), { '@context': 'https://schema.org', '@type': 'Blog', name: 'Contenido Intellicore', url: abs('/contenido/'), inLanguage: 'es-CL' }] });
@@ -50,7 +50,7 @@ export function categoryPage(c) {
   const path = `/contenido/categoria/${c.slug}/`;
   const crumbs = [['Inicio', '/'], ['Contenido', '/contenido/'], [c.name, path]];
   const list = articles.filter((a) => a.categories.includes(c.slug));
-  const body = `<section class="hero hero-page hero-compact"><div class="wrap">${breadcrumbs(crumbs)}<p class="eyebrow eyebrow-light">Categoría</p><h1>${esc(c.name)}</h1><p class="lead">${list.length ? `${list.length} artículo${list.length > 1 ? 's' : ''} sobre ${esc(c.name.toLowerCase())}.` : 'Contenido en preparación.'}</p></div></section>
+  const body = `<section class="hero hero-page hero-compact"><div class="wrap">${breadcrumbs(crumbs)}<p class="eyebrow">Categoría</p><h1>${esc(c.name)}</h1><p class="lead">${list.length ? `${list.length} artículo${list.length > 1 ? 's' : ''} sobre ${esc(c.name.toLowerCase())}.` : 'Contenido en preparación.'}</p></div></section>
 <section class="section"><div class="wrap">${list.length ? listing(list, c.slug) : `${chips(c.slug)}<p class="empty">Aún no hay artículos en esta categoría. <a href="${url('/contenido/')}">Ver todo el contenido</a>.</p>`}</div></section>`;
   return layout({ path, title: `${c.name}: artículos y guías | Intellicore`, description: `Artículos de Intellicore sobre ${c.name.toLowerCase()} para empresas.`, body, jsonld: [breadcrumbLd(crumbs)], noindex: list.length === 0 });
 }
@@ -94,7 +94,7 @@ ${articlesDraft ? pending('Borrador heredado del prototipo: revisar contenido, a
 <li><a href="mailto:?subject=${shareT}&amp;body=${shareUrl}" aria-label="Compartir por correo">${icon('mail')}</a></li>
 <li><button type="button" class="copy-link" data-copy="${abs(path)}" aria-label="Copiar enlace">${icon('link')}</button></li></ul></div></aside>
 <div class="prose">${html}
-<aside class="post-cta"><p class="eyebrow">${sol ? esc(sol.name) : 'Intellicore'}</p><p class="post-cta-t">¿Quiere aplicar esto en su organización?</p><p>Converse con un especialista y revisemos su caso.</p><div class="cta-actions">${btn(`/contacto/?area=${a.solution || 'otro'}`, 'Hablar con un especialista')}${btn(solHref, sol ? `Ver ${sol.name}` : 'Ver soluciones', 'link')}</div></aside>
+<aside class="post-cta"><p class="eyebrow">${sol ? esc(sol.name) : 'Intellicore'}</p><p class="post-cta-t">¿Quiere aplicar esto en su organización?</p><p>Converse con un especialista y revisemos su caso.</p><div class="cta-actions">${btn(`/contacto/?area=${a.solution || 'otro'}`, 'Hablar con un especialista', 'light')}${btn(solHref, sol ? `Ver ${sol.name}` : 'Ver soluciones', 'link')}</div></aside>
 </div></div>
 </article>
 ${related.length ? `<section class="section section-soft"><div class="wrap">${sectionHead({ eyebrow: 'Artículos relacionados', title: 'Siga leyendo.' })}<div class="cards-3">${related.map(articleCard).join('')}</div></div></section>` : ''}`;

@@ -46,13 +46,6 @@ const tile = (title, inner, cls = '') => `<div class="mk-tile ${cls}"><p class="
 
 const months = ['Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'];
 
-export function homeConsole() {
-  return frame('Intellicore · Centro de operaciones', `
-<div class="mk-kpis">${kpi('Disponibilidad', '99,98%', '+0,04', [97, 98, 98.5, 99.2, 99.6, 99.9, 99.98], '#5AAEDE')}${kpi('Incidentes abiertos', '3', '-62%', [9, 8, 7, 6, 5, 4, 3], '#8FC3EA')}${kpi('Procesos automatizados', '148', '+18', [90, 98, 110, 120, 131, 140, 148], '#AEB9F2')}</div>
-<div class="mk-split">${tile('Eventos de seguridad correlacionados', lineChart([{ data: [42, 55, 48, 70, 62, 88, 76, 94, 81, 104, 96, 118], color: '#5AAEDE' }, { data: [30, 33, 31, 40, 38, 45, 41, 48, 44, 52, 50, 55], color: '#AEB9F2', dash: true }], { labels: ['L', 'M', 'M', 'J', 'V', 'S', 'D', 'L', 'M', 'M', 'J', 'V'] }), 'mk-wide')}
-${tile('Estado de servicios', rows([['CyberSOC · XDR', 'Operativo'], ['SD-WAN · 42 sedes', 'Operativo'], ['Robots RPA', '12 en ejecución'], ['Pipeline CI/CD', 'Desplegando', 'warn']]))}</div>`, { cls: 'mk-hero' });
-}
-
 export function mockAutomation() {
   return frame('Orquestador de procesos', `
 <div class="mk-kpis">${kpi('Ejecuciones hoy', '2.184', '+12%', [1200, 1350, 1500, 1640, 1800, 1990, 2184], '#8FC3EA')}${kpi('Horas liberadas / mes', '1.320', '+9%', [800, 900, 980, 1050, 1150, 1240, 1320], '#5AAEDE')}</div>
@@ -109,7 +102,7 @@ ${rows([['Criterio 1 · Exportación desde el panel', 'Cumple'], ['Criterio 2 ·
 <div class="mk-btns"><span>Abrir Sandbox</span><span class="ok">Revisar PR</span></div></div>`);
 }
 
-// Mini visual para tarjetas del "bento"
+// Mini visual de la página de soluciones
 export function miniBars() { return barChart([30, 52, 41, 66, 58, 80, 72], { w: 220, h: 90 }); }
 export function miniLine() { return lineChart([{ data: [12, 18, 15, 24, 22, 31, 29, 38], color: '#8FC3EA' }], { w: 240, h: 90 }); }
 

@@ -1,6 +1,6 @@
-# Intellicore · sitio web v4
+# Intellicore · sitio web v5
 
-> La v4 parte de una copia exacta de la v3 (18/12/2026). La v3 queda intacta en `intellicore-web-v3-prototipo/` y en el repositorio `intellicore-web-v3`.
+> La v5 parte de una copia exacta de la v4 (28/12/2026). La v4 queda intacta en `intellicore-web-v4/` y en la rama `main` del repositorio `intellicore-web-v3`.
 
 Sitio corporativo de Intellicore (intellicore.cl): **sitio estático multipágina** generado por un script Node sin
 dependencias, con un **endpoint PHP** para el formulario de contacto. Pensado para el hosting actual
@@ -106,6 +106,8 @@ Los datos que Intellicore aún no confirmó se muestran con una nota amarilla. L
 
 ## Créditos de imágenes de ejemplo
 
+La franja de clientes de la portada usa versiones en un solo gris (`src/assets/img/logos/clientes-gris/`, color `#707986` con transparencia). Al agregar un cliente, cree también la suya con el mismo nombre; si falta, se muestra el logo original desaturado.
+
 Las fotografías de los perfiles de ejemplo del equipo (`src/assets/img/equipo/ejemplo-1..6.webp`) provienen de Pexels (licencia Pexels: uso gratuito, sin atribución obligatoria) y **no corresponden a colaboradores de Intellicore**. Deben reemplazarse por fotografías reales antes de publicar.
 
 - ejemplo-1 (Camila Rojas): https://www.pexels.com/photo/1181686/
@@ -126,3 +128,14 @@ Fotografías de los casos de demostración (`src/assets/img/casos/`), de Pexels:
 - sd-wan-operador-telecomunicaciones: https://www.pexels.com/photo/cables-connected-on-server-2881229/
 - cybersoc-xdr-banca: https://www.pexels.com/photo/a-man-looking-at-a-computer-screen-with-data-6963944/
 - automatizacion-ia-mineria: https://www.pexels.com/photo/massive-mining-truck-in-open-pit-quarry-33774180/
+
+Las fotografías de las tarjetas de «Contenido» de la portada (`src/assets/img/articulos/`) también son de Pexels (misma licencia) y son ilustrativas:
+
+- agentes-ia-en-su-infraestructura: https://www.pexels.com/photo/8386440/
+- devsense-desarrollo-autonomo: https://www.pexels.com/photo/546819/
+- automl-que-es: https://www.pexels.com/photo/5380642/
+- ciclo-de-vida-proyecto-ti: https://www.pexels.com/photo/3183197/
+- ams-dtm-llave-en-mano: https://www.pexels.com/photo/3861958/
+- edge-ai-borde-de-la-red: https://www.pexels.com/photo/257736/
+- rpa-ipa-bpa-diferencias: https://www.pexels.com/photo/8439093/
+- xdr-cybersoc-ia: https://www.pexels.com/photo/5380664/

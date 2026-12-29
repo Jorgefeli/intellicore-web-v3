@@ -42,7 +42,6 @@ export const site = {
 };
 
 export const nav = [
-  { label: 'Inicio', href: '/' },
   { label: 'Soluciones', href: '/soluciones/', mega: true },
   { label: 'Portfolio y alianzas', href: '/portafolio/' },
   { label: 'Equipo', href: '/equipo/' },

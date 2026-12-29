@@ -1,9 +1,15 @@
+import { existsSync } from 'node:fs';
 import { site, alliances, clientSectors, aiTech } from '../data/site.mjs';
 import { solutions, products } from '../data/solutions.mjs';
 import { articles } from '../data/articles.mjs';
-import { esc, attr, url, icon, btn, img, pending, sectionHead, breadcrumbs, breadcrumbLd, ctaBand, faq, faqLd, logo, networkArt, layout, orgLd, abs } from './html.mjs';
+import { esc, attr, url, icon, btn, img, pending, sectionHead, breadcrumbs, breadcrumbLd, ctaBand, closingPanel, faq, faqLd, logo, networkArt, layout, orgLd, abs } from './html.mjs';
 import { articleCard } from './pages-content.mjs';
-import { homeConsole, mockSolution, miniVisual, prCard, approvalCard } from './mockups.mjs';
+import { heroStage } from './hero-stage.mjs';
+import { whySection } from './why.mjs';
+import { casesSection } from './home-cases.mjs';
+import { newsSection } from './home-news.mjs';
+import { copilotScreen } from './copilot-screen.mjs';
+import { mockSolution, miniVisual, prCard, approvalCard } from './mockups.mjs';
 
 const byArea = (names) => alliances.filter((a) => names.includes(a.area));
 
@@ -27,29 +33,74 @@ export function productPanels() {
 </div>`;
 }
 
+// Portada (Clientes y Alianzas): categorías en una línea y, debajo, los logos de la que se apunta (o se toca).
+function logoTabs(dir, groups) {
+  return `<div class="ct" data-tabs><ul class="ct-tabs ct-n${groups.length}">${groups.map((g, i) => `<li><button type="button" class="ct-tab" aria-expanded="${!i}" aria-controls="${dir}-${i + 1}">${esc(g.name)}</button></li>`).join('')}</ul>
+<div class="ct-panel">${groups.map((g, i) => `<ul class="ct-logos ct-${g.items.length}${i ? '' : ' on'}" id="${dir}-${i + 1}" aria-label="${attr(g.name)}">${g.items.map(([k, n]) => `<li>${img(`img/logos/${dir}/${k}.webp`, n, 160, 64)}</li>`).join('')}</ul>`).join('')}</div></div>`;
+}
+
+// Alianzas en cinco categorías: automatización e IA se muestran juntas (IA tiene una sola marca).
+const allianceTabs = [['Ciberseguridad', 'Ciberseguridad'], ['Redes y telecomunicaciones', 'Redes y telecomunicaciones'], ['Automatización e IA', 'Automatización y observabilidad', 'Inteligencia artificial'], ['Infraestructura y plataformas', 'Infraestructura y plataformas'], ['Hardware', 'Hardware']]
+  .map(([name, ...areas]) => ({ name, items: byArea(areas).flatMap((a) => a.items) }));
+
+// Portada, Clientes y Alianzas: 'columnas' (una al lado de la otra, a prueba) o 'apiladas' (una sección bajo la otra).
+const CLIENTS_LAYOUT = 'columnas';
+const clientsHead = () => sectionHead({ eyebrow: 'Clientes', title: 'Organizaciones que exigen continuidad trabajan con nosotros' });
+const alliancesHead = () => sectionHead({ eyebrow: 'Alianzas', title: 'Trabajamos con los fabricantes líderes de cada área' });
+function clientsAndAlliances() {
+  const cli = `${clientsHead()}\n${logoTabs('clientes', clientSectors)}`;
+  const ali = `${alliancesHead()}\n${logoTabs('alianzas', allianceTabs)}`;
+  if (CLIENTS_LAYOUT === 'columnas') return `<section class="section section-soft section-duo"><div class="wrap duo"><div>${cli}</div>\n<div>${ali}</div></div></section>`;
+  return `<section class="section section-soft section-cli"><div class="wrap">${cli}</div></section>\n<section class="section section-ali"><div class="wrap">${ali}</div></section>`;
+}
+
 function clientsBlock() {
   return `<div class="clients">${clientSectors.map((s) => `<div class="client-sector"><p class="cs-name">${esc(s.name)}</p><ul class="logo-grid">${s.items.map(([k, n]) => logo('clientes', k, n)).join('')}</ul></div>`).join('')}</div>${pending('Logos tomados de la presentación institucional y del sitio actual. Confirmar la autorización de uso de cada marca antes de publicar.')}`;
 }
 
-export function bento() {
-  return `<div class="bento">${solutions.map((s, i) => `<a class="bento-card" href="${url(`/soluciones/${s.slug}/`)}"><div class="bento-txt"><p class="bento-n">${s.num}</p><h3>${esc(s.name)}</h3><p>${esc(s.short)}</p><span class="btn btn-link">Ver solución${icon('arrow')}</span></div>${miniVisual(s.slug)}</a>`).join('')}</div>`;
+// Miniaturas de los cuadros de servicio (trazos sobre un degradado definido en el CSS)
+const serviceThumbs = {
+  'automatizacion-inteligente': '<path class="l" d="M27 34h16M69 34h16M56 21V13M56 47v8"/><rect class="g" x="11" y="26" width="16" height="16" rx="5"/><rect class="s" x="43" y="21" width="26" height="26" rx="8"/><path class="k" d="m50.5 34 4 4 7.5-8"/><rect class="g" x="85" y="26" width="16" height="16" rx="5"/><circle class="s" cx="56" cy="10.5" r="3"/><circle class="s" cx="56" cy="57.5" r="3"/>',
+  ciberseguridad: '<circle class="r" cx="56" cy="34" r="21"/><circle class="r" cx="56" cy="34" r="30"/><path class="s" d="M56 17.5 70 22v10.5c0 9-6 15-14 18.5-8-3.5-14-9.5-14-18.5V22z"/><path class="k" d="m50 34 4.5 4.5 8-9"/><circle class="g" cx="28" cy="22" r="3"/><circle class="g" cx="84" cy="46" r="3"/>',
+  'infraestructura-ti': '<rect class="s" x="30" y="13" width="52" height="12" rx="4"/><rect class="g" x="30" y="28" width="52" height="12" rx="4"/><rect class="s" x="30" y="43" width="52" height="12" rx="4"/><path class="k" d="M37 19h12M37 49h12"/><path class="l" d="M37 34h12"/><circle class="d" cx="75" cy="19" r="2"/><circle class="d" cx="75" cy="34" r="2"/><circle class="d" cx="75" cy="49" r="2"/>',
+  'ingenieria-digital': '<rect class="g" x="22" y="12" width="68" height="44" rx="7"/><path class="l" d="M22 22h68"/><circle class="s" cx="29" cy="17" r="1.6"/><circle class="s" cx="35" cy="17" r="1.6"/><path class="w" d="m44 32-7 7 7 7M68 32l7 7-7 7M59 30l-6 18"/>',
+};
+
+// Soluciones de la portada: cuatro cuadros a la izquierda y, a la derecha, el texto y la ilustración del que está activo.
+// En pantallas angostas cada texto se abre debajo de su cuadro.
+export function serviceExplorer() {
+  return `<div class="sx" data-sx>${solutions.map((s, i) => `<h3 class="sx-row"><button type="button" aria-expanded="${i === 0}" aria-controls="sx-${s.slug}"><svg class="sx-thumb" viewBox="0 0 112 68" aria-hidden="true">${serviceThumbs[s.slug] || ''}</svg><span class="sx-name"><span class="sx-n">${s.num}</span>${esc(s.name)}</span>${icon('chevron')}</button></h3>
+<div class="sx-panel${i === 0 ? ' on' : ''}" id="sx-${s.slug}"><div class="sx-txt"><p class="sx-k">${esc(s.name)}</p><p class="sx-t">${esc(s.h1)}</p><p>${esc(s.lead)}</p><a class="btn btn-link" href="${url(`/soluciones/${s.slug}/`)}">Ver solución${icon('arrow')}<span class="sr-only">: ${esc(s.name)}</span></a></div><div class="sx-art">${mockSolution(s.slug)}</div></div>`).join('\n')}</div>`;
 }
 
+/** Franja discreta de clientes en gris: grupos de 6 (3 en teléfonos) que se relevan de izquierda a derecha (main.js). */
 function trustStrip() {
-  const pick = [['entel', 'Entel'], ['claro', 'Claro'], ['codelco', 'Codelco'], ['banco-ripley', 'Banco Ripley'], ['cencosud', 'Cencosud'], ['bolsa-santiago', 'Bolsa de Comercio de Santiago'], ['wom', 'WOM'], ['enaex', 'Enaex']];
-  return `<div class="trust"><p>Organizaciones que trabajan con Intellicore</p><ul>${pick.map(([k, n]) => `<li><img src="${url(`/assets/img/logos/clientes/${k}.webp`)}" alt="${attr(n)}" width="120" height="44" loading="lazy" decoding="async"></li>`).join('')}</ul></div>`;
+  const names = Object.fromEntries(clientSectors.flatMap((g) => g.items));
+  // Orden pensado para alternar sectores y formas; los clientes que se agreguen a los datos aparecen al final.
+  const order = ['entel', 'banco-ripley', 'codelco', 'claro', 'carabineros', 'cencosud', 'enaex', 'wom', 'bolsa-santiago', 'gtd', 'chilecompra', 'pdi', 'skberge', 'etb', 'paygroup', 'armada', 'skc', 'subdere'];
+  const keys = [...order.filter((k) => names[k]), ...Object.keys(names).filter((k) => !order.includes(k))];
+  // Cada logo necesita su versión en gris (img/logos/clientes-gris); si falta, se muestra el original desaturado.
+  const gris = (k) => existsSync(new URL(`../assets/img/logos/clientes-gris/${k}.webp`, import.meta.url));
+  return `<div class="trust"><ul class="trust-set" data-trust aria-label="Clientes de Intellicore">${keys.map((k) => `<li><img${gris(k) ? '' : ' class="raw"'} src="${url(`/assets/img/logos/clientes${gris(k) ? '-gris' : ''}/${k}.webp`)}" alt="${attr(names[k])}" width="120" height="44" decoding="async"></li>`).join('')}</ul></div>`;
 }
 
+const modelChips = (models) => `<ul class="ds-models" aria-label="Modelos integrados">${models.map((m) => `<li>${esc(m)}</li>`).join('')}</ul>`;
+
+/** Plataformas de la portada: DevSense (pantalla sobre degradado, texto a la derecha) y Agents Platform (espejado, con la pantalla del Copilot). */
 export function platformCards() {
   const d = products.devsense; const a = products['agents-platform'];
-  const card = (cls, ic, p, line, text, shot, alt, w, h, models, href, cta) => `<article class="pcard ${cls}"><p class="pcard-tag">${icon(ic)}${esc(p.tag)}</p><h3>${esc(p.name)}</h3><p class="pcard-line">${esc(line)}</p>
-<figure class="pcard-shot">${img(shot, alt, w, h)}</figure><p class="pcard-text">${esc(text)}</p>
-<ul class="pcard-models" aria-label="Modelos integrados">${models.map((m) => `<li>${esc(m)}</li>`).join('')}</ul>
-${btn(href, cta, 'link')}</article>`;
-  return `<div class="pcards">
-${card('pcard-devsense', 'infinity', d, 'AI Software Factory. No Babysitting as a Service.', 'DevSense resuelve de principio a fin la preparación del entorno, el desarrollo, las correcciones y la validación, hasta cumplir el requerimiento aprobado. Su equipo define la intención y aprueba la entrega.', 'img/media/devsense-960.webp', 'Panel de uso de pipelines de DevSense', 960, 624, ['Anthropic', 'OpenAI', 'Gemini'], '/soluciones/devsense/', 'Conocer DevSense')}
-${card('pcard-agents', 'agents', a, a.tagline.replace(/^Agentes de IA dentro/, 'Agentes de IA que operan dentro'), 'Modelos locales en CPU o GPU propia, modelos frontier por agente y aprobación humana sobre cada acción sensible. Una plataforma de agentes basada en skills, independiente del modelo que los ejecuta.', 'img/media/agents-catalogo.webp', 'Catálogo de agentes de Intellicore Agents Platform', 800, 449, ['Qwen3', 'Mistral', 'Muse Glimmer', 'Claude', 'GPT', 'Gemini', 'Grok'], '/soluciones/agents-platform/', 'Conocer Agents Platform')}
-</div>`;
+  const stages = [['Entorno preparado', 'ok'], ['Desarrollo', 'ok'], ['Correcciones', 'ok'], ['Validación en curso', 'run']];
+  return `<article class="ds"><figure class="ds-stage"><div class="ds-screen">${img('img/media/devsense.webp', 'Panel de uso de pipelines de DevSense', 1440, 936)}</div>
+<div class="ds-win" aria-hidden="true"><p class="ds-wt">${icon('infinity')}DevSense</p><ul>${stages.map(([t, c]) => `<li class="${c}"><span>${c === 'ok' ? icon('check') : ''}</span>${esc(t)}</li>`).join('')}</ul><p class="ds-in"><span>Portal de clientes</span><i>${icon('arrow')}</i></p></div>
+<figcaption>Interfaz ilustrativa · datos de ejemplo</figcaption></figure>
+<div class="ds-copy"><h3>${esc(d.name)}</h3><p class="ds-line">AI Software Factory. No Babysitting as a Service.</p>
+<p class="ds-text">DevSense resuelve de principio a fin la preparación del entorno, el desarrollo, las correcciones y la validación, hasta cumplir el requerimiento aprobado. Su equipo define la intención y aprueba la entrega.</p>
+${modelChips(['Anthropic', 'OpenAI', 'Gemini'])}${btn('/soluciones/devsense/', 'Conocer DevSense', 'link')}</div></article>
+<article class="ds ds-rev"><figure class="ds-stage"><div class="ds-screen">${copilotScreen()}</div>
+<figcaption>Interfaz ilustrativa · datos de ejemplo</figcaption></figure>
+<div class="ds-copy"><h3>${esc(a.name)}</h3><p class="ds-line">${esc(a.tagline.replace(/^Agentes de IA dentro/, 'Agentes de IA que operan dentro'))}</p>
+<p class="ds-text">Modelos locales en CPU o GPU propia, modelos frontier por agente y aprobación humana sobre cada acción sensible. Una plataforma de agentes basada en skills, independiente del modelo que los ejecuta.</p>
+${modelChips(['Qwen3', 'Mistral', 'Muse Glimmer', 'Claude', 'GPT', 'Gemini', 'Grok'])}${btn('/soluciones/agents-platform/', 'Conocer Agents Platform', 'link')}</div></article>`;
 }
 
 export function productShowcase(which) {
@@ -65,46 +116,27 @@ export function productShowcase(which) {
 }
 
 export function home() {
-  const latest = [...articles].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 3);
-  const allianceLogos = alliances.flatMap((g) => g.items).slice(0, 12);
   const body = `
-<section class="hero hero-home"><div class="wrap hero-grid">
-<div class="hero-copy"><p class="eyebrow eyebrow-light">Ingeniería tecnológica desde ${site.founded}</p>
-<h1>Operamos, protegemos y automatizamos la TI que su negocio no puede detener.</h1>
-<p class="lead">Automatización, ciberseguridad, infraestructura e ingeniería de software para telecomunicaciones, banca, minería y gobierno, desde Chile, Colombia y Perú.</p>
+<section class="hero hero-home"><div class="hero-top"><div class="wrap">
+<div class="hero-copy"><p class="eyebrow">Ingeniería tecnológica desde ${site.founded}</p>
+<h1><span>La continuidad de tu negocio</span> <span>comienza con una tecnología</span> <span>que nunca se detiene</span></h1>
+<p class="lead">Integramos seguridad, automatización y gestión inteligente para optimizar el rendimiento de tu empresa.</p>
 <div class="hero-actions">${btn('/contacto/', 'Solicitar una reunión', 'light')}${btn('/soluciones/', 'Explorar soluciones', 'ghost-light')}</div></div>
-<div class="hero-visual">${homeConsole()}<p class="float-chip fc-1">${icon('shield')}<span><strong>Incidente contenido</strong>18 min de respuesta</span></p><p class="float-chip fc-2">${icon('automation')}<span><strong>+1.300 h liberadas</strong>con robots de software</span></p></div>
-</div><div class="wrap">${trustStrip()}</div></section>
-<section class="section"><div class="wrap">
-<div class="sh-row">${sectionHead({ eyebrow: 'Soluciones', title: 'Cuatro áreas, un solo responsable técnico.', text: 'Diseñamos, implementamos y operamos la tecnología de punta a punta, para que su equipo no tenga que coordinar a cinco proveedores.' })}${btn('/soluciones/', 'Ver todas las soluciones', 'link')}</div>
-${bento()}
+<div class="hero-visual">${heroStage()}</div>
+</div></div><div class="wrap">${trustStrip()}</div></section>
+<section class="section section-soft"><div class="wrap">
+<header class="sh sh-sol"><p class="eyebrow">Soluciones</p><h2>Cuatro áreas, <em>un solo responsable técnico</em></h2><p class="lead"><span>Diseñamos, implementamos y operamos la tecnología de punta a punta,</span> <span>para que su equipo no tenga que coordinar a cinco proveedores.</span></p>${btn('/soluciones/', 'Ver todas las soluciones', 'link')}</header>
+${serviceExplorer()}
 </div></section>
-<section class="section section-soft section-platforms"><div class="wrap">
-${sectionHead({ eyebrow: 'Plataformas propias', title: 'Tecnología desarrollada por Intellicore.', text: 'Dos plataformas para desarrollar software y operar agentes de IA con control humano sobre lo que importa.' })}
+<section class="section section-platforms"><div class="wrap">
+<header class="sh sh-plat"><p class="eyebrow">Plataformas propias</p><h2>Tecnología desarrollada por Intellicore</h2><p class="lead"><span>Dos plataformas para desarrollar software y operar agentes de IA</span> <span>con control humano sobre lo que importa.</span></p></header>
 ${platformCards()}
 </div></section>
-<section class="section"><div class="wrap why">
-<div class="why-intro">${sectionHead({ eyebrow: 'Por qué Intellicore', title: 'Experiencia en operaciones que no admiten pausas.' })}
-<p>Desde ${site.founded} trabajamos para organizaciones de sectores regulados y de operación continua, con un método formal y especialistas por área.</p>${btn('/portafolio/', 'Ver casos y alianzas', 'link')}</div>
-<ol class="why-list">
-<li><strong>Método formal en cinco etapas</strong><span>Iniciación, planificación, ejecución, control y cierre, con altos estándares de seguridad y gestión de procesos.</span></li>
-<li><strong>Fabricantes líderes, un integrador</strong><span>Stellar Cyber, Versa Networks, UiPath, Red Hat, Dell y otras marcas, combinadas según su necesidad.</span></li>
-<li><strong>Tecnología propia</strong><span>DevSense e Intellicore Agents Platform, desarrolladas y soportadas en Chile, en español.</span></li>
-<li><strong>Presencia regional</strong><span>Oficinas en Santiago, Bogotá y Lima.</span></li>
-</ol></div></section>
-<section class="section section-soft"><div class="wrap">
-${sectionHead({ eyebrow: 'Clientes', title: 'Organizaciones que exigen continuidad trabajan con nosotros.', text: 'Telecomunicaciones, banca, industria y minería, gobierno y defensa.' })}
-${clientsBlock()}
-</div></section>
-<section class="section"><div class="wrap">
-<div class="sh-row">${sectionHead({ eyebrow: 'Alianzas', title: 'Trabajamos con los fabricantes líderes de cada área.' })}${btn('/portafolio/#alianzas', 'Ver matriz de alianzas', 'link')}</div>
-<ul class="logo-grid logo-grid-dense">${allianceLogos.map(([k, n]) => logo('alianzas', k, n)).join('')}</ul>
-</div></section>
-<section class="section section-soft"><div class="wrap">
-<div class="sh-row">${sectionHead({ eyebrow: 'Contenido', title: 'Conocimiento para decidir mejor sobre tecnología.' })}${btn('/contenido/', 'Ver todo el contenido', 'link')}</div>
-<div class="cards-3">${latest.map(articleCard).join('')}</div>
-</div></section>
-${ctaBand({ title: 'Cuéntenos qué necesita su operación.', text: 'Un especialista revisará su caso y le propondrá un diagnóstico de 30 minutos, sin costo.', secondary: ['Explorar soluciones', '/soluciones/'] })}`;
+${whySection()}
+${casesSection()}
+${clientsAndAlliances()}
+${newsSection(CLIENTS_LAYOUT === 'columnas' ? '' : ' section-soft')}
+${closingPanel({ title: 'Cuéntenos qué necesita su operación', text: 'Un especialista revisará su caso y le propondrá un diagnóstico de 30 minutos, sin costo.' })}`;
   return layout({
     path: '/', title: 'Intellicore | Integración de TI y ciberseguridad en Chile',
     description: 'Automatización, ciberseguridad, infraestructura TI e ingeniería digital para empresas en Chile, Colombia y Perú. Plataformas propias DevSense y Agents Platform.',
@@ -121,9 +153,9 @@ export function solutionsIndex() {
   ];
   const body = `
 <section class="hero hero-page"><div class="wrap">${breadcrumbs(crumbs)}
-<p class="eyebrow eyebrow-light">Soluciones</p><h1>Tecnología que resuelve problemas de negocio, no sólo de TI.</h1>
+<p class="eyebrow">Soluciones</p><h1>Tecnología que resuelve problemas de negocio, no sólo de TI.</h1>
 <p class="lead">Cuatro áreas de solución y dos plataformas propias. Cada una parte de un problema concreto de su operación y termina en un resultado que se puede medir.</p>
-<div class="hero-actions">${btn('/contacto/', 'Contactar a un especialista', 'light')}${btn('#plataformas', 'Ver plataformas propias', 'ghost-light')}</div></div></section>
+<div class="hero-actions">${btn('/contacto/', 'Contactar a un especialista', 'primary')}${btn('#plataformas', 'Ver plataformas propias', 'ghost')}</div></div></section>
 <section class="section"><div class="wrap"><div class="area-list">${solutions.map((s) => `
 <article class="area"><div class="area-head"><span class="sol-num">${s.num}</span>${icon(s.icon)}<h2><a href="${url(`/soluciones/${s.slug}/`)}">${esc(s.name)}</a></h2></div>
 <p class="area-h">${esc(s.h1)}</p><p>${esc(s.short)}</p>${miniVisual(s.slug)}
@@ -150,8 +182,8 @@ export function solutionPage(s) {
   const prods = s.products.map((k) => products[k]);
   const body = `
 <section class="hero hero-page"><div class="wrap hero-grid">
-<div>${breadcrumbs(crumbs)}<p class="eyebrow eyebrow-light">${esc(s.eyebrow)}</p><h1>${esc(s.h1)}</h1><p class="lead">${esc(s.lead)}</p>
-<div class="hero-actions">${btn(`/contacto/?area=${s.slug}`, 'Agendar un diagnóstico', 'light')}${btn('#servicios', 'Ver servicios', 'ghost-light')}</div></div>
+<div>${breadcrumbs(crumbs)}<p class="eyebrow">${esc(s.eyebrow)}</p><h1>${esc(s.h1)}</h1><p class="lead">${esc(s.lead)}</p>
+<div class="hero-actions">${btn(`/contacto/?area=${s.slug}`, 'Agendar un diagnóstico', 'primary')}${btn('#servicios', 'Ver servicios', 'ghost')}</div></div>
 <div class="hero-visual">${mockSolution(s.slug)}</div></div></section>
 <nav class="subnav" aria-label="En esta página"><div class="wrap"><ul><li><a href="#desafios">Desafíos</a></li><li><a href="#servicios">Servicios</a></li><li><a href="#beneficios">Beneficios</a></li><li><a href="#aplicaciones">Aplicaciones</a></li>${groups.length ? '<li><a href="#alianzas">Alianzas</a></li>' : ''}<li><a href="#preguntas">Preguntas</a></li></ul></div></nav>
 <section class="section" id="desafios"><div class="wrap">${sectionHead({ eyebrow: 'Desafíos de negocio', title: 'Lo que suele frenar a las organizaciones.' })}
@@ -162,7 +194,7 @@ export function solutionPage(s) {
 <ul class="benefits">${s.benefits.map(([t, d]) => `<li><strong>${esc(t)}</strong><p>${esc(d)}</p></li>`).join('')}</ul></div></section>
 <section class="section section-soft" id="aplicaciones"><div class="wrap">${sectionHead({ eyebrow: 'Aplicaciones prácticas', title: 'Dónde se aplica.', text: 'Escenarios típicos de uso. Son ilustrativos y no describen proyectos de clientes específicos.' })}
 <div class="apps">${s.applications.map(([t, d]) => `<div class="app"><p class="app-t">${esc(t)}</p><p>${esc(d)}</p></div>`).join('')}</div>
-<p class="more">${btn('/portafolio/#casos', 'Ver casos de estudio', 'link')}</p></div></section>
+<p class="more">${btn('/portafolio/#casos', 'Ver cases', 'link')}</p></div></section>
 ${prods.length ? `<section class="section section-dark"><div class="wrap split">${sectionHead({ eyebrow: 'Plataforma relacionada', title: prods[0].name, text: prods[0].short })}<div class="rel-prod"><p class="prod-line">${esc(prods[0].tagline)}</p>${btn(`/soluciones/${prods[0].slug}/`, `Conocer ${prods[0].name}`, 'light')}</div></div></section>` : ''}
 ${groups.length ? `<section class="section" id="alianzas"><div class="wrap">${sectionHead({ eyebrow: 'Alianzas', title: 'Tecnología de fabricantes líderes.' })}
 ${groups.map((g) => `<div class="alliance-group"><p class="cs-name">${esc(g.area)}</p><ul class="alliance-list">${g.items.map(([k, n, d]) => `<li><img src="${url(`/assets/img/logos/alianzas/${k}.webp`)}" alt="${attr(n)}" width="120" height="48" loading="lazy" decoding="async"><div><strong>${esc(n)}</strong><p>${esc(d)}</p></div></li>`).join('')}</ul></div>`).join('')}</div></section>` : ''}
