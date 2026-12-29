@@ -1,3 +1,4 @@
+import { existsSync } from 'node:fs';
 import { site, alliances, clientSectors, aiTech } from '../data/site.mjs';
 import { solutions, products } from '../data/solutions.mjs';
 import { articles } from '../data/articles.mjs';
@@ -72,14 +73,15 @@ export function serviceExplorer() {
 <div class="sx-panel${i === 0 ? ' on' : ''}" id="sx-${s.slug}"><div class="sx-txt"><p class="sx-k">${esc(s.name)}</p><p class="sx-t">${esc(s.h1)}</p><p>${esc(s.lead)}</p><a class="btn btn-link" href="${url(`/soluciones/${s.slug}/`)}">Ver solución${icon('arrow')}<span class="sr-only">: ${esc(s.name)}</span></a></div><div class="sx-art">${mockSolution(s.slug)}</div></div>`).join('\n')}</div>`;
 }
 
-/** Franja de clientes en movimiento continuo hacia la derecha. La segunda lista es la copia que cierra el bucle. */
+/** Franja discreta de clientes en gris: grupos de 6 (3 en teléfonos) que se relevan de izquierda a derecha (main.js). */
 function trustStrip() {
   const names = Object.fromEntries(clientSectors.flatMap((g) => g.items));
   // Orden pensado para alternar sectores y formas; los clientes que se agreguen a los datos aparecen al final.
   const order = ['entel', 'banco-ripley', 'codelco', 'claro', 'carabineros', 'cencosud', 'enaex', 'wom', 'bolsa-santiago', 'gtd', 'chilecompra', 'pdi', 'skberge', 'etb', 'paygroup', 'armada', 'skc', 'subdere'];
   const keys = [...order.filter((k) => names[k]), ...Object.keys(names).filter((k) => !order.includes(k))];
-  const list = (copy) => `<ul${copy ? ' aria-hidden="true"' : ' aria-label="Clientes de Intellicore"'}>${keys.map((k) => `<li><img src="${url(`/assets/img/logos/clientes/${k}.webp`)}" alt="${copy ? '' : attr(names[k])}" width="120" height="44" decoding="async"></li>`).join('')}</ul>`;
-  return `<div class="trust"><div class="trust-view"><div class="trust-track">${list(false)}${list(true)}</div></div></div>`;
+  // Cada logo necesita su versión en gris (img/logos/clientes-gris); si falta, se muestra el original desaturado.
+  const gris = (k) => existsSync(new URL(`../assets/img/logos/clientes-gris/${k}.webp`, import.meta.url));
+  return `<div class="trust"><ul class="trust-set" data-trust aria-label="Clientes de Intellicore">${keys.map((k) => `<li><img${gris(k) ? '' : ' class="raw"'} src="${url(`/assets/img/logos/clientes${gris(k) ? '-gris' : ''}/${k}.webp`)}" alt="${attr(names[k])}" width="120" height="44" decoding="async"></li>`).join('')}</ul></div>`;
 }
 
 const modelChips = (models) => `<ul class="ds-models" aria-label="Modelos integrados">${models.map((m) => `<li>${esc(m)}</li>`).join('')}</ul>`;

@@ -201,6 +201,28 @@
     newsState();
   }
 
+  // Portada: los logos de clientes se relevan por grupos; se detiene con el cursor encima o fuera de la vista
+  var trust = d.querySelector('[data-trust]');
+  if (trust && !matchMedia('(prefers-reduced-motion:reduce)').matches) {
+    var logos = [].slice.call(trust.children), few = matchMedia('(max-width:699px)'), group = 0, seen = true;
+    var showLogos = function (prev) {
+      var n = few.matches ? 3 : 6;
+      group = group % Math.ceil(logos.length / n);
+      trust.setAttribute('data-n', n);
+      logos.forEach(function (li, i) {
+        var g = Math.floor(i / n);
+        li.className = g === group ? 'on' : g === prev ? 'out' : '';
+      });
+    };
+    showLogos(-1);
+    few.addEventListener('change', function () { group = 0; showLogos(-1); });
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { seen = e[e.length - 1].isIntersecting; }).observe(trust);
+    setInterval(function () {
+      if (!seen || d.hidden || trust.matches(':hover')) return;
+      showLogos(group++);
+    }, 2900);
+  }
+
   // Ilustraciones de Soluciones: un puntero dibujado recorre la interfaz y la usa, como si alguien estuviera trabajando.
   // Solo funciona con la ilustración a la vista y nunca con movimiento reducido. Devuelve la función que la reinicia.
   function sxWorker(box) {

@@ -1,4 +1,4 @@
 Contact: mailto:contacto@intellicore.cl
-Expires: 2027-12-29T01:06:00Z
+Expires: 2027-12-29T01:17:43Z
 Preferred-Languages: es, en
 Canonical: https://intellicore.cl/.well-known/security.txt

@@ -172,6 +172,26 @@ track.addEventListener('scroll', newsState, { passive: true });
 window.addEventListener('resize', newsState);
 newsState();
 }
+var trust = d.querySelector('[data-trust]');
+if (trust && !matchMedia('(prefers-reduced-motion:reduce)').matches) {
+var logos = [].slice.call(trust.children), few = matchMedia('(max-width:699px)'), group = 0, seen = true;
+var showLogos = function (prev) {
+var n = few.matches ? 3 : 6;
+group = group % Math.ceil(logos.length / n);
+trust.setAttribute('data-n', n);
+logos.forEach(function (li, i) {
+var g = Math.floor(i / n);
+li.className = g === group ? 'on' : g === prev ? 'out' : '';
+});
+};
+showLogos(-1);
+few.addEventListener('change', function () { group = 0; showLogos(-1); });
+if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { seen = e[e.length - 1].isIntersecting; }).observe(trust);
+setInterval(function () {
+if (!seen || d.hidden || trust.matches(':hover')) return;
+showLogos(group++);
+}, 2900);
+}
 function sxWorker(box) {
 if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return function () {};
 var timer, seen = false, live = null;

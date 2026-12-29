@@ -106,6 +106,8 @@ Los datos que Intellicore aún no confirmó se muestran con una nota amarilla. L
 
 ## Créditos de imágenes de ejemplo
 
+La franja de clientes de la portada usa versiones en un solo gris (`src/assets/img/logos/clientes-gris/`, color `#707986` con transparencia). Al agregar un cliente, cree también la suya con el mismo nombre; si falta, se muestra el logo original desaturado.
+
 Las fotografías de los perfiles de ejemplo del equipo (`src/assets/img/equipo/ejemplo-1..6.webp`) provienen de Pexels (licencia Pexels: uso gratuito, sin atribución obligatoria) y **no corresponden a colaboradores de Intellicore**. Deben reemplazarse por fotografías reales antes de publicar.
 
 - ejemplo-1 (Camila Rojas): https://www.pexels.com/photo/1181686/

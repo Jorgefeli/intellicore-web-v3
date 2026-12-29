@@ -1050,9 +1050,9 @@ kbd{font:500 .75rem var(--font);border:1px solid var(--line-strong);border-radiu
 @media (max-width:759px){.hero-top{--fin:69%;--luz:88%}}
 
 /* v5 · Portada: pantallas en estilo vidrio, sin marcos negros; dejan ver el degradado */
-.st-scene{--v1:rgba(208,229,251,.56);--v2:rgba(255,255,255,.52);--v3:rgba(255,255,255,.34);--vb:rgba(255,255,255,.62);--line:rgba(30,54,96,.13);--ink-500:#3A4C6B;--ink-700:#23344F;--navy-800:#142A50}
+.st-scene{--v1:rgba(238,245,253,.76);--v2:rgba(255,255,255,.66);--v3:rgba(255,255,255,.48);--vb:rgba(255,255,255,.8);--line:rgba(30,54,96,.13);--ink-500:#3A4C6B;--ink-700:#23344F;--navy-800:#142A50}
 .st-desktop,.st-tablet,.st-phone{background:var(--v1);border:1px solid var(--vb);-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 calc(var(--u)*2) calc(var(--u)*5) calc(var(--u)*-2) rgba(10,24,52,.45)}
-.st-tablet,.st-phone{background:rgba(232,243,253,.56)}
+.st-tablet,.st-phone{background:rgba(246,250,255,.76)}
 /* Sin desfoque en el panel inclinado: con perspectiva el navegador deja una costura visible, y detrás sólo hay degradado */
 .st-desktop{-webkit-backdrop-filter:none;backdrop-filter:none}
 .st-main,.st-phone .st-main,.st-side,.st-rail,.st-tree,.st-edit,.st-status{background:none}
@@ -1079,14 +1079,17 @@ kbd{font:500 .75rem var(--font);border:1px solid var(--line-strong);border-radiu
 
 /* v5 · Franja de clientes: todos los logotipos se deslizan hacia la derecha en bucle; se detiene con el cursor encima */
 .hero .trust{display:block;padding-top:12px}
-.trust-view{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}
-.trust-track{display:flex;width:max-content;animation:trust 70s linear infinite}
-.trust-view:hover .trust-track{animation-play-state:paused}
-.trust .trust-track ul{--sep:clamp(40px,4.6vw,68px);display:flex;flex:none;align-items:center;gap:var(--sep);padding:12px var(--sep) 12px 0}
-.trust li{flex:none}
-.trust li img{display:block;width:auto;height:auto;max-width:116px;max-height:42px}
-@keyframes trust{from{transform:translateX(-50%)}to{transform:none}}
-@media (prefers-reduced-motion:reduce){.trust-view{-webkit-mask-image:none;mask-image:none}.trust-track{width:auto}.trust .trust-track ul{flex:1;flex-wrap:wrap;justify-content:center;gap:20px 36px;padding-right:0}.trust-track ul[aria-hidden]{display:none!important}}
+.trust .trust-set{--col:6;display:grid;grid-template-columns:repeat(var(--col),1fr);gap:0;align-items:center;min-height:76px;overflow:hidden}
+.trust-set li{grid-row:1;display:grid;place-items:center;pointer-events:none;opacity:0;transform:translateY(26px)}
+.trust .trust-set img{display:block;width:auto;height:auto;max-width:min(104px,78%);max-height:34px}
+.trust .trust-set .raw{filter:grayscale(1);opacity:.6}
+/* El que sale sube y se apaga; el que entra llega desde abajo. Cada columna empieza un poco después que la anterior. */
+.trust-set .on,.trust-set .out{transition:opacity .45s ease-out,transform .55s cubic-bezier(.22,.7,.3,1);transition-delay:calc(var(--c)*.115s)}
+.trust-set .on,.trust-set:not([data-n]) li:nth-child(-n+6){opacity:1;transform:none}
+.trust-set .out{transform:translateY(-30px)}
+.trust-set li:nth-child(6n+1){grid-column:1;--c:0}.trust-set li:nth-child(6n+2){grid-column:2;--c:1}.trust-set li:nth-child(6n+3){grid-column:3;--c:2}.trust-set li:nth-child(6n+4){grid-column:4;--c:3}.trust-set li:nth-child(6n+5){grid-column:5;--c:4}.trust-set li:nth-child(6n){grid-column:6;--c:5}
+@media (max-width:699px){.trust .trust-set{--col:3}.trust-set:not([data-n]) li:nth-child(n+4){opacity:0}.trust-set li:nth-child(3n+1){grid-column:1;--c:0}.trust-set li:nth-child(3n+2){grid-column:2;--c:1}.trust-set li:nth-child(3n){grid-column:3;--c:2}}
+@media (prefers-reduced-motion:reduce){.trust .trust-set{gap:20px 0;padding:12px 0}.trust .trust-set li:nth-child(n){grid-row:auto;grid-column:auto;opacity:1;transform:none}}
 
 /* v5 · Las columnas de logotipos pueden encogerse: en teléfonos angostos empujaban la página 5 px hacia el lado */
 .client-sector{min-width:0}
