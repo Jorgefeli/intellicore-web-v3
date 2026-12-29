@@ -1,7 +1,7 @@
 import { site, alliances, clientSectors, aiTech } from '../data/site.mjs';
 import { solutions, products } from '../data/solutions.mjs';
 import { articles } from '../data/articles.mjs';
-import { esc, attr, url, icon, btn, img, pending, sectionHead, breadcrumbs, breadcrumbLd, ctaBand, faq, faqLd, logo, networkArt, layout, orgLd, abs } from './html.mjs';
+import { esc, attr, url, icon, btn, img, pending, sectionHead, breadcrumbs, breadcrumbLd, ctaBand, closingPanel, faq, faqLd, logo, networkArt, layout, orgLd, abs } from './html.mjs';
 import { articleCard } from './pages-content.mjs';
 import { heroStage } from './hero-stage.mjs';
 import { whySection } from './why.mjs';
@@ -134,7 +134,7 @@ ${whySection()}
 ${casesSection()}
 ${clientsAndAlliances()}
 ${newsSection(CLIENTS_LAYOUT === 'columnas' ? '' : ' section-soft')}
-${ctaBand({ title: 'Cuéntenos qué necesita su operación.', text: 'Un especialista revisará su caso y le propondrá un diagnóstico de 30 minutos, sin costo.', secondary: ['Explorar soluciones', '/soluciones/'] })}`;
+${closingPanel({ title: 'Cuéntenos qué necesita su operación', text: 'Un especialista revisará su caso y le propondrá un diagnóstico de 30 minutos, sin costo.' })}`;
   return layout({
     path: '/', title: 'Intellicore | Integración de TI y ciberseguridad en Chile',
     description: 'Automatización, ciberseguridad, infraestructura TI e ingeniería digital para empresas en Chile, Colombia y Perú. Plataformas propias DevSense y Agents Platform.',

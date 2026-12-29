@@ -65,6 +65,11 @@ export function ctaBand({ title, text, area, primary = 'Solicitar una reunión',
   return `<section class="cta-band"><div class="wrap cta-inner"><div><h2>${esc(title)}</h2>${text ? `<p>${esc(text)}</p>` : ''}</div><div class="cta-actions">${btn(href, primary, 'light')}${secondary ? btn(secondary[1], secondary[0], 'ghost-light') : ''}</div></div></section>`;
 }
 
+// v5: cierre de la página inicial, un panel sobre el mismo fondo del pie.
+export function closingPanel({ title, text, label = 'Solicitar una reunión' }) {
+  return `<section class="fin"><div class="wrap"><div class="fin-box"><h2>${esc(title)}</h2><p>${esc(text)}</p><a class="btn btn-ghost-light" href="${url('/contacto/')}">${esc(label)}${icon('arrow')}</a></div></div></section>`;
+}
+
 export function faq(items) {
   return `<div class="faq">${items.map(([q, a]) => `<details><summary>${esc(q)}${icon('chevron')}</summary><p>${esc(a)}</p></details>`).join('')}</div>`;
 }
@@ -119,13 +124,15 @@ function footer() {
   const year = new Date().getFullYear();
   return `<footer class="site-footer"><div class="wrap">
 <div class="ft-grid">
-<div class="ft-brand"><img src="${asset('img/brand/logo-light.svg')}" alt="Intellicore" width="160" height="27" loading="lazy"><p>Empresa chilena de ingeniería tecnológica desde ${site.founded}. Automatización, ciberseguridad, infraestructura e ingeniería digital para organizaciones que no pueden detenerse.</p>
-<a class="ft-social" href="${site.linkedin}" rel="noopener" target="_blank">${icon('linkedin')}<span>LinkedIn</span><span class="sr-only"> (abre en una pestaña nueva)</span></a>${pending(site.linkedinPending ? 'Confirmar la URL de la página de empresa en LinkedIn.' : '', true)}</div>
-<div><p class="ft-title">Soluciones</p><ul>${sol}</ul><p class="ft-title">Plataformas</p><ul>${prod}</ul></div>
-<div><p class="ft-title">Empresa</p><ul><li><a href="${url('/portafolio/')}">Portfolio y alianzas</a></li><li><a href="${url('/equipo/')}">Equipo</a></li><li><a href="${url('/contenido/')}">Contenido</a></li><li><a href="${url('/contacto/')}">Contacto</a></li><li><a href="${url('/privacidad/')}">Política de privacidad</a></li></ul></div>
-<div><p class="ft-title">Oficinas</p><ul class="ft-offices">${offices}</ul></div>
+<div><p class="ft-title">Soluciones</p><ul>${sol}</ul></div>
+<div><p class="ft-title">Plataformas</p><ul>${prod}</ul></div>
+<div><p class="ft-title">Empresa</p><ul><li><a href="${url('/portafolio/')}">Portfolio y alianzas</a></li><li><a href="${url('/equipo/')}">Equipo</a></li><li><a href="${url('/contenido/')}">Contenido</a></li></ul></div>
+<div><p class="ft-title">Contacto</p><ul><li><a href="${url('/contacto/')}">Contáctenos</a></li><li><a href="${site.linkedin}" rel="noopener" target="_blank">LinkedIn<span class="sr-only"> (abre en una pestaña nueva)</span></a>${pending(site.linkedinPending ? 'Confirmar la URL de la página de empresa en LinkedIn.' : '', true)}</li></ul></div>
+<div><p class="ft-title">Legal</p><ul><li><a href="${url('/privacidad/')}">Política de privacidad</a></li><li><a href="${url('/sitemap.xml')}">Mapa del sitio</a></li></ul></div>
 </div>
-<div class="ft-bottom"><p>© ${year} Intellicore. ${site.legalNames.join(' · ')}.</p><p><a href="${url('/privacidad/')}">Privacidad</a> · <a href="${url('/sitemap.xml')}">Mapa del sitio</a></p></div>
+<div class="ft-info"><div class="ft-brand"><img src="${asset('img/brand/logo-light.svg')}" alt="Intellicore" width="160" height="27" loading="lazy"><p>Empresa chilena de ingeniería tecnológica desde ${site.founded}. Automatización, ciberseguridad, infraestructura e ingeniería digital para organizaciones que no pueden detenerse.</p></div>
+<ul class="ft-offices" aria-label="Oficinas">${offices}</ul></div>
+<div class="ft-bottom"><p>© ${year} Intellicore. ${site.legalNames.join(' · ')}.</p></div>
 </div></footer>
 <a class="to-top" href="#main" aria-label="Volver arriba">${icon('arrow')}</a>`;
 }
