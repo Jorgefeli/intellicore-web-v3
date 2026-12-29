@@ -1,6 +1,6 @@
 # Datos pendientes de confirmación por Intellicore
 
-Cada punto aparece en el sitio con una nota amarilla «Pendiente de validación». Archivo a editar entre paréntesis.
+El sitio no muestra estos avisos; con `--show-pending` cada punto aparece con una nota amarilla «Pendiente de validación». Archivo a editar entre paréntesis.
 
 ## Contacto e institucional
 1. Teléfono vigente de Santiago: +56 2 2400 9183 (página de contacto actual) o +56 2 2470 0000 (pie actual). (`site.mjs` → `offices`)
