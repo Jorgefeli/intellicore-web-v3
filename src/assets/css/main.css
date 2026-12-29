@@ -1401,23 +1401,15 @@ kbd{font:500 .75rem var(--font);border:1px solid var(--line-strong);border-radiu
 /* v5 · Celular: logos de Clientes y Alianzas más pequeños */
 @media (max-width:759px){.ct-panel{padding-top:18px}.ct-logos{align-self:start}.ct-logos li{height:54px}.ct-logos img{max-width:min(84px,100%);max-height:34px}}
 
-/* v5 · Contenido: portada en azules difuminados (banda oscura en diagonal detrás del texto, luces suaves en los bordes); texto a la izquierda */
-.hero-band{--sal:clamp(150px,14vw,215px);--luz-x:50%;--luz-y:74%;--luz-b:60%;--baja:0%;isolation:isolate;padding:calc(var(--hdr-space) + clamp(24px,2.4vw,40px)) 0 calc(var(--sal) - 8px);background:
-  linear-gradient(rgba(214,233,248,0) calc(100% - var(--sal)*.62),rgba(218,235,249,.16) calc(100% - var(--sal)*.5),rgba(226,240,251,.46) calc(100% - var(--sal)*.36),rgba(238,246,253,.8) calc(100% - var(--sal)*.2),rgba(250,252,255,.97) calc(100% - var(--sal)*.07),#fff),
-  radial-gradient(74% calc(var(--sal)*1.16) at 20% 103%,rgba(226,240,251,.98) 12%,rgba(196,223,245,.88) 32%,rgba(150,196,234,.62) 52%,rgba(112,166,216,.32) 70%,rgba(84,140,198,.1) 87%,rgba(70,125,185,0)),
-  radial-gradient(56% var(--luz-b) at 100% 88%,rgba(134,190,234,.92),rgba(112,172,224,.62) 34%,rgba(92,152,210,.28) 64%,rgba(80,138,198,.07) 86%,rgba(70,125,185,0)),
-  radial-gradient(var(--luz-x) var(--luz-y) at 94% 0,rgba(158,208,243,.9),rgba(128,186,232,.6) 32%,rgba(98,158,214,.27) 62%,rgba(80,138,198,.07) 85%,rgba(70,125,185,0)),
-  radial-gradient(30% 44% at 0 0,rgba(98,154,210,.5),rgba(84,140,198,.2) 52%,rgba(70,125,185,0)),
-  linear-gradient(166deg,#3768A8 0,#2C5C9A 14%,#22508E 27%,#1E477F 38%,#23528F calc(50% + var(--baja)),#3268A8 calc(62% + var(--baja)),#4D88C4 calc(76% + var(--baja)),#7DB0DE 90%,#9CC6E9)}
-.hero-band::before{content:"";position:absolute;inset:0;z-index:-1;background:url(../img/media/hero-codigo.svg) 50% 0;opacity:.45;pointer-events:none;-webkit-mask-image:radial-gradient(80% 74% at 30% 50%,rgba(0,0,0,.12) 48%,#000);mask-image:radial-gradient(80% 74% at 30% 50%,rgba(0,0,0,.12) 48%,#000)}
-@media (max-width:1080px){.hero-band{--luz-x:46%;--luz-y:24%;--luz-b:27%;--baja:9%}.hero-band .lead{color:#fff}.hero-band::before{opacity:.3}}
+/* v5 · Contenido: portada en el azul oscuro del inicio, liso, con la textura de código; texto a la izquierda */
+.hero-band{isolation:isolate;padding:calc(var(--hdr-space) + clamp(24px,2.4vw,40px)) 0 clamp(36px,4vw,60px);background:#0F2145}
+.hero-band::before{content:"";position:absolute;inset:0;z-index:-1;background:url(../img/media/hero-codigo.svg) 50% 0;opacity:.2;pointer-events:none;-webkit-mask-image:linear-gradient(90deg,rgba(0,0,0,.35) 45%,#000 75%);mask-image:linear-gradient(90deg,rgba(0,0,0,.35) 45%,#000 75%)}
 .hero-band h1{max-width:none;color:#fff;font-weight:600;font-size:clamp(2.1rem,1.3rem + 3vw,4rem);line-height:1.12}
-.hero-band .lead{max-width:none;color:#F3F8FD}
+.hero-band .lead{max-width:none;color:#DCE7F5}
 .hero-band .crumbs ol{margin-bottom:16px}
 .hero-band .crumbs li{color:#C9D6EA}
 .hero-band .crumbs a,.hero-band .crumbs a:hover{color:#EAF2FB}
 .hero-band .crumbs [aria-current]{color:#fff}
-.hero-band + .section{padding-top:clamp(8px,.8vw,12px)}
 /* Dos líneas fijas donde caben; en teléfonos el corte es natural */
 @media (min-width:600px){.hero-band h1 span{display:block}}
 @media (min-width:820px){.hero-band .lead span{display:block}}
