@@ -77,6 +77,8 @@ if (!navigator.clipboard) return;
 navigator.clipboard.writeText(b.getAttribute('data-copy')).then(function () { b.setAttribute('aria-label', 'Enlace copiado'); b.style.color = '#1C7C4A'; });
 });
 });
+var cats = d.querySelector('.chips-cat'), cur = cats && cats.querySelector('[aria-current]');
+if (cur && cats.scrollWidth > cats.clientWidth) cats.scrollLeft = cur.parentNode.offsetLeft - cats.offsetLeft - (cats.clientWidth - cur.offsetWidth) / 2;
 var list = d.querySelector('[data-article-list]');
 if (list) {
 var input = d.querySelector('[data-article-search]'), empty = d.querySelector('[data-empty]');

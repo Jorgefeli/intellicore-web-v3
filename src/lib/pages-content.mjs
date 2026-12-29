@@ -27,7 +27,7 @@ export function articleCard(a) {
 
 function chips(active) {
   const all = `<li><a href="${url('/contenido/')}"${!active ? ' aria-current="page"' : ''} data-cat="">Todo <span>${articles.length}</span></a></li>`;
-  return `<ul class="chips">${all}${categories.map((c) => { const n = articles.filter((a) => a.categories.includes(c.slug)).length; return `<li><a href="${url(`/contenido/categoria/${c.slug}/`)}"${active === c.slug ? ' aria-current="page"' : ''} data-cat="${c.slug}">${esc(c.name)} <span>${n}</span></a></li>`; }).join('')}</ul>`;
+  return `<ul class="chips chips-cat">${all}${categories.map((c) => { const n = articles.filter((a) => a.categories.includes(c.slug)).length; return `<li><a href="${url(`/contenido/categoria/${c.slug}/`)}"${active === c.slug ? ' aria-current="page"' : ''} data-cat="${c.slug}">${esc(c.name)} <span>${n}</span></a></li>`; }).join('')}</ul>`;
 }
 
 function listing(list, active) {

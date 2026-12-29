@@ -94,6 +94,10 @@
   });
 
   // Filtro y búsqueda de artículos (listado de contenido)
+  // Categorías en una línea: si no caben, la activa queda a la vista
+  var cats = d.querySelector('.chips-cat'), cur = cats && cats.querySelector('[aria-current]');
+  if (cur && cats.scrollWidth > cats.clientWidth) cats.scrollLeft = cur.parentNode.offsetLeft - cats.offsetLeft - (cats.clientWidth - cur.offsetWidth) / 2;
+
   var list = d.querySelector('[data-article-list]');
   if (list) {
     var input = d.querySelector('[data-article-search]'), empty = d.querySelector('[data-empty]');
