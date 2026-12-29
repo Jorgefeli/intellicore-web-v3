@@ -1415,3 +1415,6 @@ kbd{font:500 .75rem var(--font);border:1px solid var(--line-strong);border-radiu
 .hero-band .crumbs a,.hero-band .crumbs a:hover{color:#C9D6EA}
 .hero-band .crumbs [aria-current]{color:#fff}
 .hero-band + .section{padding-top:clamp(12px,1.4vw,24px)}
+/* Dos líneas fijas donde caben; en teléfonos el corte es natural */
+@media (min-width:600px){.hero-band h1 span{display:block}}
+@media (min-width:820px){.hero-band .lead span{display:block}}
