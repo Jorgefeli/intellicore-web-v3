@@ -1400,3 +1400,18 @@ kbd{font:500 .75rem var(--font);border:1px solid var(--line-strong);border-radiu
 
 /* v5 · Celular: logos de Clientes y Alianzas más pequeños */
 @media (max-width:759px){.ct-panel{padding-top:18px}.ct-logos{align-self:start}.ct-logos li{height:54px}.ct-logos img{max-width:min(84px,100%);max-height:34px}}
+
+/* v5 · Contenido: portada con el mismo fondo azul del inicio, en una franja baja */
+.hero-band{--sal:clamp(112px,9vw,150px);isolation:isolate;text-align:center;padding:calc(var(--hdr-space) + clamp(24px,2.4vw,40px)) 0 calc(var(--sal) + 14px);background:
+  linear-gradient(transparent calc(100% - var(--sal)*.8),#fff 98%),
+  radial-gradient(42% calc(var(--sal)*.8) at 0 calc(100% - var(--sal)*.45),rgba(124,186,232,.8),transparent),
+  radial-gradient(40% calc(var(--sal)*.8) at 100% calc(100% - var(--sal)*.45),rgba(90,174,222,.55),transparent),
+  linear-gradient(#1A3866 0,#0F2145 26%,#0F2145 calc(100% - var(--sal)*1.5),#1E3660 calc(100% - var(--sal)),#4478B4 calc(100% - var(--sal)*.6),#A9CDEA calc(100% - var(--sal)*.25),#fff)}
+.hero-band::before{content:"";position:absolute;inset:0;z-index:-1;background:url(../img/media/hero-codigo.svg) 50% 0;opacity:.2;pointer-events:none;-webkit-mask-image:radial-gradient(50% 60% at 50% 45%,rgba(0,0,0,.3) 40%,#000);mask-image:radial-gradient(50% 60% at 50% 45%,rgba(0,0,0,.3) 40%,#000)}
+.hero-band h1{max-width:none;color:#fff;font-size:clamp(1.9rem,1.3rem + 2.2vw,3.1rem);text-wrap:balance}
+.hero-band .lead{max-width:none;margin-left:auto;margin-right:auto;color:#DCE7F5;text-wrap:balance}
+.hero-band .crumbs ol{justify-content:center;margin-bottom:16px}
+.hero-band .crumbs li{color:#9FB3D1}
+.hero-band .crumbs a,.hero-band .crumbs a:hover{color:#C9D6EA}
+.hero-band .crumbs [aria-current]{color:#fff}
+.hero-band + .section{padding-top:clamp(12px,1.4vw,24px)}
