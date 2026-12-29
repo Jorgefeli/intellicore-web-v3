@@ -1430,8 +1430,3 @@ kbd{font:500 .75rem var(--font);border:1px solid var(--line-strong);border-radiu
 .fin-box .btn{padding-inline:30px}
 @media (min-width:1100px){.fin-box p{max-width:none}}
 @media print{.fin{display:none}}
-
-/* v5 · Pie con la textura de código de la portada; en la inicial sigue sin corte desde el panel de cierre */
-.site-footer,.fin{position:relative;isolation:isolate}
-.site-footer::before,.fin::before{content:"";position:absolute;inset:0;z-index:-1;background:url(../img/media/hero-codigo.svg) 50% 0;opacity:.11;pointer-events:none}
-.fin::before{background-position:50% 100%}
