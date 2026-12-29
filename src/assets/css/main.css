@@ -1411,14 +1411,13 @@ kbd{font:500 .75rem var(--font);border:1px solid var(--line-strong);border-radiu
 .hero-band::before{content:"";position:absolute;inset:0;z-index:-1;background:url(../img/media/hero-codigo.svg) 50% 0;opacity:.36;pointer-events:none;-webkit-mask-image:radial-gradient(74% 72% at 50% 46%,rgba(0,0,0,.16) 45%,#000);mask-image:radial-gradient(74% 72% at 50% 46%,rgba(0,0,0,.16) 45%,#000)}
 @media (max-width:1080px){.hero-band{--lx:1.3;--ly:.42}}
 .hero-band h1{max-width:none;text-wrap:balance;color:#fff;font-weight:600;font-size:clamp(2.1rem,1.3rem + 3vw,4rem);line-height:1.12}
-.hero-band .lead{max-width:none;margin-left:auto;margin-right:auto;text-wrap:balance;color:#DCE7F5}
+.hero-band .lead{max-width:47em;margin-left:auto;margin-right:auto;text-wrap:balance;color:#DCE7F5}
 .hero-band .crumbs ol{justify-content:center;margin-bottom:16px}
 .hero-band .crumbs li{color:#C9D6EA}
 .hero-band .crumbs a,.hero-band .crumbs a:hover{color:#EAF2FB}
 .hero-band .crumbs [aria-current]{color:#fff}
 /* Dos líneas fijas donde caben; en teléfonos el corte es natural */
 @media (min-width:600px){.hero-band h1 span{display:block}}
-@media (min-width:820px){.hero-band .lead span{display:block}}
 
 /* v5 · Buscar artículos: sin contorno, solo una línea abajo de lado a lado; azul al escribir */
 .search-inline{max-width:none;border:0;border-radius:0;padding:0 2px;background:linear-gradient(var(--line-strong),var(--line-strong)) 0 100%/100% 1px no-repeat}

@@ -42,7 +42,7 @@ ${articlesDraft ? pending('Artículos heredados del prototipo: revisar contenido
 
 export function contentIndex() {
   const crumbs = [['Inicio', '/'], ['Contenido', '/contenido/']];
-  const body = `<section class="hero hero-page hero-band"><div class="wrap">${breadcrumbs(crumbs)}<h1><span>Conocimiento para decidir</span> <span>mejor sobre tecnología</span></h1><p class="lead"><span>Conceptos, guías y tendencias en inteligencia artificial, automatización,</span> <span>ciberseguridad, infraestructura y software empresarial.</span></p></div></section>
+  const body = `<section class="hero hero-page hero-band"><div class="wrap">${breadcrumbs(crumbs)}<h1><span>Perspectivas para un</span> <span>futuro tecnológico</span></h1><p class="lead">Conocimiento, tendencias y análisis sobre inteligencia artificial, automatización, ciberseguridad e infraestructura para impulsar la evolución de los negocios.</p></div></section>
 <section class="section"><div class="wrap">${listing(articles, null)}</div></section>
 ${ctaBand({ title: '¿Tiene un desafío tecnológico?', text: 'Converse con nuestros especialistas.' })}`;
   return layout({ path: '/contenido/', title: 'Contenido sobre IA, ciberseguridad, cloud y software | Intellicore', description: 'Artículos sobre inteligencia artificial, automatización, ciberseguridad, cloud e infraestructura, ingeniería de software y transformación digital.', body, jsonld: [breadcrumbLd(crumbs), { '@context': 'https://schema.org', '@type': 'Blog', name: 'Contenido Intellicore', url: abs('/contenido/'), inLanguage: 'es-CL' }] });
