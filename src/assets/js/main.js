@@ -138,12 +138,63 @@
   var list = d.querySelector('[data-article-list]');
   if (list) {
     var input = d.querySelector('[data-article-search]'), empty = d.querySelector('[data-empty]');
-    input.addEventListener('input', function () {
+    var catNow = curCat ? curCat.getAttribute('data-cat') : '';
+    var refresh = function () {
       var t = norm(input.value.trim()), n = 0;
-      list.querySelectorAll('[data-text]').forEach(function (el) { var ok = !t || norm(el.getAttribute('data-text')).indexOf(t) > -1; el.hidden = !ok; if (ok) n++; });
+      list.querySelectorAll('[data-text]').forEach(function (el) {
+        var ok = (!catNow || el.getAttribute('data-cats').split(' ').indexOf(catNow) > -1) && (!t || norm(el.getAttribute('data-text')).indexOf(t) > -1);
+        el.hidden = !ok; if (ok) n++;
+      });
       empty.hidden = n > 0;
-      if (feat) feat.hidden = !!t; // al buscar, los resultados quedan justo debajo
-    });
+      if (feat) feat.hidden = !!(t || catNow); // al buscar, los resultados quedan justo debajo
+      return n;
+    };
+    input.addEventListener('input', refresh);
+    if (input.value) refresh();
+
+    // Contenido: cambio de categoría sin recargar la página; el título y los artículos se funden y nada salta de lugar
+    var hb = d.querySelector('.hb'), onlyAll = d.querySelector('[data-only-all]'), calm = window.matchMedia('(prefers-reduced-motion: reduce)'), catWait;
+    var showCat = function (cat, push) {
+      var link = cats.querySelector('[data-cat="' + cat + '"]');
+      if (!link || cat === catNow) return;
+      var href = link.href, name = link.textContent;
+      catNow = cat;
+      cats.querySelectorAll('a').forEach(function (a) { if (a === link) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+      if (cats.scrollWidth > cats.clientWidth) cats.scrollTo({ left: link.parentNode.offsetLeft - cats.offsetLeft - (cats.clientWidth - link.offsetWidth) / 2, behavior: calm.matches ? 'auto' : 'smooth' });
+      if (push) {
+        // Las rutas relativas se fijan antes de cambiar la dirección; al abrir el archivo desde el disco la dirección no cambia
+        d.querySelectorAll('a[href]').forEach(function (a) { if (a.getAttribute('href').charAt(0) !== '#') a.href = a.href; });
+        d.querySelectorAll('img[src]').forEach(function (m) { if (!m.complete) m.src = m.src; });
+        try { history.pushState({ cat: cat }, '', href); } catch (err) { /* file:// */ }
+      }
+      d.title = link.getAttribute('data-title');
+      var parts = [hb, list, feat, empty].filter(Boolean);
+      parts.forEach(function (el) { el.classList.add('is-out'); });
+      clearTimeout(catWait);
+      catWait = setTimeout(function () {
+        var ol = d.querySelector('.hero-band .crumbs ol'), all = cats.querySelector('[data-cat=""]'), li = d.createElement('li');
+        while (ol.children.length > 1) ol.removeChild(ol.lastChild);
+        if (cat) { var up = d.createElement('li'), a = d.createElement('a'); a.href = all.href; a.textContent = 'Contenido'; up.appendChild(a); ol.appendChild(up); }
+        li.setAttribute('aria-current', 'page'); li.textContent = cat ? name : 'Contenido'; ol.appendChild(li);
+        hb.querySelectorAll('.hb-t').forEach(function (el) { el.classList.toggle('on', (el.getAttribute('data-hb') === 'cat') === !!cat); });
+        if (cat) hb.querySelector('[data-hb="cat"] .hb-h').textContent = name;
+        if (onlyAll) onlyAll.hidden = !!cat;
+        input.value = '';
+        var n = refresh(), status = d.querySelector('[data-cat-status]');
+        if (status) status.textContent = (cat ? name : 'Todo el contenido') + ': ' + n + (n === 1 ? ' artículo' : ' artículos');
+        void list.offsetWidth;
+        parts.forEach(function (el) { el.classList.remove('is-out'); });
+      }, calm.matches ? 0 : 260);
+    };
+    if (cats && hb) {
+      try { history.replaceState({ cat: catNow }, ''); } catch (err) { /* file:// */ }
+      cats.addEventListener('click', function (e) {
+        var a = e.target.closest('a');
+        if (!a || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        e.preventDefault(); showCat(a.getAttribute('data-cat'), true);
+      });
+      window.addEventListener('popstate', function (e) { if (e.state && typeof e.state.cat === 'string') showCat(e.state.cat, false); });
+    }
   }
 
   // Filtro de casos por sector

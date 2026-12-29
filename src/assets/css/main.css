@@ -1410,14 +1410,14 @@ kbd{font:500 .75rem var(--font);border:1px solid var(--line-strong);border-radiu
   linear-gradient(166deg,#23508A 0,#1B3F73 18%,#132B57 34%,#0F2145 48%,#11284F 60%,#1A3E70 76%,#2C619F 100%)}
 .hero-band::before{content:"";position:absolute;inset:0;z-index:-1;background:url(../img/media/hero-codigo.svg) 50% 0;opacity:.36;pointer-events:none;-webkit-mask-image:radial-gradient(74% 72% at 50% 46%,rgba(0,0,0,.16) 45%,#000);mask-image:radial-gradient(74% 72% at 50% 46%,rgba(0,0,0,.16) 45%,#000)}
 @media (max-width:1080px){.hero-band{--lx:1.3;--ly:.42}}
-.hero-band h1{max-width:none;text-wrap:balance;color:#fff;font-weight:600;font-size:clamp(2.1rem,1.3rem + 3vw,4rem);line-height:1.12}
-.hero-band .lead{max-width:47em;margin-left:auto;margin-right:auto;text-wrap:balance;color:#DCE7F5}
+.hero-band .hb-h{margin:0 0 .5em;max-width:none;text-wrap:balance;letter-spacing:-.025em;color:#fff;font-weight:600;font-size:clamp(2.1rem,1.3rem + 3vw,4rem);line-height:1.12}
+.hero-band .lead{max-width:47em;margin:0 auto 1em;text-wrap:balance;color:#DCE7F5}
 .hero-band .crumbs ol{justify-content:center;margin-bottom:16px}
 .hero-band .crumbs li{color:#C9D6EA}
 .hero-band .crumbs a,.hero-band .crumbs a:hover{color:#EAF2FB}
 .hero-band .crumbs [aria-current]{color:#fff}
 /* Dos líneas fijas donde caben; en teléfonos el corte es natural */
-@media (min-width:600px){.hero-band h1 span{display:block}}
+@media (min-width:600px){.hero-band .hb-h span{display:block}}
 
 /* v5 · Buscar artículos: sin contorno, solo una línea abajo de lado a lado; azul al escribir */
 .search-inline{max-width:none;border:0;border-radius:0;padding:0 2px;background:linear-gradient(var(--line-strong),var(--line-strong)) 0 100%/100% 1px no-repeat}
@@ -1453,11 +1453,11 @@ kbd{font:500 .75rem var(--font);border:1px solid var(--line-strong);border-radiu
 .fa h3 a:hover{color:var(--blue-600)}
 .fa h3 a:focus-visible{outline-offset:-2px}
 .fa-sum{margin:14px 0 0;color:var(--ink-700);line-height:1.6}
-.fa-nav{display:flex;align-items:center;gap:20px;margin-top:20px}
+.fa-nav{display:flex;align-items:center;gap:8px;margin:20px 0 0 -10px}
 .fa-nav p{margin:0;min-width:4.2em;text-align:center;font-size:.88rem;color:var(--ink-700);font-variant-numeric:tabular-nums}
-.fa-nav button{display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:10px;background:#EEF3F9;color:var(--navy-800);cursor:pointer;transition:background-color .2s,color .2s}
-@media (hover:hover){.fa-nav button:hover{background:var(--logo-ink);color:#fff}}
-.fa-nav .ic{width:18px;height:18px}
+.fa-nav button{display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;background:none;color:var(--navy-800);cursor:pointer;transition:color .2s}
+@media (hover:hover){.fa-nav button:hover{color:var(--blue-600)}}
+.fa-nav .ic{width:24px;height:24px}
 .fa-nav [data-dir="-1"] .ic{transform:scaleX(-1)}
 @media (scripting:none){.fa-nav{display:none}}
 @media (min-width:900px){
@@ -1476,4 +1476,19 @@ kbd{font:500 .75rem var(--font);border:1px solid var(--line-strong);border-radiu
 .fa-pic.to-l{transform:translateX(-100%)}.fa-pic.to-r{transform:translateX(100%)}
 .fa-txt.from-r,.fa-txt.to-r{transform:translateX(34%)}.fa-txt.from-l,.fa-txt.to-l{transform:translateX(-34%)}
 .fa .from-r,.fa .from-l{transition:none}
+}
+
+/* v5 · Contenido: el paso de «Todo» a una categoría es un fundido, con la franja siempre a la misma altura */
+.section-list{padding-top:clamp(10px,1.2vw,18px)}
+.cta-band[hidden]{display:none}
+.hb{display:grid}
+.hb-t{grid-area:1/1;align-self:center;visibility:hidden;opacity:0}
+.hb-t.on{visibility:visible;opacity:1}
+.hb-t>:last-child{margin-bottom:0}
+.hb.is-out .hb-t,.cards-3.is-out,.fa.is-out,.empty.is-out{opacity:0}
+@media (prefers-reduced-motion:no-preference){
+.hb-t{transition:opacity .26s ease}
+.hb-t.on{transition:opacity .45s ease}
+.cards-3[data-article-list],.fa,.empty{transition:opacity .45s ease,transform .5s cubic-bezier(.2,.7,.2,1)}
+.cards-3.is-out,.fa.is-out,.empty.is-out{transform:translateY(10px);transition:opacity .24s ease,transform .24s ease}
 }

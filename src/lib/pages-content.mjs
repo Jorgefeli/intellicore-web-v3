@@ -26,35 +26,50 @@ export function articleCard(a) {
   return `<article class="card"><a class="card-link" href="${url(`/contenido/${a.slug}/`)}"><img src="${url(`/assets/img/contenido/${a.slug}.svg`)}" alt="" width="800" height="450" loading="lazy" decoding="async"><div class="card-body"><p class="card-cat">${esc(catName(a.categories[0]))}</p><h3>${esc(a.title)}</h3><p>${esc(a.excerpt)}</p><p class="card-meta"><time datetime="${a.date}">${fmtDate(a.date)}</time> · ${readTime(a)} min</p></div></a></article>`;
 }
 
+const indexTitle = 'Contenido sobre IA, ciberseguridad, cloud y software | Intellicore';
+const catTitle = (c) => `${c.name}: artículos y guías | Intellicore`;
+
 function chips(active) {
-  const all = `<li><a href="${url('/contenido/')}"${!active ? ' aria-current="page"' : ''} data-cat="">Todo</a></li>`;
-  return `<ul class="chips chips-cat">${all}${categories.map((c) => `<li><a href="${url(`/contenido/categoria/${c.slug}/`)}"${active === c.slug ? ' aria-current="page"' : ''} data-cat="${c.slug}">${esc(c.name)}</a></li>`).join('')}</ul>`;
+  const all = `<li><a href="${url('/contenido/')}"${!active ? ' aria-current="page"' : ''} data-cat="" data-title="${attr(indexTitle)}">Todo</a></li>`;
+  return `<ul class="chips chips-cat">${all}${categories.map((c) => `<li><a href="${url(`/contenido/categoria/${c.slug}/`)}"${active === c.slug ? ' aria-current="page"' : ''} data-cat="${c.slug}" data-title="${attr(catTitle(c))}">${esc(c.name)}</a></li>`).join('')}</ul>`;
 }
 
-function listing(list, active) {
-  const sorted = [...list].sort((a, b) => b.date.localeCompare(a.date));
-  return `<div class="content-tools"><label class="search-inline"><span class="sr-only">Buscar artículos</span>${icon('search')}<input type="search" placeholder="Buscar artículos" data-article-search></label>${chips(active)}</div>
-${active ? '' : featuredArticles(fmtDate)}
-${articlesDraft ? pending('Artículos heredados del prototipo: revisar contenido, autoría y fechas antes de publicar.') : ''}
-<div class="cards-3" data-article-list>${sorted.map((a) => `<div data-cats="${a.categories.join(' ')}" data-text="${attr((a.title + ' ' + a.excerpt).toLowerCase())}">${articleCard(a)}</div>`).join('')}</div>
-<p class="empty" data-empty hidden>No encontramos artículos con ese criterio. <a href="${url('/contenido/')}">Ver todo el contenido</a>.</p>`;
+// Franja superior de «Todo» y de las categorías. Las dos versiones del texto ocupan el mismo espacio:
+// así la altura no cambia y el paso de una a otra es un fundido (ver «Contenido: cambio de categoría» en main.js).
+function band(crumbs, category) {
+  const layer = (on, key, inner, lead = '') => { const t = on ? ['<h1 class="hb-h">', '</h1>'] : ['<p class="hb-h" role="heading" aria-level="1">', '</p>']; return `<div class="hb-t${on ? ' on' : ''}" data-hb="${key}">${t[0]}${inner}${t[1]}${lead}</div>`; };
+  return `<section class="hero hero-page hero-band"><div class="wrap">${breadcrumbs(crumbs)}<div class="hb">${layer(!category, 'todo', '<span>Perspectivas para un</span> <span>futuro tecnológico</span>', '<p class="lead">Conocimiento, tendencias y análisis sobre inteligencia artificial, automatización, ciberseguridad e infraestructura para impulsar la evolución de los negocios.</p>')}${layer(!!category, 'cat', category ? esc(category.name) : '')}</div></div></section>`;
 }
+
+// Todas las páginas del listado llevan los mismos artículos; los que no son de la categoría quedan ocultos.
+function listing(active) {
+  const sorted = [...articles].sort((a, b) => b.date.localeCompare(a.date));
+  const off = (a) => (active && !a.categories.includes(active) ? ' hidden' : '');
+  return `<div class="content-tools"><label class="search-inline"><span class="sr-only">Buscar artículos</span>${icon('search')}<input type="search" placeholder="Buscar artículos" data-article-search></label>${chips(active)}</div>
+${featuredArticles(fmtDate, !!active)}
+${articlesDraft ? pending('Artículos heredados del prototipo: revisar contenido, autoría y fechas antes de publicar.') : ''}
+<div class="cards-3" data-article-list>${sorted.map((a) => `<div data-cats="${a.categories.join(' ')}" data-text="${attr((a.title + ' ' + a.excerpt).toLowerCase())}"${off(a)}>${articleCard(a)}</div>`).join('')}</div>
+<p class="empty" data-empty hidden>No encontramos artículos con ese criterio. <a href="${url('/contenido/')}">Ver todo el contenido</a>.</p><p class="sr-only" role="status" data-cat-status></p>`;
+}
+
+const contentCta = (hidden) => ctaBand({ title: '¿Tiene un desafío tecnológico?', text: 'Converse con nuestros especialistas.' }).replace('<section class="cta-band"', `<section class="cta-band" data-only-all${hidden ? ' hidden' : ''}`);
 
 export function contentIndex() {
   const crumbs = [['Inicio', '/'], ['Contenido', '/contenido/']];
-  const body = `<section class="hero hero-page hero-band"><div class="wrap">${breadcrumbs(crumbs)}<h1><span>Perspectivas para un</span> <span>futuro tecnológico</span></h1><p class="lead">Conocimiento, tendencias y análisis sobre inteligencia artificial, automatización, ciberseguridad e infraestructura para impulsar la evolución de los negocios.</p></div></section>
-<section class="section"><div class="wrap">${listing(articles, null)}</div></section>
-${ctaBand({ title: '¿Tiene un desafío tecnológico?', text: 'Converse con nuestros especialistas.' })}`;
-  return layout({ path: '/contenido/', title: 'Contenido sobre IA, ciberseguridad, cloud y software | Intellicore', description: 'Artículos sobre inteligencia artificial, automatización, ciberseguridad, cloud e infraestructura, ingeniería de software y transformación digital.', body, jsonld: [breadcrumbLd(crumbs), { '@context': 'https://schema.org', '@type': 'Blog', name: 'Contenido Intellicore', url: abs('/contenido/'), inLanguage: 'es-CL' }] });
+  const body = `${band(crumbs)}
+<section class="section section-list"><div class="wrap">${listing(null)}</div></section>
+${contentCta(false)}`;
+  return layout({ path: '/contenido/', title: indexTitle, description: 'Artículos sobre inteligencia artificial, automatización, ciberseguridad, cloud e infraestructura, ingeniería de software y transformación digital.', body, jsonld: [breadcrumbLd(crumbs), { '@context': 'https://schema.org', '@type': 'Blog', name: 'Contenido Intellicore', url: abs('/contenido/'), inLanguage: 'es-CL' }] });
 }
 
 export function categoryPage(c) {
   const path = `/contenido/categoria/${c.slug}/`;
   const crumbs = [['Inicio', '/'], ['Contenido', '/contenido/'], [c.name, path]];
   const list = articles.filter((a) => a.categories.includes(c.slug));
-  const body = `<section class="hero hero-page hero-band"><div class="wrap">${breadcrumbs(crumbs)}<h1>${esc(c.name)}</h1><p class="lead">${list.length ? `${list.length} artículo${list.length > 1 ? 's' : ''} sobre ${esc(c.name.toLowerCase())}.` : 'Contenido en preparación.'}</p></div></section>
-<section class="section"><div class="wrap">${list.length ? listing(list, c.slug) : `${chips(c.slug)}<p class="empty">Aún no hay artículos en esta categoría. <a href="${url('/contenido/')}">Ver todo el contenido</a>.</p>`}</div></section>`;
-  return layout({ path, title: `${c.name}: artículos y guías | Intellicore`, description: `Artículos de Intellicore sobre ${c.name.toLowerCase()} para empresas.`, body, jsonld: [breadcrumbLd(crumbs)], noindex: list.length === 0 });
+  const body = `${band(crumbs, c)}
+<section class="section section-list"><div class="wrap">${list.length ? listing(c.slug) : `${chips(c.slug)}<p class="empty">Aún no hay artículos en esta categoría. <a href="${url('/contenido/')}">Ver todo el contenido</a>.</p>`}</div></section>
+${contentCta(true)}`;
+  return layout({ path, title: catTitle(c), description: `Artículos de Intellicore sobre ${c.name.toLowerCase()} para empresas.`, body, jsonld: [breadcrumbLd(crumbs)], noindex: list.length === 0 });
 }
 
 function renderBody(body) {
