@@ -1386,7 +1386,8 @@ kbd{font:500 .75rem var(--font);border:1px solid var(--line-strong);border-radiu
 .section-news{overflow:hidden;padding-block:clamp(48px,5vw,80px)}
 .nw{--bleed:max(var(--gutter),calc((100vw - var(--wrap))/2 + var(--gutter)));display:grid;grid-template-columns:minmax(0,1fr);gap:28px}
 .nw h2{margin-bottom:24px;font-size:clamp(1.9rem,1.2rem + 2.3vw,3rem);line-height:1.12;text-wrap:balance}
-.nw-track{position:relative;display:flex;gap:16px;margin:0 calc(-1*var(--bleed)) 0 0;padding:0 var(--bleed) 0 0;list-style:none;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+/* --pre: franja a la izquierda de la primera tarjeta donde las que pasan se funden con el fondo */
+.nw-track{--pre:var(--gutter);--fade:linear-gradient(90deg,transparent 0,rgba(0,0,0,.16) calc(var(--pre)*.35),rgba(0,0,0,.55) calc(var(--pre)*.7),#000 var(--pre));position:relative;display:flex;gap:16px;margin:0 calc(-1*var(--bleed)) 0 calc(-1*var(--pre));padding:0 var(--bleed) 0 var(--pre);scroll-padding-left:var(--pre);-webkit-mask-image:var(--fade);mask-image:var(--fade);list-style:none;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .nw-track::-webkit-scrollbar{display:none}
 .nw-track li{flex:0 0 clamp(248px,76vw,340px);scroll-snap-align:start}
 .nw-card{position:relative;display:flex;align-items:flex-end;height:100%;min-height:clamp(400px,112vw,452px);border-radius:16px;overflow:hidden;background:var(--navy-900);color:#fff;text-decoration:none}
@@ -1410,10 +1411,13 @@ kbd{font:500 .75rem var(--font);border:1px solid var(--line-strong);border-radiu
 @media (scripting:none){.nw-nav{display:none}}
 @media (min-width:900px){
 .nw{grid-template-columns:minmax(0,4fr) minmax(0,9fr);column-gap:clamp(32px,4vw,64px);row-gap:24px}
-.nw-intro{align-self:center}
+.nw-intro{position:relative;z-index:1;align-self:center;pointer-events:none}
+.nw-intro .btn{pointer-events:auto}
 .nw h2{margin-bottom:32px}
-.nw-track{gap:18px}
+.nw-track{--pre:clamp(32px,4vw,64px);gap:18px}
 .nw-track li{flex-basis:clamp(300px,24.5vw,352px)}
 .nw-card{min-height:clamp(420px,32vw,468px)}
 .nw-nav{grid-column:2;justify-content:flex-end}
 }
+@media (min-width:900px) and (max-width:1439px){.nw h2{font-size:3.15vw}}
+@media (min-width:1300px){.nw-track{--pre:88px}}
