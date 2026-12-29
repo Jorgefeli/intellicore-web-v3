@@ -22,8 +22,8 @@ verificado. El código de la v2 queda en `_base-v2/` para referencia.
 ## Comandos
 
 ```bash
-node src/build.mjs                # producción con marcadores de pendiente visibles → dist/
-node src/build.mjs --hide-pending # producción sin marcadores (sólo cuando todo esté validado)
+node src/build.mjs                # producción, sin avisos internos → dist/
+node src/build.mjs --show-pending # igual, con los avisos amarillos de datos por validar (revisión interna)
 node src/build.mjs --preview      # versión navegable con doble clic, enlaces relativos → preview/
 cd dist && php -S 127.0.0.1:8080  # servidor local con PHP para probar el formulario
 npm install && npm test           # recorrido automático (requiere Chrome: CHROME=/ruta/a/chrome)
@@ -100,8 +100,8 @@ Los mockups de interfaz (consolas, dashboards, gráficos) se generan en `src/lib
 
 ## Marcadores «Pendiente de validación»
 
-Los datos que Intellicore aún no confirmó se muestran con una nota amarilla. La lista completa está en
-`PENDIENTES.md`. Antes de publicar, resuélvalos en los archivos de datos y construya con `--hide-pending`.
+Los datos que Intellicore aún no confirmó están listados en `PENDIENTES.md`. El sitio ya no los marca; para ver
+las notas amarillas en una revisión interna, construya con `--show-pending`. Resuélvalos antes de publicar en el dominio.
 
 
 ## Créditos de imágenes de ejemplo

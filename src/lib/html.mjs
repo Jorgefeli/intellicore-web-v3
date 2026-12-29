@@ -2,7 +2,7 @@ import { site, nav } from '../data/site.mjs';
 import { sprite as iconSprite } from './icons.mjs';
 import { solutions, products } from '../data/solutions.mjs';
 
-export const cfg = { mode: 'prod', showPending: true, version: '' };
+export const cfg = { mode: 'prod', showPending: false, version: '' };
 let current = '/';
 
 export const esc = (s = '') => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));

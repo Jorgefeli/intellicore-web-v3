@@ -1,4 +1,4 @@
-// Build del sitio Intellicore v5. Sin dependencias: `node src/build.mjs [--preview] [--hide-pending] [--out=dist]`
+// Build del sitio Intellicore v5. Sin dependencias: `node src/build.mjs [--preview] [--show-pending] [--out=dist]`
 import { mkdirSync, rmSync, writeFileSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -17,7 +17,7 @@ import { portfolio, casePage, teamPage, contactPage, thanksPage, privacyPage, no
 const root = dirname(dirname(fileURLToPath(import.meta.url)));
 const args = process.argv.slice(2);
 cfg.mode = args.includes('--preview') ? 'preview' : 'prod';
-cfg.showPending = !args.includes('--hide-pending');
+cfg.showPending = args.includes('--show-pending'); // avisos internos de validación: ocultos salvo que se pidan
 cfg.noindexAll = args.includes('--noindex'); // demo pública (p. ej. GitHub Pages): ninguna página se indexa
 const out = resolve(root, (args.find((a) => a.startsWith('--out=')) || `--out=${cfg.mode === 'preview' ? 'preview' : 'dist'}`).slice(6));
 
