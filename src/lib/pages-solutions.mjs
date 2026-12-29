@@ -125,8 +125,8 @@ ${casesSection()}
 ${sectionHead({ eyebrow: 'Clientes', title: 'Organizaciones que exigen continuidad trabajan con nosotros' })}
 ${logoTabs('clientes', clientSectors)}
 </div></section>
-<section class="section section-soft"><div class="wrap">
-<div class="sh-row sh-row-end">${sectionHead({ eyebrow: 'Alianzas', title: 'Trabajamos con los fabricantes líderes de cada área' })}${btn('/portafolio/#alianzas', 'Ver matriz de alianzas', 'link')}</div>
+<section class="section section-soft section-join"><div class="wrap">
+${sectionHead({ eyebrow: 'Alianzas', title: 'Trabajamos con los fabricantes líderes de cada área' })}
 ${logoTabs('alianzas', allianceTabs)}
 </div></section>
 <section class="section"><div class="wrap">
