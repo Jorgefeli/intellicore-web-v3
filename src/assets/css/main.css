@@ -1401,9 +1401,15 @@ kbd{font:500 .75rem var(--font);border:1px solid var(--line-strong);border-radiu
 /* v5 · Celular: logos de Clientes y Alianzas más pequeños */
 @media (max-width:759px){.ct-panel{padding-top:18px}.ct-logos{align-self:start}.ct-logos li{height:54px}.ct-logos img{max-width:min(84px,100%);max-height:34px}}
 
-/* v5 · Contenido: portada en el azul oscuro del inicio, liso, con la textura de código; texto a la izquierda */
-.hero-band{isolation:isolate;padding:calc(var(--hdr-space) + clamp(24px,2.4vw,40px)) 0 clamp(36px,4vw,60px);background:#0F2145}
-.hero-band::before{content:"";position:absolute;inset:0;z-index:-1;background:url(../img/media/hero-codigo.svg) 50% 0;opacity:.2;pointer-events:none;-webkit-mask-image:linear-gradient(90deg,rgba(0,0,0,.35) 45%,#000 75%);mask-image:linear-gradient(90deg,rgba(0,0,0,.35) 45%,#000 75%)}
+/* v5 · Contenido: portada en el azul oscuro del inicio, con luces azules difuminadas hacia las esquinas y banda oscura en diagonal detrás del texto; todo queda dentro de la franja */
+.hero-band{--lx:1;--ly:1;isolation:isolate;padding:calc(var(--hdr-space) + clamp(24px,2.4vw,40px)) 0 clamp(40px,4.4vw,66px);background:
+  radial-gradient(46% 40% at 12% 112%,rgba(150,205,243,.95),rgba(112,174,226,.66) 30%,rgba(74,132,190,.3) 60%,rgba(50,100,160,.08) 85%,rgba(40,85,145,0)),
+  radial-gradient(calc(46%*var(--lx)) calc(95%*var(--ly)) at 101% 104%,rgba(112,176,228,.9),rgba(82,146,206,.62) 32%,rgba(58,112,174,.28) 62%,rgba(44,92,152,.07) 86%,rgba(40,85,145,0)),
+  radial-gradient(calc(44%*var(--lx)) calc(80%*var(--ly)) at 90% 8%,rgba(134,192,236,.82),rgba(98,160,216,.52) 32%,rgba(64,120,182,.23) 62%,rgba(46,94,154,.06) 86%,rgba(40,85,145,0)),
+  radial-gradient(34% 62% at 0 10%,rgba(88,146,204,.6),rgba(62,116,178,.3) 45%,rgba(46,94,154,.08) 80%,rgba(40,85,145,0)),
+  linear-gradient(166deg,#23508A 0,#1B3F73 18%,#132B57 34%,#0F2145 46%,#132C59 57%,#1D4479 72%,#2C619F 100%)}
+.hero-band::before{content:"";position:absolute;inset:0;z-index:-1;background:url(../img/media/hero-codigo.svg) 50% 0;opacity:.36;pointer-events:none;-webkit-mask-image:radial-gradient(78% 72% at 30% 46%,rgba(0,0,0,.16) 45%,#000);mask-image:radial-gradient(78% 72% at 30% 46%,rgba(0,0,0,.16) 45%,#000)}
+@media (max-width:1080px){.hero-band{--lx:1.15;--ly:.42}}
 .hero-band h1{max-width:none;color:#fff;font-weight:600;font-size:clamp(2.1rem,1.3rem + 3vw,4rem);line-height:1.12}
 .hero-band .lead{max-width:none;color:#DCE7F5}
 .hero-band .crumbs ol{margin-bottom:16px}
