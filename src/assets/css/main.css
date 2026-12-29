@@ -1431,3 +1431,35 @@ kbd{font:500 .75rem var(--font);border:1px solid var(--line-strong);border-radiu
 .fin-box .btn{padding-inline:30px}
 @media (min-width:1100px){.fin-box p{max-width:none}}
 @media print{.fin{display:none}}
+
+/* v5 · Celular: en la portada, computador y tablet (sin teléfono) */
+@media (max-width:759px){
+  .st-scene{--u:1.2vw;height:calc(var(--u)*56)}
+  @supports (width:1cqw){.st-scene{--u:calc(100cqw/78)}}
+  .st-desktop{display:block;left:calc(var(--u)*2);top:calc(var(--u)*1);height:calc(var(--u)*60)}
+  .st-tablet{left:calc(var(--u)*35);top:calc(var(--u)*15);--d:.2s}
+  .st-phone{display:none}
+}
+
+/* v5 · Celular: imágenes de Cases rectangulares y más bajas */
+@media (max-width:679px){.hc-list{gap:28px}.hc-pic{aspect-ratio:9/4}.hc h3{margin:14px 0 6px}}
+
+/* v5 · Celular: las categorías del pie son menús que se abren al tocarlos */
+.ft-title button{display:none}
+@media (max-width:759px){
+  .ft-grid{gap:0}
+  .ft-brand{margin-bottom:28px}
+  .ft-sec{border-top:1px solid rgba(201,214,234,.14)}
+  .ft-bottom{margin-top:0}
+  .ft-title{margin:0;font-size:1rem;letter-spacing:0;text-transform:none}
+  .ft-title span{display:none}
+  .ft-title button{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:54px;padding:0;border:0;background:none;color:#fff;font:inherit;text-align:left;cursor:pointer}
+  .ft-title .ic{width:20px;height:20px;color:#9FB3D1;transition:transform .3s}
+  .ft-title [aria-expanded=true] .ic{transform:rotate(180deg)}
+  .ft-sec ul{display:none}
+  .ft-sec.open ul{display:grid;gap:4px;margin:0;padding:2px 0 18px}
+  .ft-sec:not(.ft-ofi) li a{display:block;padding:8px 0}
+  .ft-sec.open .ft-offices{gap:18px}
+  .ft-ofi li a{padding:3px 0}
+}
+@media (max-width:759px) and (scripting:none){.ft-title span{display:block;padding:16px 0 8px}.ft-title button{display:none}.ft-sec ul{display:grid;padding-bottom:18px}}
