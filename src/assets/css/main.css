@@ -1419,3 +1419,9 @@ kbd{font:500 .75rem var(--font);border:1px solid var(--line-strong);border-radiu
 /* Dos líneas fijas donde caben; en teléfonos el corte es natural */
 @media (min-width:600px){.hero-band h1 span{display:block}}
 @media (min-width:820px){.hero-band .lead span{display:block}}
+
+/* v5 · Buscar artículos: sin contorno, solo una línea abajo con sombra suave; azul al escribir */
+.search-inline{border:0;border-radius:0;padding:0 2px;background:linear-gradient(var(--line-strong),var(--line-strong)) 0 100%/100% 1px no-repeat;box-shadow:0 12px 12px -13px rgba(16,33,58,.38);transition:box-shadow .2s}
+.search-inline:focus-within{background:linear-gradient(var(--blue-600),var(--blue-600)) 0 100%/100% 2px no-repeat;box-shadow:0 14px 14px -13px rgba(47,107,179,.6)}
+.search-inline:focus-within .ic{color:var(--blue-600)}
+.content-tools{gap:24px}
