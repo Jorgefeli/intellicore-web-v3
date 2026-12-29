@@ -1386,3 +1386,14 @@ kbd{font:500 .75rem var(--font);border:1px solid var(--line-strong);border-radiu
   .ft-ofi li a{padding:3px 0}
 }
 @media (max-width:759px) and (scripting:none){.ft-title span{display:block;padding:16px 0 8px}.ft-title button{display:none}.ft-sec ul{display:grid;padding-bottom:18px}}
+
+/* v5 · Agents Platform en la portada: la ventana a la izquierda y la captura a la derecha */
+.ds-rev .shot{margin-left:auto}
+.ds-rev .stack .mk{right:auto;left:0}
+/* En teléfonos la ventana se reduce entera, en proporción al ancho, para conservar la composición de escritorio */
+@supports (scale:tan(atan2(1cqw,1px))){@media (max-width:640px){
+.ds .stack{container-type:inline-size;padding-bottom:9%}
+.ds .stack .shot{width:92%;border-radius:10px}
+.ds .stack .mk{position:absolute;width:370px;margin:0;scale:tan(atan2(52cqw,370px));transform-origin:100% 100%}
+.ds-rev .stack .mk{transform-origin:0 100%}
+}}
