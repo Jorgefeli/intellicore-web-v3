@@ -121,14 +121,16 @@ function footer() {
   const sol = solutions.map((s) => `<li><a href="${url(`/soluciones/${s.slug}/`)}">${esc(s.name)}</a></li>`).join('');
   const prod = Object.values(products).map((p) => `<li><a href="${url(`/soluciones/${p.slug}/`)}">${esc(p.name)}</a></li>`).join('');
   const offices = site.offices.map((o) => `<li><strong>${esc(o.city)}, ${esc(o.country)}</strong><span>${esc(o.address)}</span>${o.phone ? `<a href="tel:${o.phoneHref}">${esc(o.phone)}</a>` : ''}<a href="mailto:${o.email}">${esc(o.email)}</a></li>`).join('');
+  // En teléfonos el título es un botón que abre su lista (main.js y «Celular» en main.css); en pantallas anchas, texto.
+  const sec = (id, title, list, cls = '') => `<div class="ft-sec${cls}"><p class="ft-title"><span>${title}</span><button type="button" aria-expanded="false" aria-controls="ft-${id}">${title}${icon('chevron')}</button></p>${list.replace('<ul', `<ul id="ft-${id}"`)}</div>`;
   const year = new Date().getFullYear();
   return `<footer class="site-footer"><div class="wrap">
 <div class="ft-grid">
 <div class="ft-brand"><img src="${asset('img/brand/logo-light.svg')}" alt="Intellicore" width="160" height="27" loading="lazy"><p>Empresa chilena de ingeniería tecnológica desde ${site.founded}. Automatización, ciberseguridad, infraestructura e ingeniería digital para organizaciones que no pueden detenerse.</p>
 <a class="ft-social" href="${site.linkedin}" rel="noopener" target="_blank">${icon('linkedin')}<span>LinkedIn</span><span class="sr-only"> (abre en una pestaña nueva)</span></a>${pending(site.linkedinPending ? 'Confirmar la URL de la página de empresa en LinkedIn.' : '', true)}</div>
-<div><p class="ft-title">Soluciones</p><ul>${sol}</ul><p class="ft-title">Plataformas</p><ul>${prod}</ul></div>
-<div><p class="ft-title">Empresa</p><ul><li><a href="${url('/portafolio/')}">Portfolio y alianzas</a></li><li><a href="${url('/equipo/')}">Equipo</a></li><li><a href="${url('/contenido/')}">Contenido</a></li><li><a href="${url('/contacto/')}">Contacto</a></li><li><a href="${url('/privacidad/')}">Política de privacidad</a></li></ul></div>
-<div><p class="ft-title">Oficinas</p><ul class="ft-offices">${offices}</ul></div>
+<div>${sec('soluciones', 'Soluciones', `<ul>${sol}</ul>`)}${sec('plataformas', 'Plataformas', `<ul>${prod}</ul>`)}</div>
+<div>${sec('empresa', 'Empresa', `<ul><li><a href="${url('/portafolio/')}">Portfolio y alianzas</a></li><li><a href="${url('/equipo/')}">Equipo</a></li><li><a href="${url('/contenido/')}">Contenido</a></li><li><a href="${url('/contacto/')}">Contacto</a></li><li><a href="${url('/privacidad/')}">Política de privacidad</a></li></ul>`)}</div>
+<div>${sec('oficinas', 'Oficinas', `<ul class="ft-offices">${offices}</ul>`, ' ft-ofi')}</div>
 </div>
 <div class="ft-bottom"><p>© ${year} Intellicore. ${site.legalNames.join(' · ')}.</p><p><a href="${url('/privacidad/')}">Privacidad</a> · <a href="${url('/sitemap.xml')}">Mapa del sitio</a></p></div>
 </div></footer>

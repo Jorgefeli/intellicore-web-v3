@@ -62,6 +62,11 @@ d.querySelectorAll('.section .sh, .sol-rows, .prod-panels, .hc-list, .cards-3, .
 if (el.getBoundingClientRect().top > window.innerHeight) { el.classList.add('reveal'); rv.observe(el); }
 });
 }
+d.querySelectorAll('.ft-title button').forEach(function (b) {
+b.addEventListener('click', function () {
+b.setAttribute('aria-expanded', b.closest('.ft-sec').classList.toggle('open'));
+});
+});
 var hdr = d.querySelector('.site-header');
 if (hdr) { var onS = function () { hdr.classList.toggle('scrolled', window.scrollY > 12); }; onS(); window.addEventListener('scroll', onS, { passive: true }); }
 var top = d.querySelector('.to-top');
@@ -104,13 +109,20 @@ cur = next;
 var sx = d.querySelector('[data-sx]');
 if (sx) {
 var sxBtns = sx.querySelectorAll('.sx-row button'), sxPlay = sxWorker(sx);
-sxBtns.forEach(function (b) {
-b.addEventListener('click', function () {
-var y = b.getBoundingClientRect().top;
+var sxSmall = matchMedia('(max-width:999px)');
+var sxShow = function (b) {
 sxBtns.forEach(function (x) {
 x.setAttribute('aria-expanded', x === b);
 d.getElementById(x.getAttribute('aria-controls')).classList.toggle('on', x === b);
 });
+};
+var sxFit = function () { sxShow(sxSmall.matches ? null : sxBtns[0]); sxPlay(); };
+if (sxSmall.matches) sxFit();
+sxSmall.addEventListener('change', sxFit);
+sxBtns.forEach(function (b) {
+b.addEventListener('click', function () {
+var y = b.getBoundingClientRect().top;
+sxShow(sxSmall.matches && b.getAttribute('aria-expanded') === 'true' ? null : b);
 var dy = b.getBoundingClientRect().top - y;
 if (dy) window.scrollBy({ top: dy, behavior: 'instant' });
 sxPlay();
@@ -120,20 +132,28 @@ sxPlay();
 var why = d.querySelector('[data-why]');
 if (why) {
 var whyItems = why.querySelectorAll('.wy'), whyWait;
-var whyOpen = function (li) {
-if (li.classList.contains('on')) return;
-var b = li.querySelector('button'), y = b.getBoundingClientRect().top;
+var whySmall = matchMedia('(max-width:959px)');
+var whyShow = function (li) {
 whyItems.forEach(function (x) {
 x.classList.toggle('on', x === li);
 x.querySelector('button').setAttribute('aria-expanded', x === li);
 });
-if (window.innerWidth < 960) window.scrollBy({ top: b.getBoundingClientRect().top - y, behavior: 'instant' });
+};
+var whyFit = function () { whyShow(whySmall.matches ? null : whyItems[0]); };
+if (whySmall.matches) whyFit();
+whySmall.addEventListener('change', whyFit);
+var whyOpen = function (li) {
+var was = li.classList.contains('on');
+if (was && !whySmall.matches) return;
+var b = li.querySelector('button'), y = b.getBoundingClientRect().top;
+whyShow(was ? null : li);
+if (whySmall.matches) window.scrollBy({ top: b.getBoundingClientRect().top - y, behavior: 'instant' });
 };
 whyItems.forEach(function (li) {
 li.querySelector('button').addEventListener('click', function () { whyOpen(li); });
 li.addEventListener('pointerenter', function (e) {
 clearTimeout(whyWait);
-if (e.pointerType === 'mouse') whyWait = setTimeout(function () { whyOpen(li); }, 80);
+if (e.pointerType === 'mouse' && !whySmall.matches) whyWait = setTimeout(function () { whyOpen(li); }, 80);
 });
 li.addEventListener('pointerleave', function () { clearTimeout(whyWait); });
 });
