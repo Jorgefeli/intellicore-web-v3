@@ -139,18 +139,25 @@
   if (list) {
     var input = d.querySelector('[data-article-search]'), empty = d.querySelector('[data-empty]');
     var catNow = curCat ? curCat.getAttribute('data-cat') : '';
+    var more = d.querySelector('[data-al-more]'), start = +d.querySelector('[data-al]').getAttribute('data-start'), full = false;
     var refresh = function () {
       var t = norm(input.value.trim()), n = 0;
       list.querySelectorAll('[data-text]').forEach(function (el) {
         var ok = (!catNow || el.getAttribute('data-cats').split(' ').indexOf(catNow) > -1) && (!t || norm(el.getAttribute('data-text')).indexOf(t) > -1);
         el.hidden = !ok; if (ok) n++;
+        el.classList.toggle('is-more', ok && n > start);
       });
+      // «Ver más» muestra el resto; al buscar aparecen todos los resultados
+      more.hidden = !!t || n <= start;
+      list.classList.toggle('all', full || !!t);
+      more.textContent = full ? 'Ver menos' : 'Ver más'; more.setAttribute('aria-expanded', full);
       empty.hidden = n > 0;
       if (feat) feat.hidden = !!(t || catNow); // al buscar, los resultados quedan justo debajo
       return n;
     };
     input.addEventListener('input', refresh);
     if (input.value) refresh();
+    more.addEventListener('click', function () { full = !full; refresh(); });
 
     // Contenido: cambio de categoría sin recargar la página; el título y los artículos se funden y nada salta de lugar
     var hb = d.querySelector('.hb'), onlyAll = d.querySelector('[data-only-all]'), calm = window.matchMedia('(prefers-reduced-motion: reduce)'), catWait;
@@ -168,7 +175,7 @@
         try { history.pushState({ cat: cat }, '', href); } catch (err) { /* file:// */ }
       }
       d.title = link.getAttribute('data-title');
-      var parts = [hb, list, feat, empty].filter(Boolean);
+      var parts = [hb, d.querySelector('[data-al]'), feat, empty].filter(Boolean);
       parts.forEach(function (el) { el.classList.add('is-out'); });
       clearTimeout(catWait);
       catWait = setTimeout(function () {
@@ -179,7 +186,7 @@
         hb.querySelectorAll('.hb-t').forEach(function (el) { el.classList.toggle('on', (el.getAttribute('data-hb') === 'cat') === !!cat); });
         if (cat) hb.querySelector('[data-hb="cat"] .hb-h').textContent = name;
         if (onlyAll) onlyAll.hidden = !!cat;
-        input.value = '';
+        input.value = ''; full = false;
         var n = refresh(), status = d.querySelector('[data-cat-status]');
         if (status) status.textContent = (cat ? name : 'Todo el contenido') + ': ' + n + (n === 1 ? ' artículo' : ' artículos');
         void list.offsetWidth;

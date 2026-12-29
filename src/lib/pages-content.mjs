@@ -1,8 +1,9 @@
+import { existsSync } from 'node:fs';
 import { site, categories } from '../data/site.mjs';
 import { solutions, products } from '../data/solutions.mjs';
 import { articles, articlesDraft } from '../data/articles.mjs';
 import { featuredArticles } from './featured.mjs';
-import { esc, attr, url, icon, btn, pending, sectionHead, breadcrumbs, breadcrumbLd, ctaBand, layout, abs } from './html.mjs';
+import { esc, attr, url, icon, btn, img, pending, sectionHead, breadcrumbs, breadcrumbLd, ctaBand, layout, abs } from './html.mjs';
 
 export const catName = (slug) => categories.find((c) => c.slug === slug)?.name || slug;
 const months = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sept', 'oct', 'nov', 'dic'];
@@ -42,13 +43,21 @@ function band(crumbs, category) {
 }
 
 // Todas las páginas del listado llevan los mismos artículos; los que no son de la categoría quedan ocultos.
+// Formato de lista: imagen cuadrada, título, categoría y fecha. Fotos en src/assets/img/articulos-lista/<slug>.webp (520 × 520).
+const LIST_START = 6; // artículos a la vista antes de «Ver más»
+const listPhoto = (a) => (existsSync(new URL(`../assets/img/articulos-lista/${a.slug}.webp`, import.meta.url)) ? img(`img/articulos-lista/${a.slug}.webp`, '', 520, 520) : `<img src="${url(`/assets/img/contenido/${a.slug}.svg`)}" alt="" width="520" height="520" loading="lazy" decoding="async">`);
+const articleRow = (a) => `<a class="al-row" href="${url(`/contenido/${a.slug}/`)}"><span class="al-pic">${listPhoto(a)}</span><div class="al-txt"><h3>${esc(a.title)}</h3><div class="al-meta"><span>${esc(catName(a.categories[0]))}</span> <time datetime="${a.date}">${fmtDate(a.date)}</time></div></div></a>`;
+
 function listing(active) {
   const sorted = [...articles].sort((a, b) => b.date.localeCompare(a.date));
-  const off = (a) => (active && !a.categories.includes(active) ? ' hidden' : '');
+  const shown = sorted.filter((a) => !active || a.categories.includes(active));
+  const state = (a) => (!shown.includes(a) ? ' hidden' : shown.indexOf(a) >= LIST_START ? ' class="is-more"' : '');
   return `<div class="content-tools"><label class="search-inline"><span class="sr-only">Buscar artículos</span>${icon('search')}<input type="search" placeholder="Buscar artículos" data-article-search></label>${chips(active)}</div>
 ${featuredArticles(fmtDate, !!active)}
 ${articlesDraft ? pending('Artículos heredados del prototipo: revisar contenido, autoría y fechas antes de publicar.') : ''}
-<div class="cards-3" data-article-list>${sorted.map((a) => `<div data-cats="${a.categories.join(' ')}" data-text="${attr((a.title + ' ' + a.excerpt).toLowerCase())}"${off(a)}>${articleCard(a)}</div>`).join('')}</div>
+<div class="al" data-al data-start="${LIST_START}"><h2>Artículos recientes</h2>
+<div class="al-list" id="al-list" data-article-list>${sorted.map((a) => `<div data-cats="${a.categories.join(' ')}" data-text="${attr((a.title + ' ' + a.excerpt).toLowerCase())}"${state(a)}>${articleRow(a)}</div>`).join('')}</div>
+<button class="al-more" type="button" aria-expanded="false" aria-controls="al-list" data-al-more${shown.length > LIST_START ? '' : ' hidden'}>Ver más</button></div>
 <p class="empty" data-empty hidden>No encontramos artículos con ese criterio. <a href="${url('/contenido/')}">Ver todo el contenido</a>.</p><p class="sr-only" role="status" data-cat-status></p>`;
 }
 
