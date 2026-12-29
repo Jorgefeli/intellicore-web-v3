@@ -1397,3 +1397,6 @@ kbd{font:500 .75rem var(--font);border:1px solid var(--line-strong);border-radiu
 .ds .stack .mk{position:absolute;width:370px;margin:0;scale:tan(atan2(52cqw,370px));transform-origin:100% 100%}
 .ds-rev .stack .mk{transform-origin:0 100%}
 }}
+
+/* v5 · Celular: logos de Clientes y Alianzas más pequeños */
+@media (max-width:759px){.ct-panel{padding-top:18px}.ct-logos{align-self:start}.ct-logos li{height:54px}.ct-logos img{max-width:min(84px,100%);max-height:34px}}
