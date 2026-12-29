@@ -112,14 +112,14 @@ export const team = [
 ];
 
 export const categories = [
+  { slug: 'noticias-y-tendencias', name: 'Noticias y Tendencias' },
   { slug: 'inteligencia-artificial', name: 'Inteligencia Artificial' },
   { slug: 'automatizacion', name: 'Automatización' },
   { slug: 'ciberseguridad', name: 'Ciberseguridad' },
   { slug: 'cloud-e-infraestructura', name: 'Cloud e Infraestructura' },
   { slug: 'ingenieria-de-software', name: 'Ingeniería de Software' },
-  { slug: 'transformacion-digital', name: 'Transformación Digital' },
   { slug: 'tecnologia-empresarial', name: 'Tecnología Empresarial' },
-  { slug: 'noticias-y-tendencias', name: 'Noticias y Tendencias' },
+  { slug: 'transformacion-digital', name: 'Transformación Digital' },
 ];
 
 export const interestAreas = [

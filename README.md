@@ -139,3 +139,8 @@ Las fotografías de las tarjetas de «Contenido» de la portada (`src/assets/img
 - edge-ai-borde-de-la-red: https://www.pexels.com/photo/257736/
 - rpa-ipa-bpa-diferencias: https://www.pexels.com/photo/8439093/
 - xdr-cybersoc-ia: https://www.pexels.com/photo/5380664/
+- sase-sd-wan: https://www.pexels.com/photo/2881232/
+- modelos-ia-open-weight: https://www.pexels.com/photo/3520692/
+- hardware-pre-owned: https://www.pexels.com/photo/1148820/
+
+Las mismas fotografías, en formato horizontal, están en `src/assets/img/destacados/` para los tres artículos destacados de la página Contenido y, en formato cuadrado, en `src/assets/img/articulos-lista/` para la lista de artículos. Para cambiar esos artículos, edite la lista `featured` de `src/lib/featured.mjs`.
