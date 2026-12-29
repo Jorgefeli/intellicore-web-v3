@@ -1440,7 +1440,7 @@ kbd{font:500 .75rem var(--font);border:1px solid var(--line-strong);border-radiu
 /* v5 · Contenido: tres artículos destacados que pasan solos hacia el lado */
 .fa{display:grid;gap:22px;margin:clamp(28px,2.8vw,44px) 0 clamp(36px,4.4vw,64px)}
 .fa[hidden]{display:none}
-.fa-tag{order:-2;margin:0 0 -8px;font-size:1rem;line-height:1.5;color:var(--navy-800)}
+.fa-tag{order:-2;margin:0 0 -8px;line-height:1.65}
 .fa-side{display:flex;flex-direction:column;min-width:0}
 .fa-texts,.fa-pics{display:grid;overflow:hidden}
 .fa-txt,.fa-pic{grid-area:1/1;visibility:hidden}
