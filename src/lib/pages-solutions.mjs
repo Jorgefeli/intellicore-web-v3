@@ -8,7 +8,6 @@ import { heroStage } from './hero-stage.mjs';
 import { whySection } from './why.mjs';
 import { casesSection } from './home-cases.mjs';
 import { newsSection } from './home-news.mjs';
-import { copilotScreen } from './copilot-screen.mjs';
 import { mockSolution, miniVisual, prCard, approvalCard } from './mockups.mjs';
 
 const byArea = (names) => alliances.filter((a) => names.includes(a.area));
@@ -86,18 +85,18 @@ function trustStrip() {
 
 const modelChips = (models) => `<ul class="ds-models" aria-label="Modelos integrados">${models.map((m) => `<li>${esc(m)}</li>`).join('')}</ul>`;
 
-/** Plataformas de la portada: DevSense (pantalla sobre degradado, texto a la derecha) y Agents Platform (espejado, con la pantalla del Copilot). */
+// Capturas de las plataformas con su ventana superpuesta, sin fondo: las usan la portada y la página Soluciones.
+const devsenseArt = () => `<div class="show-visual stack"><figure class="shot">${img('img/media/devsense-960.webp', 'Panel de uso de pipelines de DevSense', 960, 624)}</figure>${prCard()}</div>`;
+const agentsArt = () => `<div class="show-visual stack"><figure class="shot">${img('img/media/agents-catalogo.webp', 'Catálogo de agentes de Intellicore Agents Platform', 800, 449)}</figure>${approvalCard()}</div>`;
+
+/** Plataformas de la portada: DevSense (texto a la derecha) y Agents Platform (espejado). */
 export function platformCards() {
   const d = products.devsense; const a = products['agents-platform'];
-  const stages = [['Entorno preparado', 'ok'], ['Desarrollo', 'ok'], ['Correcciones', 'ok'], ['Validación en curso', 'run']];
-  return `<article class="ds"><figure class="ds-stage"><div class="ds-screen">${img('img/media/devsense.webp', 'Panel de uso de pipelines de DevSense', 1440, 936)}</div>
-<div class="ds-win" aria-hidden="true"><p class="ds-wt">${icon('infinity')}DevSense</p><ul>${stages.map(([t, c]) => `<li class="${c}"><span>${c === 'ok' ? icon('check') : ''}</span>${esc(t)}</li>`).join('')}</ul><p class="ds-in"><span>Portal de clientes</span><i>${icon('arrow')}</i></p></div>
-<figcaption>Interfaz ilustrativa · datos de ejemplo</figcaption></figure>
+  return `<article class="ds">${devsenseArt()}
 <div class="ds-copy"><h3>${esc(d.name)}</h3><p class="ds-line">AI Software Factory. No Babysitting as a Service.</p>
 <p class="ds-text">DevSense resuelve de principio a fin la preparación del entorno, el desarrollo, las correcciones y la validación, hasta cumplir el requerimiento aprobado. Su equipo define la intención y aprueba la entrega.</p>
 ${modelChips(['Anthropic', 'OpenAI', 'Gemini'])}${btn('/soluciones/devsense/', 'Conocer DevSense', 'link')}</div></article>
-<article class="ds ds-rev"><figure class="ds-stage"><div class="ds-screen">${copilotScreen()}</div>
-<figcaption>Interfaz ilustrativa · datos de ejemplo</figcaption></figure>
+<article class="ds ds-rev">${agentsArt()}
 <div class="ds-copy"><h3>${esc(a.name)}</h3><p class="ds-line">${esc(a.tagline.replace(/^Agentes de IA dentro/, 'Agentes de IA que operan dentro'))}</p>
 <p class="ds-text">Modelos locales en CPU o GPU propia, modelos frontier por agente y aprobación humana sobre cada acción sensible. Una plataforma de agentes basada en skills, independiente del modelo que los ejecuta.</p>
 ${modelChips(['Qwen3', 'Mistral', 'Muse Glimmer', 'Claude', 'GPT', 'Gemini', 'Grok'])}${btn('/soluciones/agents-platform/', 'Conocer Agents Platform', 'link')}</div></article>`;
@@ -108,11 +107,11 @@ export function productShowcase(which) {
   if (which === 'devsense') return `<div class="show-row"><div class="show-copy"><p class="prod-tag">${icon('spark')}${esc(d.tag)}</p><h2>${esc(d.name)}</h2><p class="prod-line">${esc(d.tagline)}</p><p>${esc(d.short)}</p>
 <ul class="prod-points"><li>${icon('check')}Sandbox privado y QA full stack con evidencia</li><li>${icon('check')}Entrega en PR/MR de GitHub o GitLab; la integración la decide su equipo</li><li>${icon('check')}Piloto con hasta diez requerimientos</li></ul>
 <div class="prod-actions">${btn('/soluciones/devsense/', 'Conocer DevSense', 'primary')}<a class="btn btn-ghost" href="${d.external}" target="_blank" rel="noopener">devsense.ai${icon('external')}<span class="sr-only"> (abre en una pestaña nueva)</span></a></div></div>
-<div class="show-visual stack"><figure class="shot">${img('img/media/devsense-960.webp', 'Panel de uso de pipelines de DevSense', 960, 624)}</figure>${prCard()}</div></div>`;
+${devsenseArt()}</div>`;
   return `<div class="show-row rev"><div class="show-copy"><p class="prod-tag alt">${icon('agents')}${esc(a.tag)}</p><h2>${esc(a.name)}</h2><p class="prod-line">${esc(a.tagline)}</p><p>${esc(a.short)}</p>
 <ul class="prod-points"><li>${icon('check')}Modelos locales en CPU o GPU propia, o frontier por agente</li><li>${icon('check')}Aprobación humana de la llamada exacta</li><li>${icon('check')}Piloto de 6 a 8 semanas con 2 a 3 agentes</li></ul>
 <div class="prod-actions">${btn('/soluciones/agents-platform/', 'Conocer Agents Platform', 'primary')}${btn('/contacto/?area=agents-platform', 'Agendar diagnóstico', 'ghost')}</div></div>
-<div class="show-visual stack"><figure class="shot">${img('img/media/agents-catalogo.webp', 'Catálogo de agentes de Intellicore Agents Platform', 800, 449)}</figure>${approvalCard()}</div></div>`;
+${agentsArt()}</div>`;
 }
 
 export function home() {
