@@ -2,7 +2,7 @@ import { existsSync } from 'node:fs';
 import { site, categories } from '../data/site.mjs';
 import { solutions, products } from '../data/solutions.mjs';
 import { articles, articlesDraft } from '../data/articles.mjs';
-import { featuredArticles } from './featured.mjs';
+import { featured, featuredArticles } from './featured.mjs';
 import { esc, attr, url, icon, btn, img, pending, sectionHead, breadcrumbs, breadcrumbLd, closingPanel, layout, abs } from './html.mjs';
 
 export const catName = (slug) => categories.find((c) => c.slug === slug)?.name || slug;
@@ -48,14 +48,15 @@ const listPhoto = (a) => (existsSync(new URL(`../assets/img/articulos-lista/${a.
 const articleRow = (a, cat = a.categories[0]) => `<a class="al-row" href="${url(`/contenido/${a.slug}/`)}"><span class="al-pic">${listPhoto(a)}</span><div class="al-txt"><h3>${esc(a.title)}</h3><div class="al-meta"><span>${esc(catName(cat))}</span> <time datetime="${a.date}">${fmtDate(a.date)}</time></div></div></a>`;
 
 // «Todo»: un bloque por categoría con BLOCK_SIZE artículos. Un artículo puede tener varias categorías: se eligen primero
-// los que aún no aparecen en otro bloque, luego los que no están en el bloque vecino, los de categoría principal y los más nuevos.
+// los que no están en el bloque vecino (ni abren «En destaque», para el primer bloque), luego los que aún no aparecen en otro
+// bloque, los de categoría principal y los más nuevos.
 const BLOCK_SIZE = 2;
 function categoryBlocks(sorted) {
   const cats = categories.map((c) => ({ ...c, all: sorted.filter((a) => a.categories.includes(c.slug)), pick: [] })).filter((c) => c.all.length);
   const used = (a) => cats.filter((c) => c.pick.includes(a)).length;
   [...cats].sort((x, y) => x.all.length - y.all.length).forEach((c) => {
-    const i = cats.indexOf(c), near = (a) => [cats[i - 1], cats[i + 1]].some((n) => n?.pick.includes(a));
-    const rank = (a) => [used(a), +near(a), +(a.categories[0] !== c.slug), sorted.indexOf(a)];
+    const i = cats.indexOf(c), near = (a) => (i === 0 && a.slug === featured[0]) || [cats[i - 1], cats[i + 1]].some((n) => n?.pick.includes(a));
+    const rank = (a) => [+near(a), used(a), +(a.categories[0] !== c.slug), sorted.indexOf(a)];
     c.pick = [...c.all].sort((a, b) => { const p = rank(a), q = rank(b), k = p.findIndex((v, n) => v !== q[n]); return k < 0 ? 0 : p[k] - q[k]; }).slice(0, BLOCK_SIZE).sort((a, b) => sorted.indexOf(a) - sorted.indexOf(b));
   });
   return cats.map((c) => `<section class="al"><h2>${esc(c.name)}</h2><a class="al-more" href="${url(`/contenido/categoria/${c.slug}/`)}" data-go-cat="${c.slug}" aria-label="Ver más de ${attr(c.name)}">Ver más</a><div class="al-list">${c.pick.map((a) => `<div>${articleRow(a, c.slug)}</div>`).join('')}</div></section>`).join('\n');
