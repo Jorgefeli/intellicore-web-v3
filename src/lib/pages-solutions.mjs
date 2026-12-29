@@ -6,6 +6,7 @@ import { articleCard } from './pages-content.mjs';
 import { heroStage } from './hero-stage.mjs';
 import { whySection } from './why.mjs';
 import { casesSection } from './home-cases.mjs';
+import { newsSection } from './home-news.mjs';
 import { copilotScreen } from './copilot-screen.mjs';
 import { mockSolution, miniVisual, prCard, approvalCard } from './mockups.mjs';
 
@@ -113,7 +114,6 @@ export function productShowcase(which) {
 }
 
 export function home() {
-  const latest = [...articles].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 3);
   const body = `
 <section class="hero hero-home"><div class="hero-top"><div class="wrap">
 <div class="hero-copy"><p class="eyebrow">Ingeniería tecnológica desde ${site.founded}</p>
@@ -133,10 +133,7 @@ ${platformCards()}
 ${whySection()}
 ${casesSection()}
 ${clientsAndAlliances()}
-<section class="section${CLIENTS_LAYOUT === 'columnas' ? '' : ' section-soft'}"><div class="wrap">
-<div class="sh-row">${sectionHead({ eyebrow: 'Contenido', title: 'Conocimiento para decidir mejor sobre tecnología.' })}${btn('/contenido/', 'Ver todo el contenido', 'link')}</div>
-<div class="cards-3">${latest.map(articleCard).join('')}</div>
-</div></section>
+${newsSection(CLIENTS_LAYOUT === 'columnas' ? '' : ' section-soft')}
 ${ctaBand({ title: 'Cuéntenos qué necesita su operación.', text: 'Un especialista revisará su caso y le propondrá un diagnóstico de 30 minutos, sin costo.', secondary: ['Explorar soluciones', '/soluciones/'] })}`;
   return layout({
     path: '/', title: 'Intellicore | Integración de TI y ciberseguridad en Chile',

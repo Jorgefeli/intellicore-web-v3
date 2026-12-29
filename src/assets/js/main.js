@@ -182,6 +182,25 @@
     });
   });
 
+  // Contenido: las flechas avanzan una tarjeta; en pantallas táctiles se desliza con el dedo
+  var news = d.querySelector('[data-news]');
+  if (news) {
+    var track = news.querySelector('.nw-track'), arrows = news.querySelectorAll('.nw-nav button');
+    var newsState = function () {
+      arrows[0].disabled = track.scrollLeft < 8;
+      arrows[1].disabled = track.scrollLeft > track.scrollWidth - track.clientWidth - 8;
+    };
+    arrows.forEach(function (b) {
+      b.addEventListener('click', function () {
+        var li = track.children, step = li[1].offsetLeft - li[0].offsetLeft;
+        track.scrollBy({ left: step * b.getAttribute('data-dir'), behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' });
+      });
+    });
+    track.addEventListener('scroll', newsState, { passive: true });
+    window.addEventListener('resize', newsState);
+    newsState();
+  }
+
   // Ilustraciones de Soluciones: un puntero dibujado recorre la interfaz y la usa, como si alguien estuviera trabajando.
   // Solo funciona con la ilustración a la vista y nunca con movimiento reducido. Devuelve la función que la reinicia.
   function sxWorker(box) {

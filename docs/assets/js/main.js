@@ -155,6 +155,23 @@ if (e.pointerType === 'mouse') wait = setTimeout(function () { open(b); }, 80);
 b.addEventListener('pointerleave', function () { clearTimeout(wait); });
 });
 });
+var news = d.querySelector('[data-news]');
+if (news) {
+var track = news.querySelector('.nw-track'), arrows = news.querySelectorAll('.nw-nav button');
+var newsState = function () {
+arrows[0].disabled = track.scrollLeft < 8;
+arrows[1].disabled = track.scrollLeft > track.scrollWidth - track.clientWidth - 8;
+};
+arrows.forEach(function (b) {
+b.addEventListener('click', function () {
+var li = track.children, step = li[1].offsetLeft - li[0].offsetLeft;
+track.scrollBy({ left: step * b.getAttribute('data-dir'), behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' });
+});
+});
+track.addEventListener('scroll', newsState, { passive: true });
+window.addEventListener('resize', newsState);
+newsState();
+}
 function sxWorker(box) {
 if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return function () {};
 var timer, seen = false, live = null;

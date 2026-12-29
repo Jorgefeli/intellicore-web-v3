@@ -126,3 +126,14 @@ Fotografías de los casos de demostración (`src/assets/img/casos/`), de Pexels:
 - sd-wan-operador-telecomunicaciones: https://www.pexels.com/photo/cables-connected-on-server-2881229/
 - cybersoc-xdr-banca: https://www.pexels.com/photo/a-man-looking-at-a-computer-screen-with-data-6963944/
 - automatizacion-ia-mineria: https://www.pexels.com/photo/massive-mining-truck-in-open-pit-quarry-33774180/
+
+Las fotografías de las tarjetas de «Contenido» de la portada (`src/assets/img/articulos/`) también son de Pexels (misma licencia) y son ilustrativas:
+
+- agentes-ia-en-su-infraestructura: https://www.pexels.com/photo/8386440/
+- devsense-desarrollo-autonomo: https://www.pexels.com/photo/546819/
+- automl-que-es: https://www.pexels.com/photo/5380642/
+- ciclo-de-vida-proyecto-ti: https://www.pexels.com/photo/3183197/
+- ams-dtm-llave-en-mano: https://www.pexels.com/photo/3861958/
+- edge-ai-borde-de-la-red: https://www.pexels.com/photo/257736/
+- rpa-ipa-bpa-diferencias: https://www.pexels.com/photo/8439093/
+- xdr-cybersoc-ia: https://www.pexels.com/photo/5380664/
