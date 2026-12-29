@@ -1364,3 +1364,20 @@ kbd{font:500 .75rem var(--font);border:1px solid var(--line-strong);border-radiu
 @media (min-width:760px){.ct-tabs{grid-template-columns:repeat(4,auto)}.ct-n5{grid-template-columns:repeat(5,auto)}.ct-n5 li:last-child{grid-column:auto}.ct-panel{padding-top:32px}.ct-logos{flex-wrap:nowrap}.ct-logos li{flex:1 1 0;min-width:0;height:80px}}
 @media (min-width:760px) and (max-width:959px){.ct-n5 .ct-tab{padding-right:10px;font-size:.96rem}}
 @media (scripting:none){.ct-logos{grid-area:auto;visibility:visible;opacity:1;transform:none}}
+
+/* v5 · Clientes y Alianzas en dos columnas (a prueba): categorías en lista y logos al lado; bajo 1000 px se apilan */
+.duo{display:grid;gap:clamp(44px,7vw,64px)}
+.duo>div{min-width:0}
+@media (min-width:1000px){
+.duo{grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(48px,6vw,86px)}
+.duo h2{font-size:clamp(1.6rem,2.35vw,2.12rem)}
+.duo .sh{margin-bottom:28px}
+.duo .ct{display:grid;grid-template-columns:minmax(0,46fr) minmax(0,54fr);gap:clamp(16px,2vw,32px);align-items:start}
+.duo .ct-tabs{grid-template-columns:minmax(0,1fr)}
+.duo .ct-n5 li:last-child{grid-column:auto}
+.duo .ct-tab{align-items:center;min-height:54px;padding:12px 8px 12px 0;font-size:clamp(.92rem,1.1vw,1.02rem)}
+.duo .ct-panel{padding-top:6px}
+.duo .ct-logos{flex-wrap:wrap;align-content:flex-start;justify-content:flex-start}
+.duo .ct-logos li{flex:0 0 50%;height:86px}
+.duo .ct-logos img{max-width:min(128px,100%);max-height:50px}
+}

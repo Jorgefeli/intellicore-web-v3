@@ -41,6 +41,17 @@ function logoTabs(dir, groups) {
 const allianceTabs = [['Ciberseguridad', 'Ciberseguridad'], ['Redes y telecomunicaciones', 'Redes y telecomunicaciones'], ['Automatización e IA', 'Automatización y observabilidad', 'Inteligencia artificial'], ['Infraestructura y plataformas', 'Infraestructura y plataformas'], ['Hardware', 'Hardware']]
   .map(([name, ...areas]) => ({ name, items: byArea(areas).flatMap((a) => a.items) }));
 
+// Portada, Clientes y Alianzas: 'columnas' (una al lado de la otra, a prueba) o 'apiladas' (una sección bajo la otra).
+const CLIENTS_LAYOUT = 'columnas';
+const clientsHead = () => sectionHead({ eyebrow: 'Clientes', title: 'Organizaciones que exigen continuidad trabajan con nosotros' });
+const alliancesHead = () => sectionHead({ eyebrow: 'Alianzas', title: 'Trabajamos con los fabricantes líderes de cada área' });
+function clientsAndAlliances() {
+  const cli = `${clientsHead()}\n${logoTabs('clientes', clientSectors)}`;
+  const ali = `${alliancesHead()}\n${logoTabs('alianzas', allianceTabs)}`;
+  if (CLIENTS_LAYOUT === 'columnas') return `<section class="section section-soft section-duo"><div class="wrap duo"><div>${cli}</div>\n<div>${ali}</div></div></section>`;
+  return `<section class="section section-soft section-cli"><div class="wrap">${cli}</div></section>\n<section class="section section-ali"><div class="wrap">${ali}</div></section>`;
+}
+
 function clientsBlock() {
   return `<div class="clients">${clientSectors.map((s) => `<div class="client-sector"><p class="cs-name">${esc(s.name)}</p><ul class="logo-grid">${s.items.map(([k, n]) => logo('clientes', k, n)).join('')}</ul></div>`).join('')}</div>${pending('Logos tomados de la presentación institucional y del sitio actual. Confirmar la autorización de uso de cada marca antes de publicar.')}`;
 }
@@ -121,15 +132,8 @@ ${platformCards()}
 </div></section>
 ${whySection()}
 ${casesSection()}
-<section class="section section-soft section-cli"><div class="wrap">
-${sectionHead({ eyebrow: 'Clientes', title: 'Organizaciones que exigen continuidad trabajan con nosotros' })}
-${logoTabs('clientes', clientSectors)}
-</div></section>
-<section class="section section-ali"><div class="wrap">
-${sectionHead({ eyebrow: 'Alianzas', title: 'Trabajamos con los fabricantes líderes de cada área' })}
-${logoTabs('alianzas', allianceTabs)}
-</div></section>
-<section class="section section-soft"><div class="wrap">
+${clientsAndAlliances()}
+<section class="section${CLIENTS_LAYOUT === 'columnas' ? '' : ' section-soft'}"><div class="wrap">
 <div class="sh-row">${sectionHead({ eyebrow: 'Contenido', title: 'Conocimiento para decidir mejor sobre tecnología.' })}${btn('/contenido/', 'Ver todo el contenido', 'link')}</div>
 <div class="cards-3">${latest.map(articleCard).join('')}</div>
 </div></section>
