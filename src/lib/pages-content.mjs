@@ -1,6 +1,7 @@
 import { site, categories } from '../data/site.mjs';
 import { solutions, products } from '../data/solutions.mjs';
 import { articles, articlesDraft } from '../data/articles.mjs';
+import { featuredArticles } from './featured.mjs';
 import { esc, attr, url, icon, btn, pending, sectionHead, breadcrumbs, breadcrumbLd, ctaBand, layout, abs } from './html.mjs';
 
 export const catName = (slug) => categories.find((c) => c.slug === slug)?.name || slug;
@@ -26,13 +27,14 @@ export function articleCard(a) {
 }
 
 function chips(active) {
-  const all = `<li><a href="${url('/contenido/')}"${!active ? ' aria-current="page"' : ''} data-cat="">Todo <span>${articles.length}</span></a></li>`;
-  return `<ul class="chips chips-cat">${all}${categories.map((c) => { const n = articles.filter((a) => a.categories.includes(c.slug)).length; return `<li><a href="${url(`/contenido/categoria/${c.slug}/`)}"${active === c.slug ? ' aria-current="page"' : ''} data-cat="${c.slug}">${esc(c.name)} <span>${n}</span></a></li>`; }).join('')}</ul>`;
+  const all = `<li><a href="${url('/contenido/')}"${!active ? ' aria-current="page"' : ''} data-cat="">Todo</a></li>`;
+  return `<ul class="chips chips-cat">${all}${categories.map((c) => `<li><a href="${url(`/contenido/categoria/${c.slug}/`)}"${active === c.slug ? ' aria-current="page"' : ''} data-cat="${c.slug}">${esc(c.name)}</a></li>`).join('')}</ul>`;
 }
 
 function listing(list, active) {
   const sorted = [...list].sort((a, b) => b.date.localeCompare(a.date));
   return `<div class="content-tools"><label class="search-inline"><span class="sr-only">Buscar artículos</span>${icon('search')}<input type="search" placeholder="Buscar artículos" data-article-search></label>${chips(active)}</div>
+${active ? '' : featuredArticles(fmtDate)}
 ${articlesDraft ? pending('Artículos heredados del prototipo: revisar contenido, autoría y fechas antes de publicar.') : ''}
 <div class="cards-3" data-article-list>${sorted.map((a) => `<div data-cats="${a.categories.join(' ')}" data-text="${attr((a.title + ' ' + a.excerpt).toLowerCase())}">${articleCard(a)}</div>`).join('')}</div>
 <p class="empty" data-empty hidden>No encontramos artículos con ese criterio. <a href="${url('/contenido/')}">Ver todo el contenido</a>.</p>`;
