@@ -57,6 +57,9 @@ relacionada, para el CTA) y `body` (lista de bloques `["h2", …]`, `["p", …]`
 `Article`, los relacionados y la entrada del sitemap. Cuando los artículos estén revisados, cambie
 `articlesDraft` a `false`.
 
+En el teléfono y la tableta (menos de 1000 px), el índice («En este artículo») y los datos («Informaciones») de cada
+artículo se abren con un toque, y «Compartir» queda siempre a la vista antes del texto.
+
 ### Publicar un caso de estudio
 
 Agregue el caso en `src/data/portfolio.mjs` con `approved: true` **sólo con autorización escrita del cliente**. Los 3 casos actuales son ficticios (`demo: true`): se publican rotulados, con `noindex` y fuera del sitemap; elimínelos o reemplácelos antes de la publicación oficial.
