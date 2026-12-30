@@ -115,10 +115,9 @@ export function articlePage(a) {
   const cover = `img/articulos-portada/${a.slug}.webp`;
   const hasCover = existsSync(new URL(`../assets/${cover}`, import.meta.url));
   const body = `<article class="post">
-<div class="wrap post-top">${breadcrumbs(crumbs)}</div>
+<div class="wrap post-top"><div class="post-cover">${hasCover ? img(cover, '', 2000, 800, { lazy: false }) : `<img src="${url(`/assets/img/contenido/${a.slug}.svg`)}" alt="" width="800" height="450">`}</div></div>
 <div class="wrap post-grid">
-<header class="post-head">
-<div class="post-cover">${hasCover ? img(cover, '', 1400, 630, { lazy: false }) : `<img src="${url(`/assets/img/contenido/${a.slug}.svg`)}" alt="" width="800" height="450">`}</div>
+<header class="post-head">${breadcrumbs(crumbs)}
 <h1>${esc(a.title)}</h1>
 <p class="post-meta"><time datetime="${a.date}">${fmtDate(a.date)}</time> · ${readTime(a)} min de lectura</p>
 ${articlesDraft ? pending('Borrador heredado del prototipo: revisar contenido, autor y fecha.') : ''}</header>
