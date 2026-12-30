@@ -131,7 +131,7 @@ ${articlesDraft ? pending('Borrador heredado del prototipo: revisar contenido, a
 ${a.categories.length > 1 ? `<div><dt>Temas</dt><dd>${a.categories.slice(1).map(catLink).join('')}</dd></div>` : ''}
 <div><dt>Autor</dt><dd>${esc(a.author)}</dd></div>
 <div><dt>Lectura</dt><dd>${readTime(a)} min</dd></div>
-</dl><div class="post-share"><button type="button" data-share="${abs(path)}">${icon('link')}<span aria-live="polite">Compartir</span></button></div></aside>
+</dl><div class="post-share"><button type="button" class="btn btn-primary" data-share="${abs(path)}">${icon('link')}<span aria-live="polite">Compartir</span></button></div></aside>
 </div>
 </article>
 ${related.length ? `<section class="section section-soft post-more"><div class="wrap"><h2>Siga leyendo</h2><div class="al-list">${related.map((x) => `<div>${articleRow(x)}</div>`).join('')}</div></div></section>` : ''}`;
