@@ -44,7 +44,7 @@ const SIDE = CONTENT_TOP === 'lado';
 // así la altura no cambia y el paso de una a otra es un fundido (ver «Contenido: cambio de categoría» en main.js).
 function band(crumbs, category) {
   const layer = (on, key, inner, lead = '') => { const t = on ? ['<h1 class="hb-h">', '</h1>'] : ['<p class="hb-h" role="heading" aria-level="1">', '</p>']; return `<div class="hb-t${on ? ' on' : ''}" data-hb="${key}">${t[0]}${inner}${t[1]}${lead}</div>`; };
-  return `<section class="hero hero-page hero-band${SIDE ? ' hero-side' : ''}"><div class="wrap">${breadcrumbs(crumbs)}<div class="hb">${layer(!category, 'todo', '<span>Perspectivas</span> <span>para un futuro</span> <span>tecnológico</span>', '<p class="lead">Conocimiento, tendencias y análisis sobre inteligencia artificial, automatización, ciberseguridad e infraestructura para impulsar la evolución de los negocios.</p>')}${layer(!!category, 'cat', category ? esc(category.name) : '')}</div>${SIDE ? featuredStack(fmtDate, !!category) : ''}</div></section>`;
+  return `<section class="hero hero-page hero-band${SIDE ? ' hero-side' : ''}"><div class="wrap">${breadcrumbs(crumbs)}<div class="hb">${layer(!category, 'todo', '<span>Perspectivas</span> <span>para un futuro</span> <span>tecnológico</span>', '<p class="lead">Conocimiento, tendencias y análisis sobre inteligencia artificial, automatización, ciberseguridad e infraestructura para impulsar la evolución de los negocios.</p>')}${layer(!!category, 'cat', category ? esc(category.name) : '')}</div>${SIDE ? featuredStack(!!category) : ''}</div></section>`;
 }
 
 // Todas las páginas del listado llevan los mismos artículos; los que no son de la categoría quedan ocultos.

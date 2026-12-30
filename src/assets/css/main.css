@@ -1538,9 +1538,8 @@ kbd{font:500 .75rem var(--font);border:1px solid var(--line-strong);border-radiu
 .fa-go{display:flex;align-items:center;gap:8px;margin:14px 0 0;font-size:.92rem;font-weight:500;color:#fff}
 .fa-go .ic{width:18px;height:18px;transition:transform .25s var(--ease)}
 @media (hover:hover){.fa-card:hover .fa-go .ic{transform:translateX(4px)}.fa-stack .fa-nav button:hover{color:var(--sky-300)}}
-.fa-stack .fa-nav{justify-content:center;margin:10px 0 0;padding:0}
+.fa-stack .fa-nav{position:relative;justify-content:center;gap:16px;margin:10px 0 0;padding:0}
 .fa-stack .fa-nav button{color:#fff}
-.fa-stack .fa-nav p{color:#DCE7F5}
 @media (min-width:600px) and (max-width:999px){.fa-card{aspect-ratio:16/10}}
 @media (min-width:1000px){
 .hero-side{padding-bottom:clamp(20px,2vw,30px)}
