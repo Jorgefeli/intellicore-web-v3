@@ -117,7 +117,6 @@
         set[next].classList.remove('from-l', 'from-r'); set[next].classList.add('on');
       });
       fTxt[prev].inert = true; fTxt[next].inert = false;
-      feat.querySelectorAll('.fa-peek').forEach(function (k) { var on = (next + +k.getAttribute('data-off')) % fTxt.length; k.querySelectorAll('img').forEach(function (m, i) { m.classList.toggle('on', i === on); }); });
       fCur = next; fNum.textContent = '0' + (next + 1);
     };
     var fPlay = function () { clearInterval(fTimer); if (fAuto) fTimer = setInterval(function () { if (!fHeld && !fFocus && !d.hidden && !feat.hidden) fGo(1); }, 6000); };
@@ -140,7 +139,7 @@
   if (list) {
     var input = d.querySelector('[data-article-search]'), empty = d.querySelector('[data-empty]');
     var catNow = curCat ? curCat.getAttribute('data-cat') : '';
-    var blocks = d.querySelector('[data-ag]'), found = d.querySelector('[data-al]'), foundTitle = d.querySelector('[data-al-title]');
+    var found = d.querySelector('[data-al]'), foundTitle = d.querySelector('[data-al-title]');
     var side = d.querySelector('.hero-side'); // portada con los artículos en destaque al lado del título
     var refresh = function () {
       var t = norm(input.value.trim()), n = 0, home = !t && !catNow;
@@ -148,10 +147,8 @@
         var ok = (!catNow || el.getAttribute('data-cats').split(' ').indexOf(catNow) > -1) && (!t || norm(el.getAttribute('data-text')).indexOf(t) > -1);
         el.hidden = !ok; if (ok) n++;
       });
-      // «Todo» muestra los bloques por categoría; una categoría o una búsqueda, la lista completa
-      blocks.hidden = !home;
-      found.hidden = home || !n;
-      foundTitle.textContent = catNow ? cats.querySelector('[data-cat="' + catNow + '"]').textContent : 'Resultados';
+      found.hidden = !n;
+      foundTitle.textContent = catNow ? cats.querySelector('[data-cat="' + catNow + '"]').textContent : home ? 'Todos los artículos' : 'Resultados';
       empty.hidden = n > 0;
       if (feat) feat.hidden = side ? !!catNow : !home; // al buscar, los resultados quedan justo debajo
       return n;
@@ -175,7 +172,7 @@
         try { history.replaceState({ cat: history.state && history.state.cat || '', top: window.pageYOffset }, ''); history.pushState({ cat: cat }, '', href); } catch (err) { /* file:// */ }
       }
       d.title = link.getAttribute('data-title');
-      var parts = [hb, blocks, found, feat, empty].filter(Boolean);
+      var parts = [hb, found, feat, empty].filter(Boolean);
       parts.forEach(function (el) { el.classList.add('is-out'); });
       clearTimeout(catWait);
       catWait = setTimeout(function () {
@@ -211,13 +208,6 @@
         e.preventDefault(); showCat(a.getAttribute('data-cat'), true);
       });
       window.addEventListener('popstate', function (e) { if (e.state && typeof e.state.cat === 'string') showCat(e.state.cat, false, e.state.top); });
-      // «Ver más» de cada bloque abre su categoría desde arriba, con la misma transición
-      blocks.addEventListener('click', function (e) {
-        var a = e.target.closest('[data-go-cat]');
-        if (!a || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-        e.preventDefault(); showCat(a.getAttribute('data-go-cat'), true, 0);
-        cats.querySelector('[aria-current]').focus({ preventScroll: true });
-      });
     }
   }
 

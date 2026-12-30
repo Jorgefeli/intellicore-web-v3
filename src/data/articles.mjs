@@ -275,8 +275,7 @@ export const articles = [
   "date": "2026-11-05",
   "author": "Equipo Intellicore",
   "categories": [
-   "transformacion-digital",
-   "tecnologia-empresarial"
+   "tecnologia-y-transformacion-digital"
   ],
   "solution": "ingenieria-digital",
   "featured": false,
@@ -347,7 +346,7 @@ export const articles = [
   "author": "Equipo Intellicore",
   "categories": [
    "ingenieria-de-software",
-   "tecnologia-empresarial"
+   "tecnologia-y-transformacion-digital"
   ],
   "solution": "ingenieria-digital",
   "featured": false,
@@ -503,7 +502,7 @@ export const articles = [
   "author": "Equipo Intellicore",
   "categories": [
    "automatizacion",
-   "transformacion-digital"
+   "tecnologia-y-transformacion-digital"
   ],
   "solution": "automatizacion-inteligente",
   "featured": false,
@@ -744,7 +743,7 @@ export const articles = [
   "date": "2026-09-17",
   "author": "Equipo Intellicore",
   "categories": [
-   "tecnologia-empresarial",
+   "tecnologia-y-transformacion-digital",
    "cloud-e-infraestructura"
   ],
   "solution": "infraestructura-ti",
