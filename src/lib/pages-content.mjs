@@ -92,10 +92,13 @@ function renderBody(body) {
     if (t === 'ol') return `<ol>${v.map((x) => `<li>${esc(x)}</li>`).join('')}</ol>`;
     if (t === 'quote') return `<blockquote><p>${esc(v)}</p></blockquote>`;
     if (t === 'callout') return `<aside class="callout"><p>${esc(v)}</p></aside>`;
-    return '';
+    if (t === 'table') return `<div class="prose-table"><table><thead><tr>${v.head.map((x) => `<th scope="col">${esc(x)}</th>`).join('')}</tr></thead><tbody>${v.rows.map((f) => `<tr>${f.map((x, i) => (i ? `<td data-t="${esc(v.head[i])}">${esc(x)}</td>` : `<th scope="row">${esc(x)}</th>`)).join('')}</tr>`).join('')}</tbody></table></div>`;
+    throw new Error(`Bloque de artículo sin plantilla: ${t}`);
   }).join('');
   return { html, toc };
 }
+
+const coverTop = ['rpa-ipa-bpa-diferencias', 'ams-dtm-llave-en-mano']; // portadas que se recortan desde arriba (hay una persona)
 
 export function articlePage(a) {
   const path = `/contenido/${a.slug}/`;
@@ -106,25 +109,39 @@ export function articlePage(a) {
   const sol = solutions.find((s) => s.slug === a.solution) || products[a.solution];
   const solHref = sol ? `/soluciones/${sol.slug}/` : '/soluciones/';
   const shareUrl = encodeURIComponent(abs(path)); const shareT = encodeURIComponent(a.title);
+  // Índice numerado. «Introducción» lleva al párrafo de entrada; no se agrega si los subtítulos del artículo ya vienen numerados.
+  const numbered = toc.some(([, t]) => /^\d+\. /.test(t));
+  const index = [...(a.body[0][0] === 'h2' || numbered ? [] : [['introduccion', 'Introducción']]), ...toc.map(([id, t]) => [id, t.replace(/^\d+\. /, '')])];
+  const tocList = `<ol>${index.map(([id, t], i) => `<li><a href="#${id}"><span>${String(i + 1).padStart(2, '0')}</span>${esc(t)}</a></li>`).join('')}</ol>`;
+  const catLink = (c) => `<a href="${url(`/contenido/categoria/${c}/`)}">${esc(catName(c))}</a>`;
+  const cover = `img/articulos-portada/${a.slug}.webp`;
+  const hasCover = existsSync(new URL(`../assets/${cover}`, import.meta.url));
   const body = `<article class="post">
-<header class="post-hero"><div class="wrap narrow">${breadcrumbs(crumbs)}
-<ul class="post-cats">${a.categories.map((c) => `<li><a href="${url(`/contenido/categoria/${c}/`)}">${esc(catName(c))}</a></li>`).join('')}</ul>
-<h1>${esc(a.title)}</h1><p class="lead">${esc(a.excerpt)}</p>
-<p class="post-meta"><span>${esc(a.author)}</span> · <time datetime="${a.date}">${fmtDate(a.date)}</time> · ${readTime(a)} min de lectura</p>
+<header class="post-hero"><div class="wrap">${breadcrumbs(crumbs)}
+<h1>${esc(a.title)}</h1>
+<p class="post-meta"><time datetime="${a.date}">${fmtDate(a.date)}</time> · ${readTime(a)} min de lectura</p>
 ${articlesDraft ? pending('Borrador heredado del prototipo: revisar contenido, autor y fecha.') : ''}</div></header>
-<div class="wrap narrow"><img class="post-cover" src="${url(`/assets/img/contenido/${a.slug}.svg`)}" alt="" width="800" height="450"></div>
+<div class="post-cover${coverTop.includes(a.slug) ? ' pos-t' : ''}">${hasCover ? img(cover, '', 2000, 900, { lazy: false }) : `<img src="${url(`/assets/img/contenido/${a.slug}.svg`)}" alt="" width="800" height="450">`}</div>
 <div class="wrap post-grid">
-<aside class="post-aside">${toc.length > 1 ? `<nav class="toc" aria-label="Índice del artículo"><p>En este artículo</p><ol>${toc.map(([id, t]) => `<li><a href="#${id}">${esc(t)}</a></li>`).join('')}</ol></nav>` : ''}
-<div class="share"><p>Compartir</p><ul>
+<div class="post-index">${index.length > 1 ? `<nav class="toc" aria-label="Índice del artículo">${tocList}</nav><details class="toc toc-m"><summary>En este artículo${icon('chevron')}</summary>${tocList}</details>` : ''}</div>
+<div class="prose"><p class="post-lead" id="introduccion">${esc(a.excerpt)}</p>${html}
+<aside class="post-cta"><p class="eyebrow">${sol ? esc(sol.name) : 'Intellicore'}</p><p class="post-cta-t">¿Quiere aplicar esto en su organización?</p><p>Converse con un especialista y revisemos su caso.</p><div class="cta-actions">${btn(`/contacto/?area=${a.solution || 'otro'}`, 'Hablar con un especialista', 'light')}${btn(solHref, sol ? `Ver ${sol.name}` : 'Ver soluciones', 'link')}</div></aside>
+</div>
+<aside class="post-info" aria-label="Datos del artículo"><dl>
+<div><dt>Publicado</dt><dd><time datetime="${a.date}">${fmtDate(a.date)}</time></dd></div>
+<div><dt>Categoría</dt><dd>${catLink(cat)}</dd></div>
+${a.categories.length > 1 ? `<div><dt>Temas</dt><dd>${a.categories.slice(1).map(catLink).join('')}</dd></div>` : ''}
+<div><dt>Autor</dt><dd>${esc(a.author)}</dd></div>
+<div><dt>Lectura</dt><dd>${readTime(a)} min</dd></div>
+<div class="share"><dt>Compartir</dt><dd><ul>
 <li><a href="https://www.linkedin.com/sharing/share-offsite/?url=${shareUrl}" target="_blank" rel="noopener" aria-label="Compartir en LinkedIn">${icon('linkedin')}</a></li>
 <li><a href="https://twitter.com/intent/tweet?url=${shareUrl}&amp;text=${shareT}" target="_blank" rel="noopener" aria-label="Compartir en X"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.8 3.5h3l-6.6 7.5 7.8 9.5h-6.1l-4.8-5.8-5.5 5.8H2.6l7-7.9L2.2 3.5h6.2l4.3 5.3 5.1-5.3zm-1 15.3h1.7L7.3 5.1H5.5l11.3 13.7z"/></svg></a></li>
 <li><a href="mailto:?subject=${shareT}&amp;body=${shareUrl}" aria-label="Compartir por correo">${icon('mail')}</a></li>
-<li><button type="button" class="copy-link" data-copy="${abs(path)}" aria-label="Copiar enlace">${icon('link')}</button></li></ul></div></aside>
-<div class="prose">${html}
-<aside class="post-cta"><p class="eyebrow">${sol ? esc(sol.name) : 'Intellicore'}</p><p class="post-cta-t">¿Quiere aplicar esto en su organización?</p><p>Converse con un especialista y revisemos su caso.</p><div class="cta-actions">${btn(`/contacto/?area=${a.solution || 'otro'}`, 'Hablar con un especialista', 'light')}${btn(solHref, sol ? `Ver ${sol.name}` : 'Ver soluciones', 'link')}</div></aside>
-</div></div>
+<li><button type="button" class="copy-link" data-copy="${abs(path)}" aria-label="Copiar enlace">${icon('link')}</button></li></ul></dd></div>
+</dl></aside>
+</div>
 </article>
-${related.length ? `<section class="section section-soft"><div class="wrap">${sectionHead({ eyebrow: 'Artículos relacionados', title: 'Siga leyendo.' })}<div class="cards-3">${related.map(articleCard).join('')}</div></div></section>` : ''}`;
+${related.length ? `<section class="section section-soft post-more"><div class="wrap"><h2>Siga leyendo</h2><div class="al-list">${related.map((x) => `<div>${articleRow(x)}</div>`).join('')}</div></div></section>` : ''}`;
   const ld = { '@context': 'https://schema.org', '@type': 'Article', headline: a.title, description: a.excerpt, datePublished: a.date, dateModified: a.date, inLanguage: 'es-CL', author: { '@type': 'Organization', name: a.author }, publisher: { '@id': `${site.baseUrl}/#org` }, image: abs(`/assets/img/contenido/${a.slug}.svg`), mainEntityOfPage: abs(path), articleSection: catName(cat), keywords: a.categories.map(catName).join(', ') };
   const short = a.title.split(':')[0];
   const title = (a.title + ' | Intellicore').length <= 70 ? `${a.title} | Intellicore` : short.length + 14 <= 70 ? `${short} | Intellicore` : a.title.slice(0, 70);

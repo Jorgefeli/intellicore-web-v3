@@ -143,4 +143,4 @@ Las fotografías de las tarjetas de «Contenido» de la portada (`src/assets/img
 - modelos-ia-open-weight: https://www.pexels.com/photo/3520692/
 - hardware-pre-owned: https://www.pexels.com/photo/1148820/
 
-Las mismas fotografías, en formato horizontal, están en `src/assets/img/destacados/` para los tres artículos destacados de la página Contenido y, en formato cuadrado, en `src/assets/img/articulos-lista/` para la lista de artículos. Para cambiar esos artículos, edite la lista `featured` de `src/lib/featured.mjs`.
+Las mismas fotografías, en formato horizontal, están en `src/assets/img/destacados/` para los tres artículos destacados de la página Contenido y, en formato cuadrado, en `src/assets/img/articulos-lista/` para la lista de artículos y, en 2000 × 900, en `src/assets/img/articulos-portada/` para la portada de cada artículo. Para cambiar esos artículos, edite la lista `featured` de `src/lib/featured.mjs`.

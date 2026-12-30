@@ -31,7 +31,7 @@ const copyDir = (from, to) => { mkdirSync(to, { recursive: true }); for (const f
 const write = (p, content) => { const f = join(out, p); mkdirSync(dirname(f), { recursive: true }); writeFileSync(f, content); };
 
 // Minificación conservadora (sin dependencias).
-const minCss = (s) => s.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\s+/g, ' ').replace(/\s*([{}:;,>])\s*/g, '$1').replace(/;}/g, '}').trim();
+const minCss = (s) => s.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\s+/g, ' ').replace(/\s*([{};,>])\s*/g, '$1').replace(/:\s+/g, ':').replace(/;}/g, '}').trim();
 const minJs = (s) => s.split('\n').map((l) => l.trim()).filter((l) => l && !l.startsWith('//')).join('\n');
 
 // Recursos estáticos
