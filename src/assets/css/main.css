@@ -1523,31 +1523,37 @@ kbd{font:500 .75rem var(--font);border:1px solid var(--line-strong);border-radiu
 .hero-side .hb-t[data-hb=cat]{padding-block:clamp(14px,2.6vw,38px)}
 .hero-side .crumbs ol{justify-content:flex-start}
 .hero-side .lead{margin-inline:0;max-width:37em;text-wrap:pretty}
-.hero-side .fa{margin:clamp(28px,5vw,40px) 0 0;gap:0}
-.fa-stack{min-width:0}
+.hero-side .hb-t[data-hb=todo] .hb-h{font-size:clamp(2.2rem,.6rem + 9vw,3.6rem);line-height:1.06}
+.hero-side{overflow-x:clip}
+/* La foto ocupa toda la altura de la franja; en teléfonos y tablets, todo el ancho bajo el texto */
+.fa-stack{position:relative;min-width:0}
+.hero-side .fa{gap:0;margin:clamp(28px,5vw,40px) calc(50% - 50vw) 0}
+.hero-side:has(.fa:not([hidden])){padding-bottom:0}
 .fa-card{position:relative;isolation:isolate;aspect-ratio:1/1.02;color:#fff}
-.fa-stack .fa-pics{position:absolute;inset:0;order:0;aspect-ratio:auto;align-self:auto;min-height:0;height:100%;border-radius:14px}
-.fa-stack .fa-pics::after{content:"";grid-area:1/1;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(9,20,44,.62) 0,rgba(9,20,44,.12) 24%,rgba(9,20,44,0) 38%,rgba(9,20,44,.62) 66%,rgba(9,20,44,.9) 100%)}
+.fa-stack .fa-pics{position:absolute;inset:0;order:0;aspect-ratio:auto;align-self:auto;min-height:0;height:100%;border-radius:0}
+.fa-stack .fa-pics::after{content:"";grid-area:1/1;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(9,20,44,0) 36%,rgba(9,20,44,.62) 66%,rgba(9,20,44,.92) 100%)}
 .fa-stack .pos-r img{object-position:86% 50%}
-.fa-stack .fa-tag{position:absolute;z-index:2;left:clamp(18px,1.8vw,26px);top:clamp(16px,1.6vw,24px);margin:0;color:#fff;pointer-events:none}
-.fa-stack .fa-texts{position:absolute;z-index:2;inset:auto 0 0;padding:0 clamp(18px,1.8vw,26px) clamp(18px,1.7vw,26px);border-radius:0 0 14px 14px;pointer-events:none}
+.fa-stack .fa-texts{position:absolute;z-index:2;inset:auto 0 0;padding:0 clamp(16px,2vw,30px) clamp(20px,2vw,30px);pointer-events:none}
 .fa-stack .fa-txt{align-self:end}
 .fa-stack .fa-txt.on a{pointer-events:auto}
 .fa-stack .fa-meta{margin-bottom:8px;color:#DCE7F5}
 .fa-stack .fa-meta span,.fa-stack h3,.fa-stack h3 a:hover{color:#fff}
-.fa-go{display:flex;align-items:center;gap:8px;margin:14px 0 0;font-size:.92rem;font-weight:500;color:#fff}
+.fa-go{display:flex;align-items:center;gap:8px;min-height:44px;margin:8px 0 0;font-size:.92rem;font-weight:500;color:#fff}
 .fa-go .ic{width:18px;height:18px;transition:transform .25s var(--ease)}
-@media (hover:hover){.fa-card:hover .fa-go .ic{transform:translateX(4px)}.fa-stack .fa-nav button:hover{color:var(--sky-300)}}
-.fa-stack .fa-nav{justify-content:center;margin:10px 0 0;padding:0}
+.fa-stack .fa-nav{position:absolute;z-index:3;right:clamp(4px,1.4vw,20px);bottom:clamp(20px,2vw,30px);gap:2px;margin:0;padding:0}
 .fa-stack .fa-nav button{color:#fff}
 .fa-stack .fa-nav p{color:#DCE7F5}
+@media (hover:hover){.fa-card:hover .fa-go .ic{transform:translateX(4px)}.fa-stack .fa-nav button:hover{color:var(--sky-300)}}
 @media (min-width:600px) and (max-width:999px){.fa-card{aspect-ratio:16/10}}
 @media (min-width:1000px){
-.hero-side{padding-bottom:clamp(20px,2vw,30px)}
-.hero-side>.wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:clamp(36px,5vw,80px)}
-.hero-side .crumbs{grid-area:1/1}
-.hero-side .hb{grid-area:2/1;align-self:center;padding-bottom:clamp(20px,2.4vw,40px)}
-.hero-side .fa{grid-area:1/2/3/3;margin:0;grid-template-columns:none;align-content:start}
-.fa-card{width:clamp(360px,35vw,560px);aspect-ratio:1/.94}
+.hero-side:has(.fa:not([hidden])){padding-top:var(--hdr-space)}
+.hero-side:has(.fa:not([hidden]))>.wrap{display:grid;grid-template-columns:minmax(0,1fr) clamp(360px,36vw,580px);column-gap:clamp(32px,4vw,64px);min-height:clamp(520px,45vw,740px)}
+.hero-side:has(.fa:not([hidden])) .crumbs{grid-area:1/1;padding-top:clamp(24px,2.4vw,40px)}
+.hero-side:has(.fa:not([hidden])) .hb{grid-area:1/1;align-self:center;padding:clamp(72px,6vw,92px) 0 clamp(40px,4vw,60px)}
+.hero-side .fa{grid-area:1/2;display:block;margin:0 calc(-1*(max(0px,(100vw - var(--wrap))/2) + var(--gutter))) 0 0}
+.hero-side .fa[hidden]{display:none}
+.fa-card{height:100%;aspect-ratio:auto}
+.hero-side .hb-t[data-hb=todo] .hb-h{font-size:clamp(3.4rem,.4rem + 5vw,5.6rem)}
 }
-@media (min-width:1000px) and (max-width:1239px){.hero-side .hb-h{font-size:clamp(2.4rem,.4rem + 3.6vw,3.2rem)}}
+/* En pantallas anchas el texto y las flechas de la foto quedan dentro del margen de la página */
+@media (min-width:1000px){.fa-stack{--in:calc(max(0px,(100vw - var(--wrap))/2) + var(--gutter))}.fa-stack .fa-texts{padding-right:var(--in)}.fa-stack .fa-nav{right:calc(var(--in) - 10px)}}

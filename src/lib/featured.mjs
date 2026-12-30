@@ -32,7 +32,7 @@ export function featuredStack(fmtDate, hidden = false) {
   const photo = (a, i) => { const [p, w, h] = src(a); return `<img src="${url(`/assets/${p.startsWith('img/') ? p : `img/${p}`}`)}" alt="" width="${w}" height="${h}" decoding="async"${hidden ? ' loading="lazy"' : i ? '' : ' fetchpriority="high"'}>`; };
   const text = (a, i) => `<article class="fa-txt${i ? '' : ' on'}"${i ? ' inert' : ''}><p class="fa-meta"><span>${esc(catName(a.categories[0]))}</span> <time datetime="${a.date}">${fmtDate(a.date)}</time></p><h3><a href="${url(`/contenido/${a.slug}/`)}">${esc(a.title)}</a></h3><p class="fa-go" aria-hidden="true">Leer artículo ${icon('arrow')}</p></article>`;
   const pic = (a, i) => `<a class="fa-pic${i ? '' : ' on'}${focusRight.includes(a.slug) ? ' pos-r' : ''}" href="${url(`/contenido/${a.slug}/`)}" tabindex="-1" aria-hidden="true">${photo(a, i)}</a>`;
-  return `<section class="fa fa-stack" data-featured aria-label="Artículos en destaque"${hidden ? ' hidden' : ''}>
-<div class="fa-card"><div class="fa-pics">${list.map(pic).join('')}</div><h2 class="eyebrow fa-tag">En destaque</h2><div class="fa-texts">${list.map(text).join('')}</div></div>
+  return `<section class="fa fa-stack" data-featured aria-label="Artículos destacados"${hidden ? ' hidden' : ''}><h2 class="sr-only">Artículos destacados</h2>
+<div class="fa-card"><div class="fa-pics">${list.map(pic).join('')}</div><div class="fa-texts">${list.map(text).join('')}</div></div>
 <div class="fa-nav"><button type="button" data-dir="-1" aria-label="Artículo anterior">${icon('arrow')}</button><p><span class="sr-only">Artículo </span><span data-fa-n>01</span> / ${pad(list.length)}</p><button type="button" data-dir="1" aria-label="Artículo siguiente">${icon('arrow')}</button></div></section>`;
 }
