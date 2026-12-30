@@ -1560,6 +1560,10 @@ kbd{font:500 .75rem var(--font);border:1px solid var(--line-strong);border-radiu
 .post-head .post-meta a:hover{color:var(--blue-600)}
 .post-head h1{margin:clamp(14px,1.7vw,24px) auto 0;max-width:1080px;font-size:clamp(1.9rem,1.25rem + 2.7vw,3.5rem);line-height:1.12;letter-spacing:-.02em;text-wrap:balance}
 .post-head .post-sum{margin:clamp(14px,1.6vw,22px) auto 0;max-width:600px;font-size:clamp(1rem,.95rem + .25vw,1.12rem);line-height:1.6;color:var(--ink-700);text-wrap:balance}
+@media (min-width:820px){ /* título y resumen: dos líneas cada uno en todos los artículos */
+.post-head h1{max-width:22.4em;font-size:min(4.05vw,3.5rem)}
+.post-head .post-sum{max-width:51em;font-size:clamp(.95rem,.7rem + .5vw,1.12rem)}
+}
 .post-share{display:flex;max-width:700px;margin:clamp(24px,2.8vw,40px) auto 0;padding:8px 0 clamp(14px,1.6vw,24px);border-top:1px solid var(--line)}
 .post-share button{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 4px;border:0;background:none;font:inherit;font-size:.95rem;color:var(--navy-800);cursor:pointer}
 .post-share button:hover{color:var(--blue-600)}
