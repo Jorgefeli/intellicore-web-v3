@@ -324,6 +324,7 @@
   if (news) {
     var track = news.querySelector('.nw-track'), arrows = news.querySelectorAll('.nw-nav button');
     var newsState = function () {
+      if (!arrows.length) return;
       arrows[0].disabled = track.scrollLeft < 8;
       arrows[1].disabled = track.scrollLeft > track.scrollWidth - track.clientWidth - 8;
     };
@@ -336,6 +337,33 @@
     track.addEventListener('scroll', newsState, { passive: true });
     window.addEventListener('resize', newsState);
     newsState();
+    // Sin flechas: se arrastra con el mouse y, al soltar, se acomoda en la tarjeta más cercana hacia ese lado
+    if (!arrows.length) {
+      var from = null, start = 0, moved = false, back;
+      track.classList.add('drag');
+      track.addEventListener('dragstart', function (e) { e.preventDefault(); });
+      track.addEventListener('pointerdown', function (e) {
+        moved = false;
+        if (e.pointerType !== 'mouse' || e.button !== 0) return;
+        clearTimeout(back); from = e.clientX; start = track.scrollLeft;
+      });
+      window.addEventListener('pointermove', function (e) {
+        if (from === null) return;
+        if (!moved && Math.abs(e.clientX - from) < 6) return;
+        moved = true; track.classList.add('dragging'); track.scrollLeft = start - (e.clientX - from);
+      });
+      var drop = function () {
+        if (from === null) return;
+        from = null;
+        if (!moved) return;
+        var li = track.children, step = li[1].offsetLeft - li[0].offsetLeft, pos = track.scrollLeft / step;
+        track.scrollTo({ left: step * (track.scrollLeft > start ? Math.ceil(pos - 0.15) : Math.floor(pos + 0.15)), behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' });
+        back = setTimeout(function () { track.classList.remove('dragging'); }, 600);
+      };
+      window.addEventListener('pointerup', drop);
+      window.addEventListener('pointercancel', drop);
+      track.addEventListener('click', function (e) { if (moved) { e.preventDefault(); moved = false; } }, true);
+    }
   }
 
   // Portada: los logos de clientes se relevan por grupos; se detiene con el cursor encima o fuera de la vista
