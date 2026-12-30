@@ -2,7 +2,7 @@ import { existsSync } from 'node:fs';
 import { site, categories } from '../data/site.mjs';
 import { solutions, products } from '../data/solutions.mjs';
 import { articles, articlesDraft } from '../data/articles.mjs';
-import { featured, featuredArticles } from './featured.mjs';
+import { featured, featuredArticles, featuredStack } from './featured.mjs';
 import { esc, attr, url, icon, btn, img, pending, sectionHead, breadcrumbs, breadcrumbLd, closingPanel, layout, abs } from './html.mjs';
 
 export const catName = (slug) => categories.find((c) => c.slug === slug)?.name || slug;
@@ -35,11 +35,16 @@ function chips(active) {
   return `<ul class="chips chips-cat">${all}${categories.map((c) => `<li><a href="${url(`/contenido/categoria/${c.slug}/`)}"${active === c.slug ? ' aria-current="page"' : ''} data-cat="${c.slug}" data-title="${attr(catTitle(c))}">${esc(c.name)}</a></li>`).join('')}</ul>`;
 }
 
+// Portada de Contenido: 'lado' = título a la izquierda y artículos en destaque a la derecha (prueba del 30/12);
+// 'centrada' = título centrado y los artículos en destaque debajo de las categorías, como estaba antes.
+const CONTENT_TOP = 'lado';
+const SIDE = CONTENT_TOP === 'lado';
+
 // Franja superior de «Todo» y de las categorías. Las dos versiones del texto ocupan el mismo espacio:
 // así la altura no cambia y el paso de una a otra es un fundido (ver «Contenido: cambio de categoría» en main.js).
 function band(crumbs, category) {
   const layer = (on, key, inner, lead = '') => { const t = on ? ['<h1 class="hb-h">', '</h1>'] : ['<p class="hb-h" role="heading" aria-level="1">', '</p>']; return `<div class="hb-t${on ? ' on' : ''}" data-hb="${key}">${t[0]}${inner}${t[1]}${lead}</div>`; };
-  return `<section class="hero hero-page hero-band"><div class="wrap">${breadcrumbs(crumbs)}<div class="hb">${layer(!category, 'todo', '<span>Perspectivas para un</span> <span>futuro tecnológico</span>', '<p class="lead">Conocimiento, tendencias y análisis sobre inteligencia artificial, automatización, ciberseguridad e infraestructura para impulsar la evolución de los negocios.</p>')}${layer(!!category, 'cat', category ? esc(category.name) : '')}</div></div></section>`;
+  return `<section class="hero hero-page hero-band${SIDE ? ' hero-side' : ''}"><div class="wrap">${breadcrumbs(crumbs)}<div class="hb">${layer(!category, 'todo', '<span>Perspectivas para un</span> <span>futuro tecnológico</span>', '<p class="lead">Conocimiento, tendencias y análisis sobre inteligencia artificial, automatización, ciberseguridad e infraestructura para impulsar la evolución de los negocios.</p>')}${layer(!!category, 'cat', category ? esc(category.name) : '')}</div>${SIDE ? featuredStack(fmtDate, !!category) : ''}</div></section>`;
 }
 
 // Todas las páginas del listado llevan los mismos artículos; los que no son de la categoría quedan ocultos.
@@ -65,7 +70,7 @@ function categoryBlocks(sorted) {
 function listing(active) {
   const sorted = [...articles].sort((a, b) => b.date.localeCompare(a.date));
   return `<div class="content-tools"><label class="search-inline"><span class="sr-only">Buscar artículos</span>${icon('search')}<input type="search" placeholder="Buscar artículos" data-article-search></label>${chips(active)}</div>
-${featuredArticles(fmtDate, !!active)}
+${SIDE ? '' : featuredArticles(fmtDate, !!active)}
 ${articlesDraft ? pending('Artículos heredados del prototipo: revisar contenido, autoría y fechas antes de publicar.') : ''}
 <div class="ag" data-ag${active ? ' hidden' : ''}>
 ${categoryBlocks(sorted)}

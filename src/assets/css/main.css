@@ -1514,3 +1514,47 @@ kbd{font:500 .75rem var(--font);border:1px solid var(--line-strong);border-radiu
 .al-more:hover{color:var(--blue-600)}
 @media (min-width:1000px){.al-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px clamp(24px,3vw,44px)}.al-row{grid-template-columns:clamp(140px,12.6vw,182px) minmax(0,1fr);gap:clamp(20px,2.2vw,32px)}}
 @media (prefers-reduced-motion:no-preference){.al-pic img{transition:transform .6s cubic-bezier(.2,.7,.2,1)}.al-row:hover img{transform:scale(1.04)}}
+
+/* v5 · Contenido, prueba: título a la izquierda y artículos en destaque a la derecha, en tarjetas apiladas (CONTENT_TOP en pages-content.mjs) */
+.hero-side{text-align:left;background:
+  radial-gradient(calc(46%*var(--lx)) calc(90%*var(--ly)) at 101% 106%,rgba(112,176,228,.85),rgba(82,146,206,.56) 32%,rgba(58,112,174,.26) 62%,rgba(44,92,152,.07) 86%,rgba(40,85,145,0)),
+  radial-gradient(calc(36%*var(--lx)) calc(70%*var(--ly)) at 96% 0,rgba(134,192,236,.62),rgba(98,160,216,.4) 32%,rgba(64,120,182,.18) 62%,rgba(46,94,154,.05) 86%,rgba(40,85,145,0)),
+  radial-gradient(38% 40% at 0 112%,rgba(112,174,226,.6),rgba(74,132,190,.3) 45%,rgba(50,100,160,.08) 80%,rgba(40,85,145,0)),
+  linear-gradient(150deg,#142D5B 0,#0F2145 42%,#122B55 64%,#1F4679 100%)}
+.hero-side.is-sizing{overflow:hidden;transition:height .5s cubic-bezier(.4,0,.2,1)}
+.hero-side .crumbs ol{justify-content:flex-start}
+.hero-side .lead{margin-inline:0;max-width:37em;text-wrap:pretty}
+.hero-side .fa{margin:clamp(28px,5vw,40px) 0 0;gap:0}
+.fa-stack{min-width:0}
+.fa-card{position:relative;isolation:isolate;margin-left:36px;aspect-ratio:1/1.02;color:#fff}
+.fa-stack .fa-pics{position:absolute;inset:0;order:0;aspect-ratio:auto;align-self:auto;min-height:0;height:100%;border-radius:14px}
+.fa-stack .fa-pics::after{content:"";grid-area:1/1;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(9,20,44,.62) 0,rgba(9,20,44,.12) 24%,rgba(9,20,44,0) 38%,rgba(9,20,44,.62) 66%,rgba(9,20,44,.9) 100%)}
+.fa-peek{position:absolute;z-index:-1;left:-18px;top:8%;bottom:8%;width:50%;border-radius:12px;overflow:hidden;background:var(--navy-800)}
+.fa-peek-2{z-index:-2;left:-34px;top:16%;bottom:16%}
+.fa-peek img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:0 50%;opacity:0}
+.fa-peek img.on{opacity:.95}
+.fa-peek-2 img.on{opacity:.7}
+.fa-stack .pos-r img{object-position:86% 50%}
+.fa-stack .fa-tag{position:absolute;z-index:2;left:clamp(18px,1.8vw,26px);top:clamp(16px,1.6vw,24px);margin:0;color:#fff;pointer-events:none}
+.fa-stack .fa-texts{position:absolute;z-index:2;inset:auto 0 0;padding:0 clamp(18px,1.8vw,26px) clamp(18px,1.7vw,26px);border-radius:0 0 14px 14px;pointer-events:none}
+.fa-stack .fa-txt{align-self:end}
+.fa-stack .fa-txt.on a{pointer-events:auto}
+.fa-stack .fa-meta{margin-bottom:8px;color:#DCE7F5}
+.fa-stack .fa-meta span,.fa-stack h3,.fa-stack h3 a:hover{color:#fff}
+.fa-go{display:flex;align-items:center;gap:8px;margin:14px 0 0;font-size:.92rem;font-weight:500;color:#fff}
+.fa-go .ic{width:18px;height:18px;transition:transform .25s var(--ease)}
+@media (hover:hover){.fa-card:hover .fa-go .ic{transform:translateX(4px)}.fa-stack .fa-nav button:hover{color:var(--sky-300)}}
+.fa-stack .fa-nav{justify-content:center;margin:10px 0 0 36px;padding:0}
+.fa-stack .fa-nav button{color:#fff}
+.fa-stack .fa-nav p{color:#DCE7F5}
+@media (min-width:600px) and (max-width:999px){.fa-card{aspect-ratio:16/10}}
+@media (min-width:1000px){
+.hero-side{padding-bottom:clamp(20px,2vw,30px)}
+.hero-side>.wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:clamp(36px,5vw,80px)}
+.hero-side .crumbs{grid-area:1/1}
+.hero-side .hb{grid-area:2/1;align-self:center;padding-bottom:clamp(20px,2.4vw,40px)}
+.hero-side .fa{grid-area:1/2/3/3;margin:0;grid-template-columns:none;align-content:start}
+.fa-card{width:clamp(340px,33vw,520px);aspect-ratio:1/.98}
+}
+@media (min-width:1000px) and (max-width:1239px){.hero-side .hb-h{font-size:clamp(2.4rem,.4rem + 3.6vw,3.2rem)}}
+@media (prefers-reduced-motion:no-preference){.fa-peek img{transition:opacity .9s ease}}
