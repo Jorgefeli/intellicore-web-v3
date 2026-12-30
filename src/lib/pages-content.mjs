@@ -136,7 +136,7 @@ ${a.categories.length > 1 ? `<div><dt>Temas</dt><dd>${a.categories.slice(1).map(
 </dl><div class="post-share"><button type="button" data-share="${abs(path)}">${icon('link')}<span aria-live="polite">Compartir</span></button></div></aside>
 </div>
 </article>
-${newsSection(' post-more', { title: 'Siga leyendo', label: 'Otros artículos', list: related })}`;
+${newsSection(' section-soft post-more', { title: 'Siga leyendo', label: 'Otros artículos', list: related })}`;
   const ld = { '@context': 'https://schema.org', '@type': 'Article', headline: a.title, description: a.excerpt, datePublished: a.date, dateModified: a.date, inLanguage: 'es-CL', author: { '@type': 'Organization', name: a.author }, publisher: { '@id': `${site.baseUrl}/#org` }, image: abs(`/assets/img/contenido/${a.slug}.svg`), mainEntityOfPage: abs(path), articleSection: catName(cat), keywords: a.categories.map(catName).join(', ') };
   const short = a.title.split(':')[0];
   const title = (a.title + ' | Intellicore').length <= 70 ? `${a.title} | Intellicore` : short.length + 14 <= 70 ? `${short} | Intellicore` : a.title.slice(0, 70);

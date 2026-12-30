@@ -1575,7 +1575,6 @@ kbd{font:500 .75rem var(--font);border:1px solid var(--line-strong);border-radiu
 .post-share .ic{width:18px;height:18px}
 .post-cta{text-align:center}
 .post-cta .cta-actions{justify-content:center}
-.post-more{padding-top:0}
 .post-share button:hover{color:var(--blue-600)}
 .post-grid{display:block;padding-top:clamp(22px,3.2vw,48px);padding-bottom:clamp(44px,5vw,80px)}
 .post-index{margin-top:24px}
