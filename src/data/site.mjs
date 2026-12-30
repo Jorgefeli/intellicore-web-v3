@@ -118,8 +118,7 @@ export const categories = [
   { slug: 'ciberseguridad', name: 'Ciberseguridad' },
   { slug: 'cloud-e-infraestructura', name: 'Cloud e Infraestructura' },
   { slug: 'ingenieria-de-software', name: 'Ingeniería de Software' },
-  { slug: 'tecnologia-empresarial', name: 'Tecnología Empresarial' },
-  { slug: 'transformacion-digital', name: 'Transformación Digital' },
+  { slug: 'tecnologia-y-transformacion-digital', name: 'Tecnología y Transformación Digital' },
 ];
 
 export const interestAreas = [

@@ -1,6 +1,6 @@
 # Intellicore · sitio web v5
 
-> La v5 parte de una copia exacta de la v4 (28/12/2026). La v4 queda intacta en `intellicore-web-v4/` y en la rama `main` del repositorio `intellicore-web-v3`.
+> La v5 parte de una copia exacta de la v4 (28/12/2026). La v4 queda intacta en `intellicore-web-v4/` y en el commit `93fcb2f` de este repositorio.
 
 Sitio corporativo de Intellicore (intellicore.cl): **sitio estático multipágina** generado por un script Node sin
 dependencias, con un **endpoint PHP** para el formulario de contacto. Pensado para el hosting actual
@@ -129,7 +129,7 @@ Fotografías de los casos de demostración (`src/assets/img/casos/`), de Pexels:
 - cybersoc-xdr-banca: https://www.pexels.com/photo/a-man-looking-at-a-computer-screen-with-data-6963944/
 - automatizacion-ia-mineria: https://www.pexels.com/photo/massive-mining-truck-in-open-pit-quarry-33774180/
 
-Las fotografías de las tarjetas de «Contenido» de la portada (`src/assets/img/articulos/`) también son de Pexels (misma licencia) y son ilustrativas:
+Las fotografías de las tarjetas de «Contenido» de la portada y de «Siga leyendo» en los artículos (`src/assets/img/articulos/`, 720 × 936, una por artículo) también son de Pexels (misma licencia) y son ilustrativas:
 
 - agentes-ia-en-su-infraestructura: https://www.pexels.com/photo/8386440/
 - devsense-desarrollo-autonomo: https://www.pexels.com/photo/546819/
@@ -143,4 +143,4 @@ Las fotografías de las tarjetas de «Contenido» de la portada (`src/assets/img
 - modelos-ia-open-weight: https://www.pexels.com/photo/3520692/
 - hardware-pre-owned: https://www.pexels.com/photo/1148820/
 
-Las mismas fotografías, en formato horizontal, están en `src/assets/img/destacados/` para los tres artículos destacados de la página Contenido y, en formato cuadrado, en `src/assets/img/articulos-lista/` para la lista de artículos. Para cambiar esos artículos, edite la lista `featured` de `src/lib/featured.mjs`.
+Las mismas fotografías, en formato horizontal, están en `src/assets/img/destacados/` para los tres artículos destacados de la página Contenido y, en formato cuadrado, en `src/assets/img/articulos-lista/` para la lista de artículos y, en 2000 × 800, en `src/assets/img/articulos-portada/` para la portada de cada artículo. Para cambiar esos artículos, edite la lista `featured` de `src/lib/featured.mjs`.
