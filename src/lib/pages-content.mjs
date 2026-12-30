@@ -98,8 +98,6 @@ function renderBody(body) {
   return { html, toc };
 }
 
-const coverTop = ['rpa-ipa-bpa-diferencias', 'ams-dtm-llave-en-mano']; // portadas que se recortan desde arriba (hay una persona)
-
 export function articlePage(a) {
   const path = `/contenido/${a.slug}/`;
   const cat = a.categories[0];
@@ -117,12 +115,13 @@ export function articlePage(a) {
   const cover = `img/articulos-portada/${a.slug}.webp`;
   const hasCover = existsSync(new URL(`../assets/${cover}`, import.meta.url));
   const body = `<article class="post">
-<header class="post-hero"><div class="wrap">${breadcrumbs(crumbs)}
+<div class="wrap post-top">${breadcrumbs(crumbs)}</div>
+<div class="wrap post-grid">
+<header class="post-head">
+<div class="post-cover">${hasCover ? img(cover, '', 1400, 630, { lazy: false }) : `<img src="${url(`/assets/img/contenido/${a.slug}.svg`)}" alt="" width="800" height="450">`}</div>
 <h1>${esc(a.title)}</h1>
 <p class="post-meta"><time datetime="${a.date}">${fmtDate(a.date)}</time> · ${readTime(a)} min de lectura</p>
-${articlesDraft ? pending('Borrador heredado del prototipo: revisar contenido, autor y fecha.') : ''}</div></header>
-<div class="post-cover${coverTop.includes(a.slug) ? ' pos-t' : ''}">${hasCover ? img(cover, '', 2000, 900, { lazy: false }) : `<img src="${url(`/assets/img/contenido/${a.slug}.svg`)}" alt="" width="800" height="450">`}</div>
-<div class="wrap post-grid">
+${articlesDraft ? pending('Borrador heredado del prototipo: revisar contenido, autor y fecha.') : ''}</header>
 <div class="post-index">${index.length > 1 ? `<nav class="toc" aria-label="Índice del artículo">${tocList}</nav><details class="toc toc-m"><summary>En este artículo${icon('chevron')}</summary>${tocList}</details>` : ''}</div>
 <div class="prose"><p class="post-lead" id="introduccion">${esc(a.excerpt)}</p>${html}
 <aside class="post-cta"><p class="eyebrow">${sol ? esc(sol.name) : 'Intellicore'}</p><p class="post-cta-t">¿Quiere aplicar esto en su organización?</p><p>Converse con un especialista y revisemos su caso.</p><div class="cta-actions">${btn(`/contacto/?area=${a.solution || 'otro'}`, 'Hablar con un especialista', 'light')}${btn(solHref, sol ? `Ver ${sol.name}` : 'Ver soluciones', 'link')}</div></aside>

@@ -55,9 +55,9 @@
   if (dlg) dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
   d.addEventListener('keydown', function (e) { var o = d.querySelector('[data-search-open]'); if ((e.metaKey || e.ctrlKey) && e.key === 'k' && dlg && o) { e.preventDefault(); o.click(); } });
 
-  // Subnavegación e índice del artículo: resaltar la sección visible
+  // Subnavegación: resaltar la sección visible
   if ('IntersectionObserver' in window) {
-    var navLinks = d.querySelectorAll('.subnav a, .toc a');
+    var navLinks = d.querySelectorAll('.subnav a');
     if (navLinks.length) {
       var map = {};
       navLinks.forEach(function (a) { var id = a.getAttribute('href').slice(1); var el = d.getElementById(id); if (el) (map[id] = map[id] || []).push(a); });
