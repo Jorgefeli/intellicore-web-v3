@@ -98,6 +98,7 @@ function renderBody(body) {
   return { html, toc };
 }
 
+const coverTop = ['rpa-ipa-bpa-diferencias', 'ams-dtm-llave-en-mano']; // fotos que se encuadran desde arriba (hay una persona)
 const longDate = (d) => new Date(`${d}T12:00:00Z`).toLocaleDateString('es-CL', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 
 export function articlePage(a) {
@@ -116,12 +117,11 @@ export function articlePage(a) {
   const cover = `img/articulos-portada/${a.slug}.webp`;
   const hasCover = existsSync(new URL(`../assets/${cover}`, import.meta.url));
   const body = `<article class="post">
-<header class="post-head"><div class="post-bg">${hasCover ? img(cover, '', 2000, 800, { lazy: false }) : `<img src="${url(`/assets/img/contenido/${a.slug}.svg`)}" alt="" width="800" height="450">`}</div><div class="wrap">
+<header class="post-head"><div class="post-bg${coverTop.includes(a.slug) ? ' pos-t' : ''}">${hasCover ? img(cover, '', 2000, 800, { lazy: false }) : `<img src="${url(`/assets/img/contenido/${a.slug}.svg`)}" alt="" width="800" height="450">`}</div><div class="wrap">
 <p class="post-meta"><time datetime="${a.date}">${longDate(a.date)}</time>${catLink(cat)}</p>
 <h1>${esc(a.title)}</h1>
 <p class="post-sum">${esc(a.excerpt).replace(/SD-WAN/g, 'SD-&#8288;WAN')}</p>
-${articlesDraft ? pending('Borrador heredado del prototipo: revisar contenido, autor y fecha.') : ''}
-<div class="post-share"><button type="button" data-share="${abs(path)}">${icon('link')}<span aria-live="polite">Compartir</span></button></div></div></header>
+${articlesDraft ? pending('Borrador heredado del prototipo: revisar contenido, autor y fecha.') : ''}</div></header>
 <div class="wrap post-grid">
 <div class="post-index">${index.length > 1 ? `<nav class="toc" aria-label="Índice del artículo">${tocList}</nav><details class="toc toc-m"><summary>En este artículo${icon('chevron')}</summary>${tocList}</details>` : ''}</div>
 <div class="prose">${html.replace(/^<p>/, '<p class="post-lead" id="introduccion">').replace(/SD-WAN/g, 'SD-&#8288;WAN')}
@@ -131,7 +131,7 @@ ${articlesDraft ? pending('Borrador heredado del prototipo: revisar contenido, a
 ${a.categories.length > 1 ? `<div><dt>Temas</dt><dd>${a.categories.slice(1).map(catLink).join('')}</dd></div>` : ''}
 <div><dt>Autor</dt><dd>${esc(a.author)}</dd></div>
 <div><dt>Lectura</dt><dd>${readTime(a)} min</dd></div>
-</dl></aside>
+</dl><div class="post-share"><button type="button" data-share="${abs(path)}">${icon('link')}<span aria-live="polite">Compartir</span></button></div></aside>
 </div>
 </article>
 ${related.length ? `<section class="section section-soft post-more"><div class="wrap"><h2>Siga leyendo</h2><div class="al-list">${related.map((x) => `<div>${articleRow(x)}</div>`).join('')}</div></div></section>` : ''}`;
