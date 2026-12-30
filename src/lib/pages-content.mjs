@@ -116,16 +116,15 @@ export function articlePage(a) {
   const cover = `img/articulos-portada/${a.slug}.webp`;
   const hasCover = existsSync(new URL(`../assets/${cover}`, import.meta.url));
   const body = `<article class="post">
-<header class="wrap post-head">
+<header class="post-head"><div class="post-bg">${hasCover ? img(cover, '', 2000, 800, { lazy: false }) : `<img src="${url(`/assets/img/contenido/${a.slug}.svg`)}" alt="" width="800" height="450">`}</div><div class="wrap">
 <p class="post-meta"><time datetime="${a.date}">${longDate(a.date)}</time>${catLink(cat)}</p>
 <h1>${esc(a.title)}</h1>
 <p class="post-sum">${esc(a.excerpt).replace(/SD-WAN/g, 'SD-&#8288;WAN')}</p>
 ${articlesDraft ? pending('Borrador heredado del prototipo: revisar contenido, autor y fecha.') : ''}
-<div class="post-share"><button type="button" data-share="${abs(path)}">${icon('link')}<span aria-live="polite">Compartir</span></button></div></header>
-<div class="wrap"><div class="post-cover">${hasCover ? img(cover, '', 2000, 800, { lazy: false }) : `<img src="${url(`/assets/img/contenido/${a.slug}.svg`)}" alt="" width="800" height="450">`}</div></div>
+<div class="post-share"><button type="button" data-share="${abs(path)}">${icon('link')}<span aria-live="polite">Compartir</span></button></div></div></header>
 <div class="wrap post-grid">
 <div class="post-index">${index.length > 1 ? `<nav class="toc" aria-label="Índice del artículo">${tocList}</nav><details class="toc toc-m"><summary>En este artículo${icon('chevron')}</summary>${tocList}</details>` : ''}</div>
-<div class="prose">${html.replace(/^<p>/, '<p class="post-lead" id="introduccion">')}
+<div class="prose">${html.replace(/^<p>/, '<p class="post-lead" id="introduccion">').replace(/SD-WAN/g, 'SD-&#8288;WAN')}
 <aside class="post-cta"><p class="eyebrow">${sol ? esc(sol.name) : 'Intellicore'}</p><p class="post-cta-t">¿Quiere aplicar esto en su organización?</p><p>Converse con un especialista y revisemos su caso.</p><div class="cta-actions">${btn(`/contacto/?area=${a.solution || 'otro'}`, 'Hablar con un especialista', 'light')}${btn(solHref, sol ? `Ver ${sol.name}` : 'Ver soluciones', 'link')}</div></aside>
 </div>
 <aside class="post-info" aria-label="Datos del artículo"><dl>
