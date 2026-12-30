@@ -116,6 +116,11 @@ export function articlePage(a) {
   const index = [...(a.body[0][0] === 'h2' || numbered ? [] : [['introduccion', 'Introducción']]), ...toc.map(([id, t]) => [id, t.replace(/^\d+\. /, '')])];
   const tocList = `<ol>${index.map(([id, t], i) => `<li><a href="#${id}"><span>${String(i + 1).padStart(2, '0')}</span>${esc(t)}</a></li>`).join('')}</ol>`;
   const catLink = (c) => `<a href="${url(`/contenido/categoria/${c}/`)}">${esc(catName(c))}</a>`;
+  const info = `<dl>
+${a.categories.length > 1 ? `<div><dt>Temas</dt><dd>${a.categories.slice(1).map(catLink).join('')}</dd></div>` : ''}
+<div><dt>Autor</dt><dd>${esc(a.author)}</dd></div>
+<div><dt>Lectura</dt><dd>${readTime(a)} min</dd></div>
+</dl><div class="post-share"><button type="button" data-share="${abs(path)}">${icon('link')}<span aria-live="polite">Compartir</span></button></div>`;
   const cover = `img/articulos-portada/${a.slug}.webp`;
   const hasCover = existsSync(new URL(`../assets/${cover}`, import.meta.url));
   const body = `<article class="post">
@@ -126,11 +131,7 @@ export function articlePage(a) {
 ${articlesDraft ? pending('Borrador heredado del prototipo: revisar contenido, autor y fecha.') : ''}</div></header>
 <div class="wrap post-grid">
 <div class="post-index">${index.length > 1 ? `<nav class="toc" aria-label="Índice del artículo">${tocList}</nav><details class="toc toc-m"><summary>En este artículo${icon('chevron')}</summary>${tocList}</details>` : ''}</div>
-<aside class="post-info" aria-label="Datos del artículo"><dl>
-${a.categories.length > 1 ? `<div><dt>Temas</dt><dd>${a.categories.slice(1).map(catLink).join('')}</dd></div>` : ''}
-<div><dt>Autor</dt><dd>${esc(a.author)}</dd></div>
-<div><dt>Lectura</dt><dd>${readTime(a)} min</dd></div>
-</dl><div class="post-share"><button type="button" data-share="${abs(path)}">${icon('link')}<span aria-live="polite">Compartir</span></button></div></aside>
+<aside class="post-info" aria-label="Datos del artículo"><div class="info-d">${info}</div><details class="toc-m info-m"><summary>Informaciones${icon('chevron')}</summary>${info}</details></aside>
 <div class="prose">${html.replace(/^<p>/, '<p class="post-lead" id="introduccion">').replace(/SD-WAN/g, 'SD-&#8288;WAN')}
 <aside class="post-cta"><p class="eyebrow">${sol ? esc(sol.name) : 'Intellicore'}</p><p class="post-cta-t">¿Quiere aplicar esto en su organización?</p><p>Converse con un especialista y revisemos su caso.</p><div class="cta-actions">${btn(`/contacto/?area=${a.solution || 'otro'}`, 'Hablar con un especialista', 'light')}${btn(solHref, sol ? `Ver ${sol.name}` : 'Ver soluciones', 'link')}</div></aside>
 </div>
