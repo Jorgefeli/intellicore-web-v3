@@ -129,7 +129,7 @@ Fotografías de los casos de demostración (`src/assets/img/casos/`), de Pexels:
 - cybersoc-xdr-banca: https://www.pexels.com/photo/a-man-looking-at-a-computer-screen-with-data-6963944/
 - automatizacion-ia-mineria: https://www.pexels.com/photo/massive-mining-truck-in-open-pit-quarry-33774180/
 
-Las fotografías de las tarjetas de «Contenido» de la portada (`src/assets/img/articulos/`) también son de Pexels (misma licencia) y son ilustrativas:
+Las fotografías de las tarjetas de «Contenido» de la portada y de «Siga leyendo» en los artículos (`src/assets/img/articulos/`, 720 × 936, una por artículo) también son de Pexels (misma licencia) y son ilustrativas:
 
 - agentes-ia-en-su-infraestructura: https://www.pexels.com/photo/8386440/
 - devsense-desarrollo-autonomo: https://www.pexels.com/photo/546819/

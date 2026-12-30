@@ -4,6 +4,7 @@ import { solutions, products } from '../data/solutions.mjs';
 import { articles, articlesDraft } from '../data/articles.mjs';
 import { featuredArticles, featuredStack } from './featured.mjs';
 import { esc, attr, url, icon, btn, img, pending, sectionHead, breadcrumbs, breadcrumbLd, closingPanel, layout, abs } from './html.mjs';
+import { newsSection } from './home-news.mjs';
 
 export const catName = (slug) => categories.find((c) => c.slug === slug)?.name || slug;
 const months = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sept', 'oct', 'nov', 'dic'];
@@ -105,8 +106,9 @@ export function articlePage(a) {
   const path = `/contenido/${a.slug}/`;
   const cat = a.categories[0];
   const crumbs = [['Inicio', '/'], ['Contenido', '/contenido/'], [catName(cat), `/contenido/categoria/${cat}/`], [a.title, path]];
-  const { html, toc } = renderBody(a.body);
-  const related = articles.filter((x) => x.slug !== a.slug).map((x) => [x, x.categories.filter((c) => a.categories.includes(c)).length + (x.solution === a.solution ? 1 : 0)]).filter(([, n]) => n > 0).sort((x, y) => y[1] - x[1] || y[0].date.localeCompare(x[0].date)).slice(0, 3).map(([x]) => x);
+  // El recuadro gris que cierra algunos artículos no se muestra: lo reemplaza el recuadro azul de contacto.
+  const { html, toc } = renderBody(a.body.at(-1)[0] === 'callout' ? a.body.slice(0, -1) : a.body);
+  const related = articles.filter((x) => x.slug !== a.slug).map((x) => [x, x.categories.filter((c) => a.categories.includes(c)).length + (x.solution === a.solution ? 1 : 0)]).sort((x, y) => y[1] - x[1] || y[0].date.localeCompare(x[0].date)).map(([x]) => x); // primero los más cercanos al tema
   const sol = solutions.find((s) => s.slug === a.solution) || products[a.solution];
   const solHref = sol ? `/soluciones/${sol.slug}/` : '/soluciones/';
   // Índice numerado. «Introducción» lleva al párrafo de entrada; no se agrega si los subtítulos del artículo ya vienen numerados.
@@ -131,10 +133,10 @@ ${articlesDraft ? pending('Borrador heredado del prototipo: revisar contenido, a
 ${a.categories.length > 1 ? `<div><dt>Temas</dt><dd>${a.categories.slice(1).map(catLink).join('')}</dd></div>` : ''}
 <div><dt>Autor</dt><dd>${esc(a.author)}</dd></div>
 <div><dt>Lectura</dt><dd>${readTime(a)} min</dd></div>
-</dl><div class="post-share"><button type="button" data-share="${abs(path)}"><span aria-live="polite">Compartir</span></button></div></aside>
+</dl><div class="post-share"><button type="button" data-share="${abs(path)}">${icon('link')}<span aria-live="polite">Compartir</span></button></div></aside>
 </div>
 </article>
-${related.length ? `<section class="section section-soft post-more"><div class="wrap"><h2>Siga leyendo</h2><div class="al-list">${related.map((x) => `<div>${articleRow(x)}</div>`).join('')}</div></div></section>` : ''}`;
+${newsSection(' post-more', { title: 'Siga leyendo', label: 'Otros artículos', list: related })}`;
   const ld = { '@context': 'https://schema.org', '@type': 'Article', headline: a.title, description: a.excerpt, datePublished: a.date, dateModified: a.date, inLanguage: 'es-CL', author: { '@type': 'Organization', name: a.author }, publisher: { '@id': `${site.baseUrl}/#org` }, image: abs(`/assets/img/contenido/${a.slug}.svg`), mainEntityOfPage: abs(path), articleSection: catName(cat), keywords: a.categories.map(catName).join(', ') };
   const short = a.title.split(':')[0];
   const title = (a.title + ' | Intellicore').length <= 70 ? `${a.title} | Intellicore` : short.length + 14 <= 70 ? `${short} | Intellicore` : a.title.slice(0, 70);
