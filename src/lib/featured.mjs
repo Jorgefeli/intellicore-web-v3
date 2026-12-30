@@ -25,12 +25,15 @@ export function featuredArticles(fmtDate, hidden = false) {
 
 // Variante para la portada de Contenido: tarjeta con la foto y el texto encima.
 // Usa las mismas piezas (.fa-txt, .fa-pic, .fa-nav), así que el paso de un artículo a otro es el mismo.
+// Títulos en tres líneas dentro de la tarjeta: «|» marca cada corte. Si el título cambia o el artículo no está aquí, el corte es natural.
+const cuts = ['Intellicore Agents Platform:|agentes de IA que operan|dentro de su infraestructura', 'RPA, IPA y BPA:|de automatizar tareas|a automatizar procesos', 'XDR y CyberSOC con IA:|detección y respuesta|unificadas'];
+const titleLines = (a) => { const c = cuts.find((x) => x.replace(/\|/g, ' ') === a.title); return c ? c.split('|').map((l) => `<span>${esc(l)}</span>`).join(' ') : esc(a.title); };
 const focusRight = ['rpa-ipa-bpa-diferencias']; // fotos cuyo motivo está a la derecha: la tarjeta casi cuadrada recorta desde ese lado
 export function featuredStack(hidden = false) {
   const list = featured.map((s) => { const a = articles.find((x) => x.slug === s); if (!a) throw new Error(`Destacados: no existe el artículo «${s}»`); return a; });
   const src = (a) => (hasPhoto(a.slug) ? [`img/destacados/${a.slug}.webp`, 1600, 900] : [`contenido/${a.slug}.svg`, 800, 450]);
   const photo = (a, i) => { const [p, w, h] = src(a); return `<img src="${url(`/assets/${p.startsWith('img/') ? p : `img/${p}`}`)}" alt="" width="${w}" height="${h}" decoding="async"${hidden ? ' loading="lazy"' : i ? '' : ' fetchpriority="high"'}>`; };
-  const text = (a, i) => `<article class="fa-txt${i ? '' : ' on'}"${i ? ' inert' : ''}><p class="fa-meta"><span>${esc(catName(a.categories[0]))}</span></p><h3><a href="${url(`/contenido/${a.slug}/`)}">${esc(a.title)}</a></h3><p class="fa-go" aria-hidden="true">Leer artículo ${icon('arrow')}</p></article>`;
+  const text = (a, i) => `<article class="fa-txt${i ? '' : ' on'}"${i ? ' inert' : ''}><p class="fa-meta"><span>${esc(catName(a.categories[0]))}</span></p><h3><a href="${url(`/contenido/${a.slug}/`)}">${titleLines(a)}</a></h3><p class="fa-go" aria-hidden="true">Leer artículo ${icon('arrow')}</p></article>`;
   const pic = (a, i) => `<a class="fa-pic${i ? '' : ' on'}${focusRight.includes(a.slug) ? ' pos-r' : ''}" href="${url(`/contenido/${a.slug}/`)}" tabindex="-1" aria-hidden="true">${photo(a, i)}</a>`;
   return `<section class="fa fa-stack" data-featured aria-label="Artículos destacados"${hidden ? ' hidden' : ''}><h2 class="sr-only">Artículos destacados</h2>
 <div class="fa-card"><div class="fa-pics">${list.map(pic).join('')}</div><div class="fa-texts">${list.map(text).join('')}</div></div>
