@@ -85,11 +85,18 @@
   var top = d.querySelector('.to-top');
   if (top) window.addEventListener('scroll', function () { top.classList.toggle('show', window.scrollY > 900); }, { passive: true });
 
-  // Copiar enlace del artículo
-  d.querySelectorAll('[data-copy]').forEach(function (b) {
+  // Compartir el artículo: menú del equipo en teléfonos y tabletas; en el computador copia el enlace
+  d.querySelectorAll('[data-share]').forEach(function (b) {
+    var link = b.getAttribute('data-share'), label = b.querySelector('span'), text = label.textContent, timer;
+    var done = function () { label.textContent = 'Enlace copiado'; clearTimeout(timer); timer = setTimeout(function () { label.textContent = text; }, 2500); };
+    var old = function () {
+      var t = d.createElement('textarea'); t.value = link; t.setAttribute('readonly', ''); t.className = 'sr-only'; d.body.appendChild(t); t.select();
+      var ok = false; try { ok = d.execCommand('copy'); } catch (e) { ok = false; }
+      t.remove(); b.focus({ preventScroll: true }); if (ok) done();
+    };
     b.addEventListener('click', function () {
-      if (!navigator.clipboard) return;
-      navigator.clipboard.writeText(b.getAttribute('data-copy')).then(function () { b.setAttribute('aria-label', 'Enlace copiado'); b.style.color = '#1C7C4A'; });
+      if (navigator.share && window.matchMedia('(pointer: coarse)').matches) { navigator.share({ title: d.title, url: link }).catch(function () {}); return; }
+      if (navigator.clipboard) navigator.clipboard.writeText(link).then(done, old); else old();
     });
   });
 
